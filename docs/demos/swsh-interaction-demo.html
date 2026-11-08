@@ -32,14 +32,14 @@ button:focus-visible{outline:3px solid #3579bd;outline-offset:2px}
 .app[data-module="dex"]{--canvas:#fff1f0;--accent:var(--swsh-red);--ribbon-left:var(--swsh-red-dark);--ribbon-center:#fff1f0;--ribbon-right:#f7d9d5}
 .app[data-module="bag"]{--canvas:#fbf0e4;--accent:#d99124;--ribbon-left:#d99124;--ribbon-center:#fbf0e4;--ribbon-right:#f5dfc6}
 .app[data-module="map"]{--canvas:#e8f4f3;--accent:#38a5a0;--ribbon-left:#318f8e;--ribbon-center:#e8f4f3;--ribbon-right:#d2e9e6}
-.app[data-module="settings"]{--canvas:#f1effa;--accent:#7568bd;--ribbon-left:#7568bd;--ribbon-center:#f1effa;--ribbon-right:#dfdcf1}
+.app[data-module="settings"]{--canvas:#b5a8ff;--accent:#6450df;--ribbon-left:#a495ff;--ribbon-center:#b5a8ff;--ribbon-right:#e1e3f5;--home-edge-left:#f7f2f5;--home-band:#a495ff;--home-main:#b5a8ff;--home-edge-right:#e1e3f5;--settings-focus-accent:#6851fd;--settings-band-angle:114deg}
 .app[data-module="records"]{--canvas:#eef1f7;--accent:#617ba8;--ribbon-left:#617ba8;--ribbon-center:#eef1f7;--ribbon-right:#d9e1ed}
 .app[data-theme="night"][data-module="home"]{--canvas:#182333;--accent:#68b9ce;--ribbon-left:#26354a;--ribbon-center:#182333;--ribbon-right:#2a414b;--home-edge-left:#26354a;--home-band:#2d4554;--home-main:#182333;--home-edge-right:#2a414b}
 .app[data-theme="night"][data-module="team"]{--canvas:#1b2633;--accent:#79a9d2;--ribbon-left:#304258;--ribbon-center:#1b2633;--ribbon-right:#273847;--ribbon-secondary:#26374a;--art-bg:#223240;--ring-primary:rgba(176,201,220,.46);--ring-secondary:rgba(145,172,194,.25);--ring-outline:rgba(190,210,228,.3)}
 .app[data-theme="night"][data-module="dex"]{--canvas:#202733;--accent:#91a9d1;--ribbon-left:#35475d;--ribbon-center:#202733;--ribbon-right:#303d50}
 .app[data-theme="night"][data-module="bag"]{--canvas:#282a31;--accent:#d1a25a;--ribbon-left:#4a3d2d;--ribbon-center:#282a31;--ribbon-right:#41382e}
 .app[data-theme="night"][data-module="map"]{--canvas:#1a2c31;--accent:#66b7ad;--ribbon-left:#274547;--ribbon-center:#1a2c31;--ribbon-right:#253a3c}
-.app[data-theme="night"][data-module="settings"]{--canvas:#26243a;--accent:#a39ae1;--ribbon-left:#3e3960;--ribbon-center:#26243a;--ribbon-right:#383451}
+.app[data-theme="night"][data-module="settings"]{--canvas:#26243a;--accent:#a39ae1;--ribbon-left:#3e3960;--ribbon-center:#26243a;--ribbon-right:#383451;--home-edge-left:#1d1c2c;--home-band:#3e3960;--home-main:#26243a;--home-edge-right:#383451;--settings-focus-accent:#4f358d}
 .app[data-theme="night"][data-module="records"]{--canvas:#202b3a;--accent:#91a9d1;--ribbon-left:#35475d;--ribbon-center:#202b3a;--ribbon-right:#303d50}
 .backdrop{position:absolute;inset:0;z-index:-1;background:var(--canvas);transition:background .2s ease}
 .backdrop::before,.backdrop::after{content:"";position:absolute;inset:0;pointer-events:none}
@@ -57,6 +57,9 @@ button:focus-visible{outline:3px solid #3579bd;outline-offset:2px}
 .app[data-theme="night"][data-module="team"] .backdrop{background:linear-gradient(132deg,#1b2b3b 0%,#20313e 52%,#263441 100%)}
 .app[data-module="home"] .backdrop{background:var(--home-main)}
 .app[data-module="home"] .backdrop::before{background:linear-gradient(114deg,var(--home-edge-left) 0 11.3%,var(--home-band) 11.3% 22%,var(--home-main) 22% 79%,var(--home-band) 79% 89.3%,var(--home-edge-right) 89.3% 100%)}
+.app[data-module="settings"] .backdrop{background:var(--home-main)}
+.app[data-module="settings"] .backdrop::before{background:linear-gradient(var(--settings-band-angle),var(--home-edge-left) 0 11.3%,var(--home-band) 11.3% 22%,var(--home-main) 22% 79%,var(--home-band) 79% 89.3%,var(--home-edge-right) 89.3% 100%)}
+.app[data-module="settings"] .backdrop::after{content:"";inset:auto;left:62%;top:74%;width:min(86%,46cqw,880px);aspect-ratio:1;background:url("assets/settings/option-watermark-full.png") center/contain no-repeat;opacity:.105;transform:translate(-50%,-50%)}
 .screen-content{position:relative;height:calc(100% - 38px);overflow:auto;padding:0 2.3cqw 10px;scrollbar-width:thin;scrollbar-color:rgba(96,112,134,.45) transparent}
 .actionbar{height:38px;position:absolute;bottom:0;left:0;right:0;background:#101116;color:#fff;display:flex;justify-content:flex-end;align-items:center;gap:clamp(12px,2.4cqw,30px);padding:0 2.2cqw;font-size:clamp(10px,1.2cqw,14px);font-weight:700;z-index:2}
 .action{display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -70,13 +73,16 @@ button:focus-visible{outline:3px solid #3579bd;outline-offset:2px}
 .menu-entry .disc-bg,.menu-entry .disc-shadow{display:none}
 .menu-entry .disc-bg{display:none}
 .menu-entry .menu-icon-source{position:relative;z-index:2;width:70%;height:70%;object-fit:contain}
+.menu-entry .menu-icon-svg{position:relative;z-index:2;width:62%;height:62%;color:#20242b;transition:color .12s ease,transform .12s ease}
+.menu-entry[aria-pressed="true"] .menu-icon-svg,.menu-entry:hover .menu-icon-svg,.menu-entry:focus-visible .menu-icon-svg,.menu-entry.is-pointer-active .menu-icon-svg,.menu-entry.is-focus-active .menu-icon-svg{color:#fff}
+.menu-entry .menu-icon-native{position:relative;z-index:2;width:70%;height:70%;object-fit:contain;transition:transform .12s ease}
+.menu-entry[data-menu="7"] .menu-icon-native{transform:rotate(-15deg)}
 .menu-entry .menu-label{font-size:clamp(12px,1.65cqw,19px);text-shadow:0 1px 4px rgba(0,0,0,.18)}
 .menu-entry[aria-pressed="true"] .disc,.menu-entry:hover .disc,.menu-entry:focus-visible .disc,.menu-entry.is-pointer-active .disc,.menu-entry.is-focus-active .disc{transform:scale(1.02)}
 .menu-entry[aria-pressed="true"] .disc,.menu-entry:hover .disc,.menu-entry:focus-visible .disc,.menu-entry.is-pointer-active .disc,.menu-entry.is-focus-active .disc{background:#111318}
 .selection-arrow{position:absolute;z-index:6;left:0;top:0;width:52px;height:52px;overflow:visible;opacity:0;visibility:hidden;pointer-events:none;transform-origin:0 0;transform-box:fill-box;transform:translate3d(-80px,-80px,0);transition:transform .12s cubic-bezier(.2,.8,.2,1),opacity .1s ease,visibility .1s}
 .selection-arrow.is-visible{opacity:1;visibility:visible}
 .selection-arrow .arrow-glyph{fill:#111318;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.home-hint{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);width:min(64%,620px);padding:10px 20px 13px;background:rgba(31,32,36,.88);color:#fff;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);text-align:center;font-size:clamp(12px,1.5cqw,18px);font-weight:700}
 .page-layout{height:100%;display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);gap:clamp(12px,2cqw,24px);align-items:stretch}
 .section-label{display:flex;align-items:center;justify-content:space-between;margin:2px 0 9px;font-size:clamp(12px,1.25cqw,15px);font-weight:900;letter-spacing:.04em;color:var(--muted)}
 .team-list,.list-pane{display:flex;flex-direction:column;gap:7px;min-width:0}
@@ -145,9 +151,35 @@ button:focus-visible{outline:3px solid #3579bd;outline-offset:2px}
 .app[data-module="bag"] .item-description p{color:inherit;opacity:.82}
 .item-description h3{margin:0 0 8px;font-size:clamp(15px,1.65cqw,20px)}
 .item-description p{margin:0;color:var(--muted);font-size:clamp(11px,1.2cqw,14px);line-height:1.7}
-.settings-list{max-width:700px;display:flex;flex-direction:column;gap:9px;margin:12px auto}
-.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--surface);font-size:clamp(12px,1.4cqw,16px);font-weight:800}
-.setting-note{font-weight:650;color:var(--muted);font-size:.86em}
+.app[data-view="settings"] .screen-content{padding:0;overflow:hidden}
+.settings-screen{position:relative;width:100%;height:100%;overflow:hidden;color:#17171a}
+.settings-title{position:absolute;left:50%;top:1%;width:53.333cqw;height:auto;aspect-ratio:1024/168;object-fit:contain;transform:translateX(-50%);pointer-events:none}
+.app[data-theme="night"] .settings-title{filter:invert(1)}
+.settings-rows{position:absolute;left:12.6%;top:22%;width:74.8%;height:60%;display:grid;grid-auto-rows:4.58cqw;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+.settings-rows::-webkit-scrollbar{display:none}
+.setting-row{position:relative;min-width:0;min-height:0;font-size:2.25cqw;font-weight:500;line-height:1.12}
+.settings-screen{--settings-focus-stop:29.25%}
+.setting-focus-base{position:absolute;z-index:0;left:0;top:50%;width:100%;height:3.6458cqw;border-radius:999px;overflow:hidden;background:#000;opacity:0;transform:translateY(-50%);pointer-events:none}
+.setting-label{position:absolute;z-index:2;left:0;top:50%;width:29.25%;padding-left:1.56cqw;color:#17171a;white-space:nowrap;transform:translateY(-50%)}
+.setting-option{position:absolute;z-index:2;top:0;display:flex;align-items:center;justify-content:center;min-width:0;width:20%;height:100%;padding:0 2px;border:0;background:transparent;color:#888;font:inherit;white-space:nowrap;transform:translateX(-50%);cursor:pointer}
+.setting-row--three .setting-option[data-setting-option="0"]{left:41%}
+.setting-row--three .setting-option[data-setting-option="1"]{left:63%}
+.setting-row--three .setting-option[data-setting-option="2"]{left:81%}
+.setting-row--two .setting-option[data-setting-option="0"]{left:41%}
+.setting-row--two .setting-option[data-setting-option="1"]{left:72%}
+.setting-option[aria-pressed="true"]{color:#111}
+.setting-row.is-selected .setting-focus-base{opacity:1;background:linear-gradient(var(--settings-band-angle),var(--settings-focus-accent) 0 var(--settings-focus-stop),#000 var(--settings-focus-stop) 100%)}
+.setting-row.is-selected .setting-label{color:#fff}
+.setting-row.is-selected .setting-option[aria-pressed="true"]{color:#fff}
+.setting-row.is-selected .setting-option[aria-pressed="false"]{color:#626267}
+.app[data-theme="night"] .settings-screen{color:#f3f2f7}
+.app[data-theme="night"] .setting-label,.app[data-theme="night"] .setting-option[aria-pressed="true"]{color:#f3f2f7}
+.app[data-theme="night"] .setting-row.is-selected .setting-label,.app[data-theme="night"] .setting-row.is-selected .setting-option[aria-pressed="true"]{color:#fff}
+.app[data-theme="night"] .setting-option[aria-pressed="false"]{color:#85838e}
+.app[data-theme="night"] .setting-row.is-selected .setting-option[aria-pressed="false"]{color:#707078}
+.settings-scrollbar{position:absolute;z-index:4;top:22%;right:8.8%;width:max(8px,.84cqw);height:60%;border-radius:999px;background:#392b5b;touch-action:none;user-select:none;cursor:pointer}
+.settings-scrollbar-thumb{position:absolute;top:0;left:0;display:block;width:100%;height:100%;border-radius:inherit;background:#a277ff;pointer-events:none}
+.settings-scrollbar.is-disabled{opacity:.38;cursor:default}
 .map-area{position:relative;height:100%;min-height:240px;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--surface)),var(--surface))}
 .map-path{position:absolute;left:8%;top:42%;width:84%;height:30%;border-top:6px dashed color-mix(in srgb,var(--accent) 54%,transparent);transform:rotate(-12deg)}
 .map-point{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text);font-size:clamp(10px,1.05cqw,13px);font-weight:850}
@@ -163,6 +195,47 @@ button:focus-visible{outline:3px solid #3579bd;outline-offset:2px}
 .source-note{max-width:1120px;margin:14px auto 0;padding:0 10px;color:#8992a0;font-size:11px}
 .app[data-theme="night"] .menu-entry .menu-label{text-shadow:none}
 .menu-entry:nth-child(6){grid-column:1;grid-row:2}
+.menu-grid .menu-entry:nth-child(n+6){grid-row:2}
+.module-scaffold{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(10px,1.7cqw,20px);padding:clamp(16px,2.5cqw,30px)}
+.module-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.module-heading h2{margin:0;font-size:clamp(20px,2.4cqw,30px);font-weight:950;letter-spacing:.02em}
+.module-heading p{margin:5px 0 0;color:var(--muted);font-size:clamp(11px,1.2cqw,14px)}
+.module-kicker{font-size:clamp(10px,1cqw,12px);font-weight:850;letter-spacing:.12em;color:var(--accent);white-space:nowrap}
+.module-content{min-height:0;overflow:auto}
+.scaffold-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.3cqw,16px)}
+.scaffold-card{min-width:0;padding:clamp(12px,1.7cqw,20px);border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text)}
+.scaffold-card strong{display:block;font-size:clamp(14px,1.55cqw,18px);font-weight:900}
+.scaffold-card p{margin:6px 0 0;color:var(--muted);font-size:clamp(11px,1.15cqw,14px);line-height:1.55}
+.scaffold-icon{width:38px;height:38px;margin-bottom:10px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--accent) 15%,var(--surface));color:var(--accent)}
+.scaffold-icon svg{width:25px;height:25px}
+.scaffold-icon img{width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1)}
+.scaffold-list{display:flex;flex-direction:column;gap:8px}
+.scaffold-row{min-height:52px;display:flex;align-items:center;gap:12px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text)}
+.scaffold-row .row-meta{color:var(--muted)}
+.scaffold-row .sprite-mini{width:40px;height:40px}
+.box-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.box-slot{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.box-slot img{width:84%;height:84%;object-fit:contain}
+.box-slot.is-empty{border-style:dashed;color:var(--muted);font-size:20px}
+.world-map{position:relative;height:100%;min-height:230px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 20%,var(--surface)),var(--surface))}
+.world-route{position:absolute;inset:15%;border:3px dashed color-mix(in srgb,var(--accent) 50%,transparent);border-radius:44% 56% 50% 48%;transform:rotate(-12deg)}
+.world-stop{position:absolute;display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:clamp(10px,1.1cqw,13px);font-weight:850}
+.world-stop i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.battle-arenas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;height:100%}
+.battle-arena{min-height:170px;display:flex;flex-direction:column;justify-content:space-between;padding:16px;border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 23%,var(--surface)),var(--surface));border:1px solid var(--line)}
+.battle-arena small{font-weight:850;letter-spacing:.08em;color:var(--accent)}
+.battle-arena strong{font-size:clamp(17px,2cqw,24px)}
+.app[data-module="badge"]{--accent:#d7a83d;--canvas:#f5efdf;--ribbon-left:#b89038;--ribbon-center:#f5efdf;--ribbon-right:#eee1bd}
+.app[data-module="box"]{--accent:#5482b7;--canvas:#edf3f8;--ribbon-left:#3b648f;--ribbon-center:#edf3f8;--ribbon-right:#d9e5ef}
+.app[data-module="relations"]{--accent:#8f70aa;--canvas:#f2edf6;--ribbon-left:#715888;--ribbon-center:#f2edf6;--ribbon-right:#e4dcec}
+.app[data-module="world"]{--accent:#45a59a;--canvas:#eaf5f1;--ribbon-left:#35837d;--ribbon-center:#eaf5f1;--ribbon-right:#d4e9df}
+.app[data-module="battle"]{--accent:#d45c45;--canvas:#f7ece8;--ribbon-left:#ad4537;--ribbon-center:#f7ece8;--ribbon-right:#ead2c8}
+.app[data-theme="night"][data-module="badge"]{--accent:#d3b366;--canvas:#292a2c;--ribbon-left:#50462e;--ribbon-center:#292a2c;--ribbon-right:#40392c}
+.app[data-theme="night"][data-module="box"]{--accent:#82a9cf;--canvas:#202b38;--ribbon-left:#34485d;--ribbon-center:#202b38;--ribbon-right:#2d3c4d}
+.app[data-theme="night"][data-module="relations"]{--accent:#b49bc7;--canvas:#292532;--ribbon-left:#493d55;--ribbon-center:#292532;--ribbon-right:#3a3343}
+.app[data-theme="night"][data-module="world"]{--accent:#75b9a7;--canvas:#1e302e;--ribbon-left:#304b45;--ribbon-center:#1e302e;--ribbon-right:#293d38}
+.app[data-theme="night"][data-module="battle"]{--accent:#d68d78;--canvas:#302725;--ribbon-left:#5a3933;--ribbon-center:#302725;--ribbon-right:#47332d}
+@container (max-width:500px){.menu-grid{height:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));padding:0 4px}.menu-grid .menu-entry:nth-child(n){grid-column:auto;grid-row:auto}.menu-entry .disc{width:clamp(52px,16cqw,68px);height:clamp(52px,16cqw,68px)}.menu-entry .menu-label{font-size:clamp(11px,3.2cqw,14px);white-space:nowrap}.menu-entry .menu-icon-svg{width:60%;height:60%}.scaffold-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.box-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.battle-arenas{grid-template-columns:1fr;overflow:auto}}
 .app[data-view="home"] .screen-content{height:calc(100% - 38px);padding:0;overflow:hidden}
 .app[data-view="team"] .screen-content,.app[data-view="party-detail"] .screen-content{height:calc(100% - 38px);padding:0;overflow:hidden}
 .party-screen{height:100%;display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);grid-template-rows:58px minmax(0,1fr);grid-template-areas:"side banner" "side hero"}
@@ -340,7 +413,6 @@ button:focus-visible{outline:3px solid #3579bd;outline-offset:2px}
 
 .demo[data-layout="portrait"] .menu-grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));padding:8px 4px 34px;gap:2px 8px}
 .demo[data-layout="portrait"] .menu-entry .disc{width:clamp(60px,20cqw,92px);height:clamp(60px,20cqw,92px)}
-.demo[data-layout="portrait"] .home-hint{width:88%;bottom:46px;padding:8px 12px;font-size:12px}
 .demo[data-layout="portrait"] .screen-content{height:calc(100% - 38px);padding:0 3.8cqw 10px}
 .demo[data-layout="portrait"] .team-list,.demo[data-layout="portrait"] .list-pane{gap:5px}
 .demo[data-layout="portrait"] .team-row,.demo[data-layout="portrait"] .data-row,.demo[data-layout="portrait"] .item-row{min-height:44px}
@@ -363,7 +435,19 @@ button:focus-visible{outline:3px solid #3579bd;outline-offset:2px}
 .demo[data-layout="portrait"] .dex-focus .detail-stage .big-sprite{width:72px;height:82px}
 .demo[data-layout="portrait"] .dex-list{max-height:245px}
 .demo[data-layout="portrait"] .item-list{max-height:none;min-height:150px}
-.demo[data-layout="portrait"] .settings-list{margin:4px 0}
+.demo[data-layout="portrait"] .settings-title{top:2%;width:90cqw}
+.demo[data-layout="portrait"] .settings-rows{left:8%;top:16%;width:84%;height:59.5%;grid-auto-rows:calc(100% / 7)}
+.demo[data-layout="portrait"] .setting-row{font-size:clamp(12px,4cqw,16px)}
+.demo[data-layout="portrait"] .setting-focus-base{height:72%}
+.demo[data-layout="portrait"] .settings-screen{--settings-focus-stop:46%}
+.demo[data-layout="portrait"] .setting-label{width:46%;padding-left:2.4cqw;font-size:clamp(11px,3.3cqw,14px)}
+.demo[data-layout="portrait"] .setting-option{width:16%;padding:0 1px;font-size:clamp(10px,2.9cqw,12px)}
+.demo[data-layout="portrait"] .setting-row--three .setting-option[data-setting-option="0"]{left:57%}
+.demo[data-layout="portrait"] .setting-row--three .setting-option[data-setting-option="1"]{left:74%}
+.demo[data-layout="portrait"] .setting-row--three .setting-option[data-setting-option="2"]{left:91%}
+.demo[data-layout="portrait"] .setting-row--two .setting-option[data-setting-option="0"]{left:60%}
+.demo[data-layout="portrait"] .setting-row--two .setting-option[data-setting-option="1"]{left:82%}
+.demo[data-layout="portrait"] .settings-scrollbar{top:16%;right:4%;width:max(10px,1.7cqw);height:59.5%}
 .demo[data-layout="portrait"] .map-area{min-height:300px}
 
 /* 竖屏独立画板：不继承横屏的 party-screen 斜带，也不对横屏背景做缩放。 */
@@ -375,6 +459,10 @@ button:focus-visible{outline:3px solid #3579bd;outline-offset:2px}
 /* Portrait background: full red field on the left with one dark parallel stripe.
    Team and detail use the same portrait-only tokens; landscape geometry stays separate. */
 .demo[data-layout="portrait"] .app[data-module="team"]{--portrait-team-bg:radial-gradient(ellipse 72% 66% at 74% 48%,rgba(194,255,255,.88) 0%,rgba(194,255,255,0) 74%),linear-gradient(138deg,#c8dddd 0%,#eaffff 24%,#d4ffff 55%,#fbffff 79%,#dcebef 100%);--portrait-main-fill:var(--swsh-red);--portrait-stripe-fill:var(--swsh-red-dark);--portrait-main-shape:polygon(0 0,81.2% 0,3.2% 100%,0 100%);--portrait-stripe-shape:polygon(81% 0,99% 0,21% 100%,3% 100%)}
+.demo[data-layout="portrait"] .app[data-module="settings"]{--portrait-settings-edge:var(--home-edge-left);--portrait-settings-band:var(--home-band);--portrait-settings-main:var(--home-main);--portrait-settings-far:var(--home-edge-right);--settings-band-angle:118deg}
+.demo[data-layout="portrait"] .app[data-module="settings"] .backdrop{background:var(--portrait-settings-main)}
+.demo[data-layout="portrait"] .app[data-module="settings"] .backdrop::before{background:linear-gradient(var(--settings-band-angle),var(--portrait-settings-edge) 0 14%,var(--portrait-settings-band) 14% 28%,var(--portrait-settings-main) 28% 72%,var(--portrait-settings-band) 72% 86%,var(--portrait-settings-far) 86% 100%)}
+.demo[data-layout="portrait"] .app[data-module="settings"] .backdrop::after{content:none}
 .demo[data-layout="portrait"] .app[data-theme="night"][data-module="team"]{--portrait-team-bg:linear-gradient(132deg,#1b2b3b 0%,#20313e 52%,#263441 100%);--portrait-main-fill:#304258;--portrait-stripe-fill:#26374a}
 .demo[data-layout="portrait"] .app[data-module="team"] .backdrop{background:var(--portrait-team-bg)}
 .demo[data-layout="portrait"] .app[data-view="team"] .backdrop::before,.demo[data-layout="portrait"] .app[data-view="team"] .backdrop::after{content:none}
@@ -429,6 +517,430 @@ button:focus-visible{outline:3px solid #3579bd;outline-offset:2px}
 .demo[data-layout=portrait] .item-list{min-height:150px;max-height:none}
 .demo[data-layout=portrait] .item-description{grid-column:1;min-height:72px;padding:8px 12px}
 </style>
+
+<style>
+/* Bag page follows bag_top_00 1920x1080 pane hierarchy: logo left, party left, inventory right. */
+.app[data-module="bag"] .backdrop{background:#f5b719}
+.app[data-module="bag"] .backdrop::before{background:#e5a600;clip-path:polygon(44.2% 0,55.6% 0,30.5% 100%,19.1% 100%)}
+.app[data-module="bag"] .backdrop::after{content:"";background:linear-gradient(128deg,#fff8fa 0%,#f9e9f0 48%,#f6edf0 100%);clip-path:polygon(0 0,44.2% 0,19.1% 100%,0 100%)}
+.app[data-theme="night"][data-module="bag"] .backdrop{background:#403a2e}
+.app[data-theme="night"][data-module="bag"] .backdrop::before{background:#65502c}
+.app[data-theme="night"][data-module="bag"] .backdrop::after{content:"";background:linear-gradient(128deg,#34333a 0%,#3b353a 52%,#3e383d 100%);clip-path:polygon(0 0,44.2% 0,19.1% 100%,0 100%)}
+.app[data-module="bag"] .bag-layout{box-sizing:border-box;position:relative;isolation:isolate;height:100%;min-height:0;display:grid;grid-template-columns:35% 65%;grid-template-rows:12% minmax(0,1fr);grid-template-areas:"heading content" "party content";gap:0;padding:1% 1.7% 1% 3.4%;overflow:hidden}
+.app[data-module="bag"] .bag-layout::before{content:"";position:absolute;z-index:0;right:-4%;bottom:-14%;width:42%;height:74%;pointer-events:none;opacity:.15;background:#ffe755;mask-image:url("assets/bag/bag-mark.png");mask-repeat:no-repeat;mask-position:center;background-repeat:no-repeat;background-position:center;background-size:contain;mask-size:contain}
+.app[data-module="bag"] .bag-heading{grid-area:heading;position:relative;z-index:1;display:flex;align-items:center;min-width:0;padding-right:8%;color:#15130d}
+.app[data-module="bag"] .bag-heading img{display:block;width:min(94%,390px);height:86%;max-height:100%;object-fit:contain;object-position:left center;filter:none;opacity:1}
+.app[data-module="bag"] .bag-money{position:static;right:auto;top:auto;color:#17130b;font-size:clamp(12px,1.55cqw,19px);font-weight:750;white-space:nowrap}
+.app[data-module="bag"] .bag-content{grid-area:content;position:relative;z-index:1;display:grid;grid-template-rows:auto auto 30px minmax(0,1fr) auto;grid-template-areas:"head" "cats" "ribbon" "items" "description";min-width:0;min-height:0;padding:0 1% 0 2.5%}
+.app[data-module="bag"] .bag-content::before{content:none}
+.app[data-theme="night"][data-module="bag"] .bag-content::before{background:rgba(74,61,45,.82)}
+.app[data-module="bag"] .bag-content-head{grid-area:head;display:flex;justify-content:flex-end;align-items:center;height:clamp(24px,4cqh,48px);padding-right:3%;color:#17130b;font-weight:700}
+.app[data-theme="night"][data-module="bag"] .bag-content-head{color:#f5ead8}
+.app[data-module="bag"] .bag-content-title{display:none}
+.app[data-module="bag"] .bag-category-nav{grid-area:cats;display:grid;grid-template-columns:clamp(24px,3cqw,42px) minmax(0,1fr) clamp(24px,3cqw,42px);align-items:center;gap:2px;margin:0 2% 4px;padding:0;background:transparent}
+.app[data-module="bag"] .bag-category-nav>button{width:100%;height:48px;color:#fff}
+.app[data-module="bag"] .bag-category-nav>button::before{border-top-width:15px;border-bottom-width:15px}
+.app[data-module="bag"] .bag-category-nav>[data-action="bag-prev"]::before{border-right-width:18px}
+.app[data-module="bag"] .bag-category-nav>[data-action="bag-next"]::before{border-left-width:18px}
+.app[data-module="bag"] .bag-cats{grid-template-columns:repeat(8,minmax(0,1fr));align-items:center;overflow:hidden}
+.app[data-module="bag"] .bag-cats button{height:54px;min-height:54px;border-radius:0;color:#fff;background:transparent}
+.app[data-module="bag"] .bag-cats button .bag-cat-icon{width:clamp(27px,4.3cqw,46px);height:clamp(27px,4.3cqw,46px);filter:grayscale(1) brightness(0) invert(1)}
+.app[data-module="bag"] .bag-cats button[aria-pressed="true"]{background:transparent;transform:none}
+.app[data-module="bag"] .bag-cats button[aria-pressed="true"] .bag-cat-icon{filter:grayscale(1) brightness(0)}
+.app[data-module="bag"] .bag-cats button[aria-pressed="true"]::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#fff}
+.app[data-module="bag"] .bag-cats button::after{display:none}
+.app[data-module="bag"] .bag-ribbon-track{display:block;grid-area:ribbon;height:30px;margin:0 6%;}
+.app[data-module="bag"] .bag-slant{left:var(--bag-ribbon-left,0%);width:var(--bag-ribbon-width,12.5%);background:#e8871d;color:#fff;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);font-size:clamp(12px,1.55cqw,18px)}
+.app[data-module="bag"] .bag-ribbon-track--portrait{display:none}
+.app[data-module="bag"] .item-list{grid-area:items;display:flex;flex-direction:column;gap:4px;min-height:0;overflow:auto;padding:3px 2% 0;scrollbar-width:thin;scrollbar-color:rgba(80,60,24,.35) transparent}
+.app[data-module="bag"] .item-row{min-height:clamp(42px,6.5cqh,70px);display:grid;grid-template-columns:clamp(34px,4cqw,52px) minmax(0,1fr) auto;gap:9px;padding:0 3%;border:0;border-radius:999px;background:transparent;color:#17130b;box-shadow:none}
+.app[data-module="bag"] .item-row .item-icon{width:clamp(25px,3.2cqw,40px);height:clamp(25px,3.2cqw,40px);background:transparent;color:#17130b;font-size:clamp(20px,2.5cqw,30px)}
+.app[data-module="bag"] .item-row .row-name{font-size:clamp(14px,2.2cqw,25px);font-weight:650}
+.app[data-module="bag"] .item-row .row-meta{font-size:clamp(15px,2.2cqw,25px);font-weight:600;color:#17130b;opacity:1}
+.app[data-module="bag"] .item-row[aria-pressed="true"],.app[data-module="bag"] .item-row.is-pointer-active,.app[data-module="bag"] .item-row.is-focus-active{background:linear-gradient(90deg,#08090b 0 82%,#e5760b 82% 100%);color:#fff}
+.app[data-module="bag"] .item-row[aria-pressed="true"] .item-icon,.app[data-module="bag"] .item-row.is-pointer-active .item-icon,.app[data-module="bag"] .item-row.is-focus-active .item-icon,.app[data-module="bag"] .item-row[aria-pressed="true"] .row-meta,.app[data-module="bag"] .item-row.is-pointer-active .row-meta,.app[data-module="bag"] .item-row.is-focus-active .row-meta{color:#fff}
+.app[data-module="bag"] .item-description{grid-area:description;position:relative;display:grid;grid-template-columns:1fr;align-content:start;min-height:clamp(86px,16cqh,160px);margin:0;padding:0 5% 5px 9%;border:0;background:transparent;color:#17130b}
+.app[data-module="bag"] .item-description::before{content:"";position:absolute;z-index:-1;left:0;right:-4%;top:0;height:32%;background:#e8871d;clip-path:polygon(3% 0,100% 0,100% 100%,0 100%)}
+.app[data-module="bag"] .item-description h3{margin:0 0 7px;color:#fff;font-size:clamp(14px,1.9cqw,23px);font-weight:700}
+.app[data-module="bag"] .item-description p{margin:0;color:#17130b;font-size:clamp(13px,1.65cqw,19px);line-height:1.5;opacity:1}
+.app[data-module="bag"] .item-description p:last-child{display:none}
+.app[data-module="bag"] .bag-party-list{grid-area:party;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:1.4%;min-width:0;min-height:0;padding:0 8% 0 0}
+.app[data-module="bag"] .bag-party-list .party-member{width:94%;height:clamp(54px,7.1cqh,78px);min-height:0;grid-template-columns:clamp(38px,4.2cqw,56px) minmax(0,1fr) clamp(38px,4.2cqw,56px);gap:7px;padding:5px 10px;border:0;border-radius:999px;background:linear-gradient(115deg,#fff 0%,#f5fbfc 100%);color:#111;box-shadow:0 7px 13px rgba(23,31,43,.12)}
+.app[data-module="bag"] .bag-party-list .party-member[aria-pressed="true"],.app[data-module="bag"] .bag-party-list .party-member.is-pointer-active,.app[data-module="bag"] .bag-party-list .party-member.is-focus-active{background:#454545;color:#fff;box-shadow:0 8px 16px rgba(0,0,0,.2)}
+.app[data-module="bag"] .bag-party-list .member-sprite{width:clamp(34px,4cqw,48px);height:clamp(34px,4cqw,48px)}
+.app[data-module="bag"] .bag-party-list .member-info{grid-template-rows:auto 6px auto;gap:3px}
+.app[data-module="bag"] .bag-party-list .member-top strong{font-size:clamp(12px,1.35cqw,16px)}
+.app[data-module="bag"] .bag-party-list .member-hp{height:6px;background:#8f8f8f}
+.app[data-module="bag"] .bag-party-list .member-hp i{background:#00d515}
+.app[data-module="bag"] .bag-party-list .member-bottom{font-size:clamp(10px,1.05cqw,12px)}
+.app[data-module="bag"] .bag-party-list .member-level{font-size:clamp(13px,1.5cqw,18px)}
+.app[data-view="bag"] .selection-arrow{display:none}
+/* Portrait bag is independently composed: inventory above, party list below. */
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-layout{height:100%;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:9% minmax(0,1fr) minmax(0,38%);grid-template-areas:"heading" "content" "party";gap:0;padding:2% 3.8cqw 8px;overflow:hidden}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-heading{padding-right:0}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-heading img{width:min(70%,280px);height:90%;max-height:42px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-money{font-size:12px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-content{padding:0 1%}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-content-head{height:24px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-category-nav{grid-template-columns:22px minmax(0,1fr) 22px;margin:0 0 3px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-category-nav>button{height:38px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-category-nav>button::before{border-top-width:11px;border-bottom-width:11px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-category-nav>[data-action="bag-prev"]::before{border-right-width:13px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-category-nav>[data-action="bag-next"]::before{border-left-width:13px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button{height:42px;min-height:42px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button .bag-cat-icon{width:clamp(22px,6cqw,34px);height:clamp(22px,6cqw,34px)}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-list{padding:0 1%}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-row{min-height:40px;grid-template-columns:34px minmax(0,1fr) auto}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-row .row-name,.demo[data-layout="portrait"] .app[data-module="bag"] .item-row .row-meta{font-size:14px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-description{min-height:74px;padding:0 5% 5px 9%}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-description::before{height:31%}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-description h3{font-size:13px;margin-bottom:2px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-description p{font-size:11px;line-height:1.3}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list{padding:7px 2px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;overflow:auto}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .party-member{width:100%;height:auto;grid-template-columns:34px minmax(0,1fr) 35px;padding:4px 6px;gap:4px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-sprite{width:30px;height:30px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-top strong{font-size:11px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-gender{width:14px;height:14px;font-size:10px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-info{grid-template-rows:auto 4px auto;gap:1px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-hp{height:4px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-bottom{font-size:9px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-level{font-size:11px}
+.app[data-module="bag"] .bag-content{grid-template-rows:auto auto 30px minmax(0,1fr) auto;grid-template-areas:"head" "cats" "ribbon" "items" "description"}
+.app[data-module="bag"] .bag-content-title{display:inline-block;min-width:0}
+.app[data-module="bag"] .bag-content-head{display:flex;position:relative;z-index:2;grid-area:head;height:clamp(24px,4cqh,48px);justify-content:flex-end;align-items:center;padding-right:3%;pointer-events:none}
+.app[data-module="bag"] .bag-content-head .bag-content-title{display:none}
+.app[data-module="bag"] .bag-category-nav{grid-row:2}
+.app[data-module="bag"] .bag-ribbon-track{grid-row:3}
+.app[data-module="bag"] .item-list{grid-row:4}
+.app[data-module="bag"] .item-description{grid-row:5}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-content{grid-template-rows:auto auto 24px minmax(0,1fr) auto}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-content-head{height:24px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-category-nav{grid-row:2}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-ribbon-track{height:24px;grid-row:3;margin:0 4%}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-slant{font-size:11px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-list{grid-row:4}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-description{grid-row:5}
+.app[data-theme="night"][data-module="bag"] .bag-heading img{filter:brightness(0) invert(1)}
+.app[data-theme="night"][data-module="bag"] .bag-money{color:#f5ead8}
+.app[data-theme="night"][data-module="bag"] .item-row{color:#f3e8d1}
+.app[data-theme="night"][data-module="bag"] .item-row .item-icon,.app[data-theme="night"][data-module="bag"] .item-row .row-meta{color:#f3e8d1}
+.app[data-theme="night"][data-module="bag"] .item-row[aria-pressed="true"],.app[data-theme="night"][data-module="bag"] .item-row.is-pointer-active,.app[data-theme="night"][data-module="bag"] .item-row.is-focus-active{background:linear-gradient(90deg,#151619 0 82%,#b9843b 82% 100%);color:#fff}
+.app[data-theme="night"][data-module="bag"] .item-description{color:#f3e8d1}
+.app[data-theme="night"][data-module="bag"] .item-description p{color:#f3e8d1}
+.app[data-theme="night"][data-module="bag"] .item-description::before{background:#89602d}
+.app[data-theme="night"][data-module="bag"] .bag-ribbon-track::before{background:#89602d}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list{display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:auto;padding:7px 2px 0}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .party-member{flex:0 0 auto;width:100%;height:clamp(52px,8cqh,64px);grid-template-columns:38px minmax(0,1fr) 42px;padding:5px 8px;gap:6px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-sprite{width:34px;height:34px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-top strong{font-size:12px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-gender{width:17px;height:17px;font-size:11px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-info{grid-template-rows:auto 5px auto;gap:2px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-hp{height:5px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-bottom{font-size:10px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-party-list .member-level{font-size:13px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button .bag-cat-icon{filter:grayscale(1) brightness(0)}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button[aria-pressed="true"] .bag-cat-icon{filter:grayscale(1) brightness(0) invert(1)}
+.app[data-theme="night"][data-module="bag"] .bag-cats button[aria-pressed="true"] .bag-cat-icon{filter:grayscale(1) brightness(0) invert(1)}
+</style>
+
+
+<style>
+/* Portrait bag reuses the team portrait template geometry exactly. Only the fills change to the bag palette. */
+.demo[data-layout="portrait"] .app[data-module="bag"]{
+  --portrait-bag-base:#f5b719;
+  --portrait-bag-main-fill:linear-gradient(128deg,#fff8fa 0%,#f9e9f0 48%,#f6edf0 100%);
+  --portrait-bag-stripe-fill:#e5a600;
+  --portrait-bag-main-shape:polygon(0 0,81.2% 0,3.2% 100%,0 100%);
+  --portrait-bag-stripe-shape:polygon(81% 0,99% 0,21% 100%,3% 100%);
+}
+.demo[data-layout="portrait"] .app[data-theme="night"][data-module="bag"]{
+  --portrait-bag-base:#403a2e;
+  --portrait-bag-main-fill:linear-gradient(128deg,#34333a 0%,#3b353a 52%,#3e383d 100%);
+  --portrait-bag-stripe-fill:#65502c;
+}
+.demo[data-layout="portrait"] .app[data-module="bag"] .backdrop{background:var(--portrait-bag-base)}
+.demo[data-layout="portrait"] .app[data-module="bag"] .backdrop::before{
+  content:"";
+  background:var(--portrait-bag-main-fill);
+  clip-path:var(--portrait-bag-main-shape);
+}
+.demo[data-layout="portrait"] .app[data-module="bag"] .backdrop::after{
+  content:"";
+  background:var(--portrait-bag-stripe-fill);
+  clip-path:var(--portrait-bag-stripe-shape);
+}
+/* Keep portrait layout geometry separate from the landscape grid. */
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-layout{
+  grid-template-columns:1fr;
+  grid-template-rows:9% minmax(0,1fr) minmax(0,38%);
+  grid-template-areas:"heading" "content" "party";
+}
+</style>
+
+
+<style>
+/* Six-member portrait team fit: reserve the action bar, then split the visible canvas between hero and all six rows. */
+.demo[data-layout="portrait"] .app[data-view="team"] .party-screen{
+  height:100%;
+  grid-template-rows:13% 32% 55%;
+}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero{padding:4px 10px 6px}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero .profile-sprite{width:150px;height:150px;max-width:52%;max-height:66%}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero-info{margin:2px 0 0;gap:0}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero-info strong{font-size:14px}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero-info span{font-size:9px}
+.demo[data-layout="portrait"] .app[data-view="team"] .swsh-preview-controls{margin:3px auto 0}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-list{gap:6px;padding:4px 0 6px;overflow:hidden}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-member{min-height:48px;height:48px;grid-template-columns:34px minmax(0,1fr) 42px;padding:4px 8px;gap:5px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-sprite{width:30px;height:30px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-info{grid-template-rows:auto 4px auto;gap:1px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-top strong{font-size:12px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-gender{width:17px;height:17px;font-size:11px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-hp{height:4px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-bottom{font-size:9px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-level{font-size:13px}
+</style>
+
+
+<style>
+/* Portrait team balance pass: thicker rows and a larger hero sprite while keeping all six visible. */
+.demo[data-layout="portrait"] .app[data-view="team"] .party-screen{grid-template-rows:12% 29% 59%}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero{padding:2px 10px 4px}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero .profile-sprite{width:190px;height:170px;max-width:70%;max-height:78%}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero-info{margin:1px 0 0;gap:0}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero-info strong{font-size:15px}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero-info span{font-size:9px}
+.demo[data-layout="portrait"] .app[data-view="team"] .swsh-preview-controls{margin:2px auto 0}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-list{width:90%;max-width:350px;gap:5px;padding:4px 0 5px}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-member{min-height:54px;height:54px;grid-template-columns:40px minmax(0,1fr) 46px;padding:5px 10px;gap:6px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-sprite{width:34px;height:34px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-info{grid-template-rows:auto 5px auto;gap:2px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-top strong{font-size:13px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-gender{width:18px;height:18px;font-size:11px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-hp{height:5px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-bottom{font-size:10px}
+.demo[data-layout="portrait"] .app[data-view="team"] .member-level{font-size:14px}
+</style>
+
+
+<style>
+/* Keep the larger portrait hero usable: reserve enough height for sprite, name and switch control. */
+.demo[data-layout="portrait"] .app[data-view="team"] .party-screen{grid-template-rows:12% 31% 57%}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero .profile-sprite{width:200px;height:125px;max-width:72%;max-height:none;object-fit:contain}
+</style>
+
+
+<style>
+/* Hero icons are 136x112 atlas canvases with transparent margins; scale only the portrait hero artwork, not row icons. */
+.demo[data-layout="portrait"] .app[data-view="team"] .party-hero .profile-sprite{transform:translateY(-10px) scale(1.25);transform-origin:center center}
+</style>
+
+
+<style>
+/* Use the full portrait team-list height evenly, and shorten each row horizontally. */
+.demo[data-layout="portrait"] .app[data-view="team"] .party-list{
+  width:84%;
+  max-width:340px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:repeat(6,minmax(0,1fr));
+  align-content:stretch;
+  justify-items:stretch;
+  gap:6px;
+  padding:6px 0 8px;
+}
+.demo[data-layout="portrait"] .app[data-view="team"] .party-member{
+  width:100%;
+  min-height:0;
+  height:100%;
+}
+</style>
+
+<style>
+/* Keep the selected bag category in a wide, stationary slot. */
+.app[data-module="bag"] .bag-layout{grid-template-columns:40% 60%;grid-template-rows:13.2% minmax(0,1fr)}
+.app[data-module="bag"] .screen-content,.app[data-module="bag"] .bag-layout{overflow:visible}
+.app[data-module="bag"] .bag-category-nav{overflow:visible}
+.app[data-module="bag"] .bag-cats{overflow:visible}
+.app[data-module="bag"] .bag-cats button{position:relative;z-index:0;overflow:visible;transition:transform .16s ease}
+.app[data-module="bag"] .bag-cats button[aria-pressed="true"]{z-index:2;transform:none}
+.app[data-module="bag"] .bag-cats button .bag-cat-icon{transition:transform .16s ease,filter .16s ease;transform-origin:center}
+.app[data-module="bag"] .bag-cats button[aria-pressed="true"] .bag-cat-icon{transform:scale(1.18);filter:grayscale(1) brightness(0)}
+.app[data-module="bag"] .bag-cats button[aria-pressed="true"]::before{content:none}
+.app[data-module="bag"] .bag-slant{left:26%;width:48%}
+.app[data-module="bag"] .bag-layout::before{left:83%;right:auto;top:76.6%;bottom:auto;width:46.4%;height:77.4%;opacity:.4;background-color:transparent;background-image:url("assets/bag/bag-mark-full.png");background-repeat:no-repeat;background-position:center;background-size:contain;mask:none;-webkit-mask:none;transform:translate(-50%,-50%) rotate(-25deg);transform-origin:center}
+.app[data-module="bag"] .bag-heading{padding-right:0}
+.app[data-module="bag"] .bag-heading img{width:min(100%,520px);height:100%;max-height:100%;object-fit:contain;object-position:left center}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:9% minmax(0,1fr) minmax(0,38%);overflow:visible}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-layout::before{display:none}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-heading img{width:min(86%,350px);height:90%;max-height:56px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button .bag-cat-icon{filter:grayscale(1) brightness(0) invert(1)}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button[aria-pressed="true"] .bag-cat-icon{filter:grayscale(1) brightness(0)}
+.demo[data-layout="portrait"] .app[data-theme="night"][data-module="bag"] .bag-cats button[aria-pressed="true"] .bag-cat-icon{filter:grayscale(1) brightness(0)}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-slant{left:26%;width:48%}
+.app[data-theme="night"][data-module="bag"] .bag-cats button[aria-pressed="true"] .bag-cat-icon{filter:grayscale(1) brightness(0)}
+
+/* Bag composition pass: information takes the former party column; item rows stay compact. */
+.app[data-module="bag"] .bag-layout{
+  grid-template-columns:40% 60%;
+  grid-template-rows:13.2% minmax(0,1fr);
+  grid-template-areas:"heading content" "description content";
+}
+.app[data-module="bag"] .bag-content{
+  grid-template-rows:auto auto 30px minmax(0,1fr);
+  grid-template-areas:"head" "cats" "ribbon" "items";
+  padding:0 1.5% 0 2.5%;
+}
+.app[data-module="bag"] .bag-content-head{justify-content:flex-end}
+.app[data-module="bag"] .item-list{
+  grid-area:items;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  min-height:0;
+  overflow:auto;
+  padding:4px 0 8px;
+}
+.app[data-module="bag"] .item-row{
+  flex:0 0 auto;
+  width:88%;
+  min-height:clamp(46px,5.4cqh,60px);
+  grid-template-columns:clamp(28px,3.2cqw,40px) minmax(0,1fr) clamp(54px,6.8cqw,78px);
+  gap:8px;
+  padding:0 0 0 3%;
+  border-radius:999px;
+  background:transparent;
+  color:#17130b;
+  text-align:left;
+  transition:background .16s ease,color .16s ease,transform .16s ease;
+}
+.app[data-module="bag"] .item-row .item-icon{
+  display:block;
+  width:clamp(25px,3cqw,36px);
+  height:clamp(25px,3cqw,36px);
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+.app[data-module="bag"] .item-row .row-name{
+  min-width:0;
+  overflow:hidden;
+  font-size:clamp(14px,1.8cqw,21px);
+  font-weight:650;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.app[data-module="bag"] .item-row .row-meta{
+  align-self:stretch;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-width:0;
+  margin-right:0;
+  padding:0 9px 0 12px;
+  clip-path:none;
+  background:transparent;
+  color:#17130b;
+  font-size:clamp(15px,1.8cqw,21px);
+  font-weight:600;
+}
+.app[data-module="bag"] .item-row .row-meta b{font-size:1.12em;font-weight:750}
+.app[data-module="bag"] .item-row[aria-pressed="true"],
+.app[data-module="bag"] .item-row.is-pointer-active,
+.app[data-module="bag"] .item-row.is-focus-active{overflow:hidden;background:linear-gradient(114deg,#161719 0%,#161719 82%,#e5760b 82.1%,#e5760b 100%);color:#fff}
+.app[data-module="bag"] .item-description{
+  grid-area:description;
+  grid-row:auto;
+  grid-column:auto;
+  align-self:stretch;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  min-width:0;
+  min-height:0;
+  margin:3% 7% 5% 0;
+  padding:0 7% 6%;
+  overflow:hidden;
+  border:0;
+  border-radius:18px;
+  background:rgba(255,255,255,.46);
+  color:#17130b;
+}
+.app[data-module="bag"] .item-description::before{position:absolute;z-index:0;left:0;right:-4%;top:0;flex:0 0 auto;height:clamp(28px,5cqh,48px);margin:0;clip-path:polygon(0 0,100% 0,97% 100%,0 100%);background:#e8871d}
+.app[data-module="bag"] .item-description h3{position:relative;z-index:1;display:flex;align-items:center;flex:0 0 clamp(28px,5cqh,48px);margin:0 0 14px;color:#fff;font-size:clamp(16px,2cqw,24px)}
+.app[data-module="bag"] .item-description p{font-size:clamp(13px,1.45cqw,17px);line-height:1.65}
+.app[data-module="bag"] .item-description p:last-child{display:none}
+.app[data-theme="night"][data-module="bag"] .item-description{background:rgba(30,30,34,.68);color:#f3e8d1}
+.app[data-theme="night"][data-module="bag"] .item-description p{color:#f3e8d1}
+.app[data-theme="night"][data-module="bag"] .item-description::before{background:#89602d}
+.app[data-theme="night"][data-module="bag"] .item-row{color:#f3e8d1}
+.app[data-theme="night"][data-module="bag"] .item-row[aria-pressed="true"],
+.app[data-theme="night"][data-module="bag"] .item-row.is-pointer-active,
+.app[data-theme="night"][data-module="bag"] .item-row.is-focus-active{overflow:hidden;background:linear-gradient(114deg,#161719 0%,#161719 82%,#89602d 82.1%,#89602d 100%);color:#fff}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-layout{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:9% minmax(0,1fr) 23%;
+  grid-template-areas:"heading" "content" "description";
+  gap:0;
+  padding:2% 3.8cqw 8px;
+}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-content{
+  grid-template-rows:24px auto 24px minmax(0,1fr);
+  grid-template-areas:"head" "cats" "ribbon" "items";
+  padding:0 1%;
+}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-row{
+  width:91%;
+  min-height:38px;
+  grid-template-columns:27px minmax(0,1fr) 54px;
+  gap:6px;
+  padding-left:3%;
+}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-row .item-icon{width:25px;height:25px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-row .row-name,
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-row .row-meta{font-size:13px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-description{
+  margin:5px 0 0;
+  padding:0 5% 8px;
+  border-radius:12px;
+  grid-row:auto;
+  grid-column:auto;
+}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-description::before{left:0;right:-3%;top:0;height:24px;margin:0}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-description h3{flex-basis:24px;font-size:14px;margin-bottom:5px}
+.demo[data-layout="portrait"] .app[data-module="bag"] .item-description p{font-size:11px;line-height:1.35}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-content{position:static}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-content-head{position:static}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-category-nav>button{color:#17130b}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-money{
+  position:absolute;
+  top:3.5%;
+  right:6%;
+  z-index:4;
+  padding:0;
+  color:#17130b;
+  font-size:clamp(13px,3.4cqw,17px);
+}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button,
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button[aria-pressed="false"]{
+  background:transparent;
+}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button .bag-cat-icon{
+  filter:grayscale(1) brightness(0);
+}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button[aria-pressed="true"]{
+  background:transparent;
+  transform:none;
+}
+.demo[data-layout="portrait"] .app[data-module="bag"] .bag-cats button[aria-pressed="true"] .bag-cat-icon{
+  filter:grayscale(1) brightness(0) invert(1) drop-shadow(1px 0 0 #17130b) drop-shadow(-1px 0 0 #17130b) drop-shadow(0 1px 0 #17130b) drop-shadow(0 -1px 0 #17130b);
+}
+.demo[data-layout="portrait"] .app[data-theme="night"][data-module="bag"] .bag-cats button .bag-cat-icon{filter:grayscale(1) brightness(0) invert(1)}
+.demo[data-layout="portrait"] .app[data-theme="night"][data-module="bag"] .bag-cats button[aria-pressed="true"] .bag-cat-icon{
+  filter:grayscale(1) brightness(0) invert(1) drop-shadow(1px 0 0 #17130b) drop-shadow(-1px 0 0 #17130b) drop-shadow(0 1px 0 #17130b) drop-shadow(0 -1px 0 #17130b);
+}
+</style>
 </head>
 <body>
 <main class="demo" id="demo" data-layout="landscape">
@@ -461,29 +973,66 @@ button:focus-visible{outline:3px solid #3579bd;outline-offset:2px}
 
   <section class="design-notes" aria-label="设计取舍">
     <div><strong>方向：按屏幕适配</strong>大屏沿用剑盾的横向菜单关系；手机纵向重排，触控尺寸和文字不随整屏缩小。</div>
-    <div><strong>手机：保留神韵，调整结构</strong>原版偏 16:9 横屏，大图标和并排资料直接压进手机会显得拥挤；竖屏改成单列页面与分层返回。</div>
+    <div><strong>手机：保留神韵，调整结构</strong>原版偏 16:9 横屏，大图标和并排资料直接压进手机会显得拥挤；竖屏菜单独立排为两列五行，页面内容按手机屏幕重排。</div>
     <div><strong>弦九：只保留功能接口</strong>沿用数据读取、业务动作和宿主写回契约；视觉模板、布局、CSS 与主题由剑盾版自己负责。</div>
   </section>
   <p class="source-note">交互：点击菜单与条目；队伍先选中再点“查看详情”；Esc / Backspace 返回，方向键移动，Enter 确认。图标和精灵图仅用于本地样稿。</p>
 </main>
 
+
 <script>
 "use strict";
+// Icon geometry reused from src/swsh/swsh-icons.js for reliable standalone local preview.
+function swshIcon(key,size){
+  var art={
+    bag:'<g transform="rotate(-12 24 24)"><path d="M15 18.5v-3.2c0-6 3.7-10 9-10s9 4 9 10v3.2"/><path d="M13.5 18c-3 .2-5 2.5-5 5.7V38c0 3 2.4 5.4 5.4 5.4h20.2c3 0 5.4-2.4 5.4-5.4V23.7c0-3.2-2-5.5-5-5.7"/><path d="M16.2 17.8c1.9-3.4 4.3-4.9 7.8-4.9s5.9 1.5 7.8 4.9M13.8 19.2v7.1c0 3.3 3 5.8 6.1 5.8h8.2c3.2 0 6.1-2.5 6.1-5.8v-7.1"/><path class="swsh-icon-detail" d="M20.4 21.5c1.8-1.3 5.4-1.3 7.2 0M20 26h8m-4-5v9M8.5 25l-3 2.3v9.2l3 2.2M39.5 25l3 2.3v9.2l-3 2.2"/></g>',
+    box:'<g transform="rotate(-5 24 24)"><rect x="5" y="9" width="38" height="26" rx="5"/><path d="M5 29h38M12 35v4h24v-4M12 39h24"/><circle cx="16" cy="19" r="4.8"/><path class="swsh-icon-detail" d="M16 14.2v9.6m-4.8-4.8h9.6M27 17h10m-10 5h7"/></g>',
+    rel:'<g transform="rotate(-10 24 24)"><path d="M8 9h32v28H8z"/><path d="M13 32h22M15 16a4.2 4.2 0 1 1 8.4 0 4.2 4.2 0 0 1-8.4 0zM12.5 27c.4-4.1 3-6.1 6.7-6.1s6.3 2 6.7 6.1"/><path class="swsh-icon-detail" d="M29 16h6m-6 4h6m-6 4h4"/></g>',
+    rivals:'<path d="M10 36c0-5.3 3.1-8.7 8.5-9.4M38 36c0-5.3-3.1-8.7-8.5-9.4"/><circle cx="17" cy="19" r="5"/><circle cx="31" cy="19" r="5"/><path d="M8.5 37h31M23.5 35v-4.5m1-5.7 3-3"/><path class="swsh-icon-detail" d="m10 11 4-3m20 0 4 3"/>',
+    breeding:'<path d="M24 5c8 0 15 13 15 24a15 15 0 0 1-30 0C9 18 16 5 24 5z"/><path class="swsh-icon-detail" d="M15 28c1 6.2 4.3 9.4 9 9.4m7-22 2.2 4.7m-14.1 2.4 2.3-2.6 2.5 2.1 2.3-2.1 2.6 2.6"/>',
+    pokedex:'<g transform="rotate(-15 24 24)"><rect x="10" y="6" width="31" height="35" rx="5"/><path d="M10 15H7.5a3 3 0 0 0-3 3v19a3 3 0 0 0 3 3H10M15 17h21v13H15z"/><circle cx="23" cy="23.5" r="4.5"/><path class="swsh-icon-detail" d="M16 11h12m4 0h3M15 34h11m4 0h6M16 38h5m4 0h4"/></g>',
+    badge:'<path d="M24 5 29 11 37 9 36 19 42 24 36 29 37 39 29 37 24 43 19 37 11 39 12 29 6 24 12 19 11 9 19 11z"/><path d="M24 14 29 19 34 24 29 29 24 34 19 29 14 24 19 19z"/><path class="swsh-icon-detail" d="M24 17v14m-7-7h14"/>',
+    map:'<g transform="rotate(-8 24 24)"><path d="M5 11 17 7l14 4 12-4v31l-12 4-14-4-12 4zM17 7v31M31 11v31"/><circle cx="25" cy="21" r="4"/><path class="swsh-icon-detail" d="m24.5 25 5 8m-11-6-5 6m23-14 3-2"/></g>',
+    settings:'<path d="M8.9 4.52 10.25 2.05 13.75 2.05 15.1 4.52 17.79 3.73 20.27 6.21 19.48 8.9 21.95 10.25 21.95 13.75 19.48 15.1 20.27 17.79 17.79 20.27 15.1 19.48 13.75 21.95 10.25 21.95 8.9 19.48 6.21 20.27 3.73 17.79 4.52 15.1 2.05 13.75 2.05 10.25 4.52 8.9 3.73 6.21 6.21 3.73z" transform="scale(2)"/><circle cx="24" cy="24" r="5.4"/><circle class="swsh-icon-detail" cx="24" cy="24" r="2.2"/>',
+    typechart:'<circle cx="12.5" cy="24" r="8"/><circle cx="35.5" cy="24" r="8"/><path d="M20.5 24h7m-3-3 3 3-3 3"/><path class="swsh-icon-detail" d="M9 24h7m-3.5-3.5v7M32 24h7"/>',
+    pin:'<path d="M24 43S10 28 10 19a14 14 0 0 1 28 0c0 9-14 24-14 24z"/><circle cx="24" cy="19" r="5.5"/>',
+    news:'<g transform="rotate(-6 24 24)"><path d="M9 7h31v32H12a6 6 0 0 1-6-6V13h3"/><path d="M9 33H6m8-20h9v9h-9z"/><path class="swsh-icon-detail" d="M28 14h8m-8 4h8m-22 9h22m-22 5h18"/></g>',
+    globe:'<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-6 5-9 11-9 18s3 13 9 18M24 6c6 5 9 11 9 18s-3 13-9 18"/><path class="swsh-icon-detail" d="M10 15h28m-28 18h28"/>',
+    schedule:'<rect x="7" y="10" width="34" height="32" rx="3"/><path d="M7 19h34M15 6v8M33 6v8"/><path class="swsh-icon-detail" d="M14 26h6m7 0h6m-19 7h6m7 0h6"/>',
+    command:'<rect x="5" y="11" width="38" height="27" rx="5"/><path d="M11 18h4m5 0h4m5 0h4M11 25h4m5 0h4m5 0h4M16 32h16"/><path class="swsh-icon-detail" d="M37 18h2m-2 7h2"/>',
+    training:'<path d="M24 8v31m-9-9 9 9 9-9M9 13h30M9 13l4 9h22l4-9"/><path d="M13 22c0 5 4.3 8 11 8s11-3 11-8"/><path class="swsh-icon-detail" d="M18 13v4m12-4v4M19 43h10"/>',
+    dodge:'<path d="M7 29h18l-5 6m5-6-5-6M11 17h30m-8-6 8 6-8 6M6 39h31"/><path class="swsh-icon-detail" d="M7 22h8m19 7h7"/>',
+    initiative:'<path d="M28 4 11 27h12l-3 17 17-24H25z"/><path class="swsh-icon-detail" d="m25 13-6 10h9m-2 3-3 9"/>',
+    guard:'<path d="M24 5 40 11v12c0 11-6.8 17.5-16 21-9.2-3.5-16-10-16-21V11z"/><path d="m15 24 6 6 12-13"/><path class="swsh-icon-detail" d="M13 15 24 11l11 4"/>',
+    revive:'<path d="M24 43c-9 0-15-5.5-15-14 0-8 5-13.5 6-20 4 2.5 6 6.5 5.5 11C24 16 26 10 27 5c8 7 12 14 12 23 0 9-6 15-15 15z"/><path d="M24 41c-4.5 0-7.5-3-7.5-7.3 0-4.1 3-6.6 4.2-9.7 3.4 2 4.4 5 4 7.3 2.3-2 3.4-4.7 3.7-7.2 3.8 3.3 5.6 6.6 5.6 10.1 0 4.4-3 7.5-7.8 7.5z"/>',
+    mega:'<path d="m24 4 4.1 10.6L39 10l-4.6 10.9L45 25l-10.6 4.1L39 40l-10.9-4.6L24 46l-4.1-10.6L9 40l4.6-10.9L3 25l10.6-4.1L9 10l10.9 4.6z"/><path d="m17 31 2-12 5 8 5-8 2 12"/><path class="swsh-icon-detail" d="M18.5 34h11"/>',
+    clash:'<path d="M7 8 34 35m-3 4 8-8M41 8 14 35m3 4-8-8"/><path d="m6 5 8 3-5 5zM42 5l-8 3 5 5z"/><path class="swsh-icon-detail" d="M19 20 28 29m1-9-9 9"/>',
+    help:'<circle cx="24" cy="24" r="18"/><path d="M18.5 18a5.5 5.5 0 1 1 9.5 3.7c-2.6 2.1-4 3.2-4 6.3"/><circle cx="24" cy="34" r="1"/>',
+    arrow:'<path d="M7 24h34m-12-12 12 12-12 12"/>',
+    chevron:'<path d="m18 9 12 15-12 15"/>'
+  };
+  var px=Math.max(14,Math.min(48,Number(size)||24));
+  return '<svg class="swsh-icon swsh-icon-'+key+'" width="'+px+'" height="'+px+'" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(art[key]||art.pokedex)+'</svg>';
+}
 const MENU = [
   {key:"dex",label:"图鉴",icon:"xmenu_button_icon_pokedex_00^s-render.png",title:"POKÉDEX"},
   {key:"team",label:"宝可梦",icon:"xmenu_button_icon_pokemon_00^s-render.png",title:"POKÉMON"},
   {key:"bag",label:"包包",icon:"xmenu_button_icon_bag_00^s-render.png",title:"BAG"},
-  {key:"records",label:"记录",icon:"xmenu_button_icon_report_00^s-render.png",title:"RECORDS"},
+  {key:"badge",label:"联盟卡",nativeIcon:"icon_license.png",title:"LEAGUE CARD"},
+  {key:"box",label:"盒子",nativeIcon:"icon_camp.png",title:"POKÉMON BOX"},
   {key:"map",label:"城镇地图",icon:"xmenu_button_icon_map_00^s-render.png",title:"MAP"},
+  {key:"relations",label:"人际关系",nativeIcon:"icon_report.png",title:"RELATIONSHIPS"},
+  {key:"world",label:"世界",nativeIcon:"icon_live.png",title:"WORLD"},
+  {key:"battle",label:"战场",nativeIcon:"icon_bs.png",title:"BATTLE"},
   {key:"settings",label:"设置",icon:"xmenu_button_icon_config_00^s-render.png",title:"OPTIONS"}
 ];
 const PARTY = [
   {name:"敲音猴",dex:"#810",level:8,gender:"♂",types:["草"],hp:"19 / 26",exp:"328",nextExp:"91",trainer:"伯劳",trainerId:"852516",metDate:"2026年11月04日",metPlace:"化朗镇",metLevel:"Lv.5",ability:"茂盛",abilityDescription:"HP 减少的时候，草属性的招式威力会提高。",nature:"胆小",held:"无",stats:[19,14,14,11,11,17],sprite:"assets/pokemon/poke_icon_0810_00s_n.png",moves:[["抓","一般",34,35],["叫声","一般",39,40],["木枝突刺","草",35,40],["挑衅","恶",20,20]]},
   {name:"泪眼蜥",dex:"#816",level:7,gender:"♀",types:["水"],hp:"18 / 23",exp:"226",nextExp:"74",trainer:"伯劳",trainerId:"852516",metDate:"2026年11月04日",metPlace:"化朗镇",metLevel:"Lv.5",ability:"激流",abilityDescription:"HP 减少的时候，水属性的招式威力会提高。",nature:"认真",held:"无",stats:[26,16,15,27,18,24],sprite:"assets/pokemon/poke_icon_0816_00s_n.png",moves:[["拍击","一般",33,35],["水枪","水",24,25],["瞪眼","一般",30,30],["水之波动","水",18,20]]},
-  {name:"空位",dex:"—",level:"—",gender:"",types:[],hp:"空位",sprite:"",ability:"—",nature:"—",held:"—",stats:[0,0,0,0,0,0],moves:[]},
-  {name:"空位",dex:"—",level:"—",gender:"",types:[],hp:"空位",sprite:"",ability:"—",nature:"—",held:"—",stats:[0,0,0,0,0,0],moves:[]},
-  {name:"空位",dex:"—",level:"—",gender:"",types:[],hp:"空位",sprite:"",ability:"—",nature:"—",held:"—",stats:[0,0,0,0,0,0],moves:[]},
-  {name:"空位",dex:"—",level:"—",gender:"",types:[],hp:"空位",sprite:"",ability:"—",nature:"—",held:"—",stats:[0,0,0,0,0,0],moves:[]}
+  {name:"绿毛虫",dex:"#010",level:6,gender:"♂",types:["虫"],hp:"16 / 20",exp:"142",nextExp:"48",trainer:"伯劳",trainerId:"852516",metDate:"2026年11月04日",metPlace:"化朗镇",metLevel:"Lv.3",ability:"鳞粉",abilityDescription:"不会受到招式的追加效果影响。",nature:"温和",held:"无",stats:[20,15,13,10,12,14],sprite:"assets/pokemon/poke_icon_0010_00s_n.png",moves:[["撞击","一般",28,35],["吐丝","虫",38,40]]},
+  {name:"妙蛙种子",dex:"#001",level:9,gender:"♀",types:["草","毒"],hp:"24 / 29",exp:"401",nextExp:"116",trainer:"伯劳",trainerId:"852516",metDate:"2026年11月04日",metPlace:"化朗镇",metLevel:"Lv.5",ability:"茂盛",abilityDescription:"HP 减少的时候，草属性的招式威力会提高。",nature:"内敛",held:"无",stats:[29,16,17,23,22,16],sprite:"assets/pokemon/poke_icon_0001_00s_n.png",moves:[["撞击","一般",30,35],["藤鞭","草",24,25],["生长","一般",39,40]]},
+  {name:"小火龙",dex:"#004",level:10,gender:"♂",types:["火"],hp:"27 / 31",exp:"526",nextExp:"143",trainer:"伯劳",trainerId:"852516",metDate:"2026年11月04日",metPlace:"化朗镇",metLevel:"Lv.5",ability:"猛火",abilityDescription:"HP 减少的时候，火属性的招式威力会提高。",nature:"急躁",held:"无",stats:[31,20,16,24,17,25],sprite:"assets/pokemon/poke_icon_0004_00s_n.png",moves:[["抓","一般",31,35],["叫声","一般",38,40],["火花","火",22,25]]},
+  {name:"杰尼龟",dex:"#007",level:8,gender:"♀",types:["水"],hp:"21 / 25",exp:"362",nextExp:"98",trainer:"伯劳",trainerId:"852516",metDate:"2026年11月04日",metPlace:"化朗镇",metLevel:"Lv.4",ability:"激流",abilityDescription:"HP 减少的时候，水属性的招式威力会提高。",nature:"大胆",held:"无",stats:[25,15,22,17,21,14],sprite:"assets/pokemon/poke_icon_0007_00s_n.png",moves:[["撞击","一般",30,35],["水枪","水",23,25],["缩入壳中","水",37,40]]}
 ];
 const DEX = [
   {no:"001",name:"敲音猴",caught:true,seen:true,index:0},
@@ -494,14 +1043,14 @@ const DEX = [
   {no:"006",name:"闪焰王牌",caught:false,seen:false,index:1}
 ];
 const BAGS = [
-  {name:"回复",icon:"回复.png",color:"#ffa6c4",items:[["伤药","回复少量 HP。",4],["解麻药","治愈麻痹状态。",2],["解毒药","治愈中毒状态。",3]]},
-  {name:"精灵球",icon:"精灵球.png",color:"#ff9494",items:[["精灵球","捕捉野生宝可梦的道具。",12],["超级球","比精灵球更容易捕捉。",5],["高级球","捕捉能力较强的球。",2]]},
-  {name:"战斗道具",icon:"战斗道具.png",color:"#ffb98b",items:[["攻击增强剂","战斗中提升攻击。",2],["速度增强剂","战斗中提升速度。",1]]},
-  {name:"树果",icon:"树果.png",color:"#86c270",items:[["樱子果","治愈麻痹状态。",3],["桃桃果","治愈中毒状态。",2]]},
-  {name:"道具",icon:"道具.png",color:"#94c8ff",items:[["全满药","回复 HP 并治愈异常状态。",1],["经验糖果 S","给予宝可梦少量经验。",4]]},
-  {name:"招式学习器",icon:"招式学习器.png",color:"#c49dff",items:[["招式学习器 01","让宝可梦学会新的招式。",1],["招式记录 12","记录可学习的招式。",2]]},
-  {name:"重要物品",icon:"重要物品.png",color:"#ffdf94",items:[["宝可梦图鉴","记录遇见和捕获的宝可梦。",1],["自行车","可以快速移动的折叠自行车。",1]]},
-  {name:"食材",icon:"食材.png",color:"#7fd4c0",items:[["咖喱食材","用于露营烹饪。",4],["新鲜香草","提升料理风味。",2]]}
+  {name:"回复",icon:"回复.png",color:"#ffa6c4",items:[["伤药","回复少量 HP。",4,"0017"],["解麻药","治愈麻痹状态。",2,"0022"],["解毒药","治愈中毒状态。",3,"0019"]]},
+  {name:"精灵球",icon:"精灵球.png",color:"#ff9494",items:[["精灵球","捕捉野生宝可梦的道具。",12,"0004"],["超级球","比精灵球更容易捕捉。",5,"0003"],["高级球","捕捉能力较强的球。",2,"0002"]]},
+  {name:"战斗道具",icon:"战斗道具.png",color:"#ffb98b",items:[["攻击增强剂","战斗中提升攻击。",2,"0027"],["速度增强剂","战斗中提升速度。",1,"0029"]]},
+  {name:"树果",icon:"树果.png",color:"#86c270",items:[["樱子果","治愈麻痹状态。",3,"0034"],["桃桃果","治愈中毒状态。",2,"0036"]]},
+  {name:"道具",icon:"道具.png",color:"#94c8ff",items:[["全满药","回复 HP 并治愈异常状态。",1,"0025"],["经验糖果 S","给予宝可梦少量经验。",4,"0033"]]},
+  {name:"招式学习器",icon:"招式学习器.png",color:"#c49dff",items:[["招式学习器 01","让宝可梦学会新的招式。",1,"0029"],["招式记录 12","记录可学习的招式。",2,"0029"]]},
+  {name:"重要物品",icon:"重要物品.png",color:"#ffdf94",items:[["宝可梦图鉴","记录遇见和捕获的宝可梦。",1,"0035"],["自行车","可以快速移动的折叠自行车。",1,"0038"]]},
+  {name:"食材",icon:"食材.png",color:"#7fd4c0",items:[["咖喱食材","用于露营烹饪。",4,"0037"],["新鲜香草","提升料理风味。",2,"0040"]]}
 ];
 const TABS = ["概要","数值","招式","信息","奖章"];
 const TAB_SVGS = [
@@ -513,7 +1062,22 @@ const TAB_SVGS = [
 ];
 const STAT_NAMES = ["HP","攻击","防御","特攻","特防","速度"];
 const TYPE_COLORS = {"草":"#61a94a","水":"#408bd1","一般":"#8c929c"};
-const S = {view:"home",stack:[],menu:0,party:0,tab:0,dex:0,bag:0,item:0,theme:"day"};
+const SETTINGS = [
+  {name:"语速",values:["慢","普通","快"],description:"可以选择 3 种\n不同的信息显示速度。"},
+  {name:"对战动画",values:["看","不看"],description:"选择对战时是否播放招式动画。"},
+  {name:"比赛规则",values:["替换","连战"],description:"选择胜出后是否替换当前队伍中的宝可梦。"},
+  {name:"同行／盒子",values:["自己选择","自动发送"],description:"选择新获得的宝可梦由你决定去向，或自动发送到盒子。"},
+  {name:"给宝可梦取昵称",values:["取昵称","不取昵称"],description:"设置获得宝可梦时是否为它取昵称。"},
+  {name:"陀螺仪感应器",values:["使用","不使用"],description:"设置是否使用陀螺仪感应器。"},
+  {name:"镜头　上／下",values:["默认","反转"],description:"选择镜头上下方向的操作设置。"},
+  {name:"滚动测试 08",values:["关闭","开启"],description:"临时测试项：验证设置列表向下滚动。"},
+  {name:"滚动测试 09",values:["关闭","标准","开启"],description:"临时测试项：验证滚动时选中行与选项对齐。"},
+  {name:"滚动测试 10",values:["选项 A","选项 B"],description:"临时测试项：验证滚动条位置随内容移动。"},
+  {name:"滚动测试 11",values:["默认","反转"],description:"临时测试项：验证滚动条拖动与滚轮同步。"},
+  {name:"滚动测试 12",values:["关闭","开启"],description:"临时测试项：验证列表末尾可滚动到位。"}
+];
+const SETTING_DEFAULTS = [2,1,1,0,0,0,0,0,1,0,1,0];
+const S = {view:"home",stack:[],menu:0,party:0,tab:0,dex:0,bag:0,item:0,setting:0,settingValues:SETTING_DEFAULTS.slice(),theme:"day"};
 let manualLayout=false;
 const $ = function(sel,root){return (root||document).querySelector(sel);};
 const app = $("#app"), demo = $("#demo");
@@ -526,6 +1090,7 @@ function committedSelection(){
   if(S.view==="party-detail")return app.querySelector('.detail-tab-icon[data-tab][aria-pressed="true"]');
   if(S.view==="dex")return app.querySelector('.data-row[aria-pressed="true"]');
   if(S.view==="bag")return app.querySelector('.item-row[aria-pressed="true"]')||app.querySelector('.bag-cats button[aria-pressed="true"]');
+  if(S.view==="settings")return app.querySelector('.setting-row.is-selected');
   return null;
 }
 function updateSelectionArrow(target){
@@ -557,6 +1122,46 @@ function setFocusedSelection(target){
   if(focusedSelection)focusedSelection.classList.add("is-focus-active");
   updateSelectionArrow();
 }
+function selectSetting(index,focus){
+  const rows=app.querySelectorAll(".setting-row[data-setting]");
+  if(!rows.length)return;
+  S.setting=Math.max(0,Math.min(rows.length-1,index));
+  rows.forEach(function(row,i){row.classList.toggle("is-selected",i===S.setting);});
+  const description=app.querySelector("#setting-description");
+  if(description)description.textContent=SETTINGS[S.setting].description;
+  updateSelectionArrow();
+  if(focus){rows[S.setting].focus();rows[S.setting].scrollIntoView({block:"nearest",behavior:"smooth"});}
+  updateSettingsScrollbar();
+}
+function updateSettingsScrollbar(){
+  const list=app.querySelector(".settings-rows"),track=app.querySelector(".settings-scrollbar");
+  if(!list||!track)return;
+  const thumb=track.querySelector(".settings-scrollbar-thumb"),viewport=list.clientHeight,total=list.scrollHeight,trackHeight=track.clientHeight;
+  if(!thumb||!trackHeight)return;
+  const maxScroll=Math.max(0,total-viewport),thumbHeight=maxScroll?Math.min(trackHeight,Math.max(24,trackHeight*viewport/total)):trackHeight;
+  const maxThumbTop=Math.max(0,trackHeight-thumbHeight),thumbTop=maxScroll?maxThumbTop*(list.scrollTop/maxScroll):0;
+  thumb.style.height=thumbHeight+"px";thumb.style.top=thumbTop+"px";
+  track.classList.toggle("is-disabled",maxScroll<=1);
+  track.setAttribute("aria-valuenow",String(maxScroll?Math.round(list.scrollTop/maxScroll*100):0));
+  const selected=app.querySelector(".setting-row.is-selected");
+  if(selected){const rowRect=selected.getBoundingClientRect(),listRect=list.getBoundingClientRect();if(rowRect.bottom<=listRect.top||rowRect.top>=listRect.bottom)selectionArrow.classList.remove("is-visible");else updateSelectionArrow(selected);}
+}
+function setSettingsScrollPosition(clientY,track){
+  const list=app.querySelector(".settings-rows"),thumb=track&&track.querySelector(".settings-scrollbar-thumb");
+  if(!list||!track||!thumb)return;
+  const trackRect=track.getBoundingClientRect(),travel=trackRect.height-thumb.offsetHeight,maxScroll=list.scrollHeight-list.clientHeight;
+  if(travel<=0||maxScroll<=0)return;
+  const ratio=Math.max(0,Math.min(1,(clientY-trackRect.top-thumb.offsetHeight/2)/travel));
+  list.scrollTop=ratio*maxScroll;updateSettingsScrollbar();
+}
+let settingsScrollbarDrag=null;
+function setSettingValue(rowIndex,valueIndex){
+  const setting=SETTINGS[rowIndex];if(!setting)return;
+  S.settingValues[rowIndex]=(valueIndex+setting.values.length)%setting.values.length;
+  const row=app.querySelector('.setting-row[data-setting="'+rowIndex+'"]');if(!row)return;
+  row.querySelectorAll(".setting-option").forEach(function(button){button.setAttribute("aria-pressed",String(Number(button.dataset.settingOption)===S.settingValues[rowIndex]));});
+}
+function resetSettings(){S.settingValues=SETTING_DEFAULTS.slice();S.setting=0;render();}
 function esc(value){return String(value).replace(/[&<>\"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];});}
 function monSprite(mon,cls){return mon.sprite ? '<img class="'+cls+'" src="'+esc(mon.sprite)+'" alt="">' : '<span class="'+cls+' empty-mon" aria-hidden="true">◌</span>';}
 function selectedMenu(){return MENU[S.menu];}
@@ -565,11 +1170,11 @@ function setTheme(theme){S.theme=theme;app.dataset.theme=theme;$("#themeToggle")
 function feedback(message){const box=$("#feedback");box.textContent=message;box.classList.add("show");clearTimeout(feedback.timer);feedback.timer=setTimeout(function(){box.classList.remove("show");},1500);}
 function pushView(view){S.stack.push(S.view);S.view=view;render();}
 function goBack(){if(S.stack.length){S.view=S.stack.pop();render();}else if(S.view!=="home"){S.view="home";render();}}
-function openMenuItem(item){if(item.key==="team"){pushView("team");return;}if(item.key==="dex"){pushView("dex");return;}if(item.key==="bag"){pushView("bag");return;}if(item.key==="settings"){pushView("settings");return;}if(item.key==="map"){pushView("map");return;}if(item.key==="records"){pushView(item.key);return;}}
+function openMenuItem(item){if(!item)return;pushView(item.key);}
 function activeModule(){return S.view==="party-detail"?"team":S.view;}
 function renderHome(){
-  const buttons=MENU.map(function(m,i){return '<button class="menu-entry selection-target" type="button" data-menu="'+i+'" aria-pressed="'+String(i===S.menu)+'" aria-label="'+esc(m.label)+'"><span class="disc"><img class="menu-icon-source" src="assets/menu/original/'+esc(m.icon)+'" alt=""></span><span class="menu-label">'+esc(m.label)+'</span></button>';}).join("");
-  return '<div class="home-screen"><div class="menu-grid" role="group" aria-label="主菜单">'+buttons+'</div><div class="home-hint" id="homeHint">'+esc(selectedMenu().label)+' · 按确认打开，返回键回到这里</div></div>';
+  const buttons=MENU.map(function(m,i){const icon=m.nativeIcon?'<img class="menu-icon-native" src="assets/menu/native/'+esc(m.nativeIcon)+'" alt="">':m.iconKey?swshIcon(m.iconKey,48).replace('class="swsh-icon ','class="menu-icon-svg swsh-icon '):'<img class="menu-icon-source" src="assets/menu/original/'+esc(m.icon)+'" alt="">';return '<button class="menu-entry selection-target" type="button" data-menu="'+i+'" aria-pressed="'+String(i===S.menu)+'" aria-label="'+esc(m.label)+'"><span class="disc">'+icon+'</span><span class="menu-label">'+esc(m.label)+'</span></button>';}).join("");
+  return '<div class="home-screen"><div class="menu-grid" role="group" aria-label="主菜单">'+buttons+'</div></div>';
 }
 function pokemonBanner(mon,cls){return '<div class="'+cls+'"><span class="pokeball-mark" aria-hidden="true"></span><strong class="banner-name">'+esc(mon.name)+'</strong><span class="banner-level">Lv.'+esc(mon.level)+'</span><span class="banner-gender">'+esc(mon.gender)+'</span></div>';}
 function partyHeroHTML(mon){return '<section class="party-hero"><div class="model-rings" aria-hidden="true"></div>'+monSprite(mon,"profile-sprite")+'<div class="party-hero-info"><strong>'+esc(mon.name)+'</strong><span>'+esc(mon.dex)+' · '+esc(mon.types.join(" / "))+'</span></div><div class="swsh-preview-controls" role="group" aria-label="切换队伍宝可梦"><button type="button" data-action="party-prev" aria-label="预览上一只宝可梦"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><span class="swsh-preview-ball" aria-hidden="true"></span><button type="button" data-action="party-next" aria-label="预览下一只宝可梦"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></section>';}
@@ -616,23 +1221,30 @@ function renderDex(){
 function dexFocusHTML(d){const p=PARTY[d.index],known=d.caught||d.seen,name=known?d.name:"未知宝可梦";return '<div class="detail-stage">'+(d.caught?monSprite(p,"big-sprite"):'<span class="big-sprite empty-mon">?</span>')+'<span class="stage-name">'+esc(name)+'</span></div><div class="dex-data"><div class="dex-number">No.'+d.no+'</div><h2>'+esc(d.caught||d.seen?d.name:"??????")+'</h2><div class="count-pair"><span class="count-chip">遇见 '+(d.seen?"✓":"—")+'</span><span class="count-chip">捕获 '+(d.caught?"✓":"—")+'</span></div><p class="stage-sub">选中条目保持编号、名称与状态列对齐。点选条目查看同页资料。</p></div>';}
 function bagIconMarkup(bag){return '<img class="bag-cat-icon" src="assets/bag-categories/'+esc(bag.icon)+'" alt="">';}
 function bagRibbonMarkup(layout,bag){
-  const width=100/BAGS.length,left=S.bag*width;
+  const width=48,left=26;
   return '<div class="bag-ribbon-track bag-ribbon-track--'+esc(layout)+'" aria-hidden="true"><span class="bag-slant bag-slant--'+esc(layout)+'" style="--bag-ribbon-left:'+left+'%;--bag-ribbon-width:'+width+'%;--bag-ribbon-color:'+esc(bag.color)+'">'+esc(bag.name)+'</span></div>';
+}
+function partyRowsMarkup(){
+  return PARTY.filter(function(p){return !!p.sprite;}).map(function(p){
+    const i=PARTY.indexOf(p),parts=p.hp.split("/").map(function(v){return Number(v.trim());}),ratio=parts[1]?Math.round(parts[0]/parts[1]*100):0;
+    return '<button class="party-member selection-target" type="button" data-party="'+i+'" aria-pressed="'+String(i===S.party)+'" aria-label="'+esc(p.name+"，等级 "+p.level)+'"><img class="member-sprite" src="'+esc(p.sprite)+'" alt=""><span class="member-info"><span class="member-top"><strong>'+esc(p.name)+'</strong><i class="member-gender">'+esc(p.gender)+'</i></span><span class="member-hp"><i class="'+(ratio<30?'low':'')+'" style="width:'+ratio+'%"></i></span><span class="member-bottom"><span>'+esc(p.hp)+'</span><span>'+esc(p.types.join(" / "))+'</span></span></span><span class="member-level">Lv.'+esc(p.level)+'</span></button>';
+  }).join("");
 }
 function renderBag(){
   const bag=BAGS[S.bag],items=bag.items;
   const cats=BAGS.map(function(b,i){return '<button class="selection-target" type="button" data-bag="'+i+'" aria-label="'+esc(b.name)+'" aria-pressed="'+String(i===S.bag)+'" style="--bag-cat-color:'+b.color+'">'+bagIconMarkup(b)+'<span>'+esc(b.name)+'</span></button>';}).join("");
-  const rows=bagRowsMarkup(items);
   const selected=items[S.item];
+  const bagLayout=demo.dataset.layout==="portrait"?"portrait":"landscape";
   const nav='<div class="bag-category-nav" style="--bag-cat-color:'+bag.color+'"><button type="button" data-action="bag-prev" aria-label="上一类"></button><div class="bag-cats" role="tablist" aria-label="背包分类">'+cats+'</div><button type="button" data-action="bag-next" aria-label="下一类"></button></div>';
-  return '<div class="bag-layout"><div class="bag-left"><div class="bag-heading"><img src="assets/bag/bag-title.png" alt="BAG"><span class="bag-money">₽ 31,400</span></div>'+nav+bagRibbonMarkup('landscape',bag)+bagRibbonMarkup('portrait',bag)+'<div class="item-list">'+rows+'</div></div><div class="item-description">'+bagDescriptionMarkup(selected)+'</div></div>';
+  return '<div class="bag-layout bag-layout--'+bagLayout+'" data-bag-layout="'+bagLayout+'"><header class="bag-heading"><img src="assets/bag/bag-title-black.png" alt="BAG"></header><section class="bag-content"><div class="bag-content-head"><span class="bag-content-title">'+esc(bag.name)+'</span><span class="bag-money">₽ 31,400</span></div>'+nav+bagRibbonMarkup('landscape',bag)+bagRibbonMarkup('portrait',bag)+'<div class="item-list">'+bagRowsMarkup(items)+'</div></section><section class="item-description">'+bagDescriptionMarkup(selected)+'</section></div>';
 }
-function bagRowsMarkup(items){return items.map(function(it,i){return '<button class="item-row selection-target" type="button" data-item="'+i+'" aria-pressed="'+String(i===S.item)+'"><span class="item-icon">✦</span><span class="row-name">'+esc(it[0])+'</span><span class="row-meta">×'+it[2]+'</span></button>';}).join("");}
+function bagRowsMarkup(items){return items.map(function(it,i){return '<button class="item-row selection-target" type="button" data-item="'+i+'" aria-pressed="'+String(i===S.item)+'"><img class="item-icon" src="assets/bag/items/item_'+esc(it[3]||"0017")+'.png" alt=""><span class="row-name">'+esc(it[0])+'</span><span class="row-meta"><span>×</span><b>'+it[2]+'</b></span></button>';}).join("");}
 function bagDescriptionMarkup(item){return '<h3>'+esc(item[0])+'</h3><p>'+esc(item[1])+'</p><p style="margin-top:9px">持有数量：×'+item[2]+'</p>';}
 function updateDexSelection(i){if(!DEX[i]||S.dex===i)return;S.dex=i;app.querySelectorAll(".data-row").forEach(function(row){row.setAttribute("aria-pressed",String(Number(row.dataset.dex)===i));});const focus=app.querySelector(".dex-focus");if(focus)focus.innerHTML=dexFocusHTML(DEX[i]);updateSelectionArrow();}
 function updateBagRibbon(){
   const bag=BAGS[S.bag];if(!bag)return;
-  const width=100/BAGS.length,left=S.bag*width;
+  const width=48,left=26;
+  const title=app.querySelector('.bag-content-title');if(title)title.textContent=bag.name;
   app.querySelectorAll(".bag-slant").forEach(function(ribbon){
     ribbon.style.setProperty("--bag-ribbon-left",left+"%");
     ribbon.style.setProperty("--bag-ribbon-width",width+"%");
@@ -644,11 +1256,22 @@ function updateBagRibbon(){
 }
 function updateBagCategory(i){if(!BAGS[i])return;S.bag=i;S.item=0;app.querySelectorAll(".bag-cats button").forEach(function(button){button.setAttribute("aria-pressed",String(Number(button.dataset.bag)===i));});updateBagRibbon();const list=app.querySelector(".item-list");if(list)list.innerHTML=bagRowsMarkup(BAGS[i].items);updateBagSelection(0);}
 function updateBagSelection(i){const bag=BAGS[S.bag];if(!bag||!bag.items[i])return;S.item=i;app.querySelectorAll(".item-row").forEach(function(row){row.setAttribute("aria-pressed",String(Number(row.dataset.item)===i));});const box=app.querySelector(".item-description");if(box)box.innerHTML=bagDescriptionMarkup(bag.items[i]);updateSelectionArrow();}
-function renderSettings(){return '<div class="settings-list"><div class="section-label"><span>显示设置</span><span>主题色由 HUD 管理</span></div><div class="setting-row"><span>HUD 主题</span><button class="primary-button" type="button" data-action="theme">'+(S.theme==="day"?"白天":"黑夜")+'　切换</button></div><div class="setting-row"><span>界面缩放</span><span class="setting-note">根据容器宽度重排</span></div><div class="setting-row"><span>操作提示</span><span class="setting-note">确认 A　返回 B</span></div><div class="setting-row"><span>配色管理</span><span class="setting-note">使用主题方案，不开放单独调色</span></div></div>';}
+function renderSettings(){const rows=SETTINGS.map(function(setting,i){const values=setting.values.map(function(value,j){return '<button class="setting-option" type="button" data-setting-option="'+j+'" aria-pressed="'+String(S.settingValues[i]===j)+'" aria-label="'+esc(setting.name)+'：'+esc(value)+'">'+esc(value)+'</button>';}).join('');return '<div class="setting-row setting-row--'+(setting.values.length===3?'three':'two')+(S.setting===i?' is-selected':'')+'" data-setting="'+i+'" tabindex="-1" aria-selected="'+String(S.setting===i)+'"><span class="setting-focus-base" aria-hidden="true"></span><span class="setting-label">'+esc(setting.name)+'</span>'+values+'</div>';}).join('');return '<section class="settings-screen" aria-label="设置"><img class="settings-title" src="assets/settings/scene-title-option-mask.png" alt="OPTION"><div class="settings-rows" role="list" aria-label="选项">'+rows+'</div><div class="settings-scrollbar" aria-hidden="true"><span class="settings-scrollbar-thumb"></span></div></section>';}
 function renderMap(){return '<div class="map-area" aria-label="示意地图"><div class="map-path"></div><span class="map-point" style="left:16%;top:27%"><b></b>木杆镇</span><span class="map-point" style="left:46%;top:53%"><b></b>机擎市</span><span class="map-point" style="left:76%;top:29%"><b></b>拳关市</span><span class="map-point" style="left:69%;top:72%"><b></b>旷野地带</span></div>';}
-function renderPlaceholder(key){const item=MENU.find(function(m){return m.key===key;});const label=item?item.label:"菜单";return '<div class="empty-state"><div><h2>'+esc(label)+'</h2><p>此处为交互样稿占位，不连接真实游戏数据。</p></div></div>';}
+function scaffoldIcon(key){return swshIcon(key,32);}
+function scaffoldPage(key){
+  const item=MENU.find(function(m){return m.key===key;});if(!item)return '<div class="empty-state"><div><h2>菜单</h2><p>尚无此页面。</p></div></div>';
+  const head='<header class="module-heading"><div><h2>'+esc(item.label)+'</h2><p>页面结构示意 · 当前为静态交互样稿</p></div><span class="module-kicker">'+esc(item.title)+'</span></header>';
+  let body='';
+  if(key==="badge")body='<div class="module-content scaffold-grid"><article class="scaffold-card"><div class="scaffold-icon"><img src="assets/menu/native/icon_license.png" alt=""></div><strong>训练家资料</strong><p>姓名、训练家编号与冒险记录。</p></article><article class="scaffold-card"><div class="scaffold-icon">'+scaffoldIcon("map")+'</div><strong>道馆挑战</strong><p>收集进度和联盟挑战状态。</p></article><article class="scaffold-card"><div class="scaffold-icon">'+scaffoldIcon("news")+'</div><strong>卡片外观</strong><p>展示卡背景与装饰的预览区域。</p></article><article class="scaffold-card"><strong>伯劳</strong><p>训练家编号　852516</p></article><article class="scaffold-card"><strong>冒险时间</strong><p>旅途记录将在此显示。</p></article><article class="scaffold-card"><strong>联盟资料</strong><p>徽章与挑战信息将在此汇总。</p></article></div>';
+  if(key==="box")body='<div class="module-content"><div class="section-label"><span>盒子 1 · 草地</span><span>6 / 30</span></div><div class="box-grid">'+PARTY.map(function(mon){return '<div class="box-slot"><img src="'+esc(mon.sprite)+'" alt="'+esc(mon.name)+'"></div>';}).join("")+'<div class="box-slot is-empty">＋</div><div class="box-slot is-empty">＋</div><div class="box-slot is-empty">＋</div><div class="box-slot is-empty">＋</div><div class="box-slot is-empty">＋</div><div class="box-slot is-empty">＋</div></div></div>';
+  if(key==="relations")body='<div class="module-content scaffold-list"><div class="section-label"><span>旅途中遇见的人</span><span>关系资料</span></div>'+[['赫普','劲敌 · 木杆镇','rivals'],['丹帝','冠军 · 伽勒尔','badge'],['索妮亚','研究者 · 宝可梦博士的孙女','news'],['玛俐','训练家 · 尖钉镇','rel']].map(function(row){return '<div class="scaffold-row"><span class="scaffold-icon">'+scaffoldIcon(row[2])+'</span><strong>'+esc(row[0])+'</strong><span class="row-meta">'+esc(row[1])+'</span></div>';}).join('')+'</div>';
+  if(key==="world")body='<div class="module-content world-map"><div class="world-route"></div><span class="world-stop" style="left:8%;top:18%"><i></i>木杆镇</span><span class="world-stop" style="left:37%;top:38%"><i></i>机擎市</span><span class="world-stop" style="left:65%;top:17%"><i></i>拳关市</span><span class="world-stop" style="left:49%;top:68%"><i></i>旷野地带</span><span class="world-stop" style="right:6%;bottom:12%"><i></i>冠军杯</span></div>';
+  if(key==="battle")body='<div class="module-content battle-arenas"><article class="battle-arena"><small>WILD AREA</small><strong>旷野对战</strong><p>遭遇与战斗信息展示区域</p></article><article class="battle-arena"><small>STADIUM</small><strong>竞技场</strong><p>对战队伍与状态展示区域</p></article></div>';
+  return '<div class="module-scaffold">'+head+body+'</div>';
+}
 function actionKey(key){return '<img class="action-key" src="assets/menu/original/button_icon_'+key+'_00^t.png" alt="'+key+'">';}
-function actionMarkup(){if(S.view==="home")return '<span class="action">'+actionKey("A")+'确定</span><span class="action">'+actionKey("R")+'记录</span><span class="action">'+actionKey("B")+'返回</span>';if(S.view==="team")return '<span class="action">'+actionKey("A")+'确定</span><span class="action">'+actionKey("Y")+'替换宝可梦</span><button class="action action-back" type="button" data-action="back">'+actionKey("B")+'返回</button>';if(S.view==="party-detail")return '<span class="action">'+actionKey("A")+'持有物</span><span class="action">'+actionKey("X")+'标记</span><button class="action action-back" type="button" data-action="back">'+actionKey("B")+'返回</button>';if(S.view==="dex")return '<span class="action">'+actionKey("A")+'选择条目</span><button class="action action-back" type="button" data-action="back">'+actionKey("B")+'返回菜单</button>';return '<span class="action">'+actionKey("A")+'确认</span><button class="action action-back" type="button" data-action="back">'+actionKey("B")+'返回</button>';}
+function actionMarkup(){if(S.view==="home")return '<span class="action">'+actionKey("A")+'确定</span>';if(S.view==="team")return '<span class="action">'+actionKey("A")+'确定</span><span class="action">'+actionKey("Y")+'替换宝可梦</span><button class="action action-back" type="button" data-action="back">'+actionKey("B")+'返回</button>';if(S.view==="party-detail")return '<span class="action">'+actionKey("A")+'持有物</span><span class="action">'+actionKey("X")+'标记</span><button class="action action-back" type="button" data-action="back">'+actionKey("B")+'返回</button>';if(S.view==="dex")return '<span class="action">'+actionKey("A")+'选择条目</span><button class="action action-back" type="button" data-action="back">'+actionKey("B")+'返回菜单</button>';if(S.view==="settings")return '<span class="action">'+actionKey("A")+'确定</span><button class="action action-back" type="button" data-action="settings-reset">'+actionKey("Y")+'初始化</button><button class="action action-back" type="button" data-action="back">'+actionKey("B")+'保存设置后退出</button>';return '<span class="action">'+actionKey("A")+'确认</span><button class="action action-back" type="button" data-action="back">'+actionKey("B")+'返回</button>';}
 function render(){
   const view=S.view,module=activeModule();
   app.dataset.view=view;app.dataset.module=module;app.dataset.theme=S.theme;
@@ -660,8 +1283,9 @@ function render(){
   else if(view==="bag")content=renderBag();
   else if(view==="settings")content=renderSettings();
   else if(view==="map")content=renderMap();
-  else content=renderPlaceholder(view);
+  else content=scaffoldPage(view);
   $("#screenContent").innerHTML=content;$("#actionbar").innerHTML=actionMarkup();
+  if(view==="settings"){const list=app.querySelector(".settings-rows"),track=app.querySelector(".settings-scrollbar");if(list){list.id="settingsRows";list.addEventListener("scroll",updateSettingsScrollbar,{passive:true});}if(track){track.removeAttribute("aria-hidden");track.setAttribute("role","scrollbar");track.setAttribute("aria-label","设置列表滚动条");track.setAttribute("aria-controls","settingsRows");track.setAttribute("aria-orientation","vertical");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");track.tabIndex=0;}requestAnimationFrame(updateSettingsScrollbar);}
   if(hoveredSelection&&!app.contains(hoveredSelection))hoveredSelection=null;
   if(focusedSelection&&!app.contains(focusedSelection))focusedSelection=null;
   updateSelectionArrow();
@@ -670,13 +1294,27 @@ function selectParty(i){if(!PARTY[i])return;S.party=i;render();}
 function stepParty(direction){const available=PARTY.map(function(p,i){return p.sprite?i:-1;}).filter(function(i){return i>=0;});if(!available.length)return;let at=available.indexOf(S.party);at=(at+direction+available.length)%available.length;selectParty(available[at]);}
 function selectDex(i){updateDexSelection(i);}
 function openDetails(){if(!PARTY[S.party].sprite){feedback("空位没有宝可梦资料");return;}S.tab=0;pushView("party-detail");}
+document.addEventListener("pointerdown",function(event){
+  const track=event.target.closest&&event.target.closest(".settings-scrollbar");
+  if(!track||S.view!=="settings"||track.classList.contains("is-disabled"))return;
+  settingsScrollbarDrag={track:track,pointerId:event.pointerId};
+  if(track.setPointerCapture)track.setPointerCapture(event.pointerId);
+  setSettingsScrollPosition(event.clientY,track);event.preventDefault();
+});
+document.addEventListener("pointermove",function(event){
+  if(!settingsScrollbarDrag||settingsScrollbarDrag.pointerId!==event.pointerId)return;
+  setSettingsScrollPosition(event.clientY,settingsScrollbarDrag.track);
+});
+function stopSettingsScrollbarDrag(event){if(settingsScrollbarDrag&&settingsScrollbarDrag.pointerId===event.pointerId){const track=settingsScrollbarDrag.track;settingsScrollbarDrag=null;if(track.hasPointerCapture&&track.hasPointerCapture(event.pointerId))track.releasePointerCapture(event.pointerId);}}
+document.addEventListener("pointerup",stopSettingsScrollbarDrag);
+document.addEventListener("pointercancel",stopSettingsScrollbarDrag);
 document.addEventListener("pointerover",function(event){
+  const settingRow=event.target.closest(".setting-row[data-setting]");if(settingRow&&S.view==="settings")selectSetting(Number(settingRow.dataset.setting),false);
   const target=selectionTarget(event.target);if(!target||target===selectionTarget(event.relatedTarget))return;
   setHoveredSelection(target);
   if(target.dataset.menu!==undefined&&S.view==="home"){
     const i=Number(target.dataset.menu);S.menu=i;
     app.querySelectorAll(".menu-entry").forEach(function(button){button.setAttribute("aria-pressed",String(Number(button.dataset.menu)===i));});
-    const hint=app.querySelector("#homeHint");if(hint)hint.textContent=selectedMenu().label+" · 按确认打开，返回键回到这里";
     return;
   }
   if(target.dataset.party!==undefined&&S.view==="team")previewParty(Number(target.dataset.party));
@@ -688,15 +1326,18 @@ document.addEventListener("pointerout",function(event){
   const from=selectionTarget(event.target),to=selectionTarget(event.relatedTarget);
   if(from&&from!==to&&from===hoveredSelection)setHoveredSelection(to);
 });
-document.addEventListener("focusin",function(event){const target=selectionTarget(event.target);if(target)setFocusedSelection(target);});
+document.addEventListener("focusin",function(event){const settingRow=event.target.closest(".setting-row[data-setting]");if(settingRow&&S.view==="settings")selectSetting(Number(settingRow.dataset.setting),false);const target=selectionTarget(event.target);if(target)setFocusedSelection(target);});
 document.addEventListener("focusout",function(event){
   const from=selectionTarget(event.target),to=selectionTarget(event.relatedTarget);
   if(from&&from!==to&&from===focusedSelection)setFocusedSelection(to);
 });
 document.addEventListener("click",function(event){
+  const settingRow=event.target.closest(".setting-row[data-setting]");if(settingRow&&S.view==="settings")selectSetting(Number(settingRow.dataset.setting),false);
   const target=event.target.closest("button");if(!target)return;
   if(target.dataset.layoutChoice){setLayout(target.dataset.layoutChoice,true);return;}
   if(target.id==="themeToggle"||target.dataset.action==="theme"){setTheme(S.theme==="day"?"night":"day");render();return;}
+  if(target.dataset.action==="settings-reset"){resetSettings();return;}
+  if(target.dataset.settingOption!==undefined&&S.view==="settings"){const row=target.closest(".setting-row[data-setting]");if(row)setSettingValue(Number(row.dataset.setting),Number(target.dataset.settingOption));updateSelectionArrow();return;}
   if(target.dataset.action==="back"){goBack();return;}
   if(target.dataset.action==="detail"){openDetails();return;}
   if(target.dataset.action==="party-prev"){stepParty(-1);return;}
@@ -706,7 +1347,7 @@ document.addEventListener("click",function(event){
   if(target.dataset.action==="prev-tab"){S.tab=(S.tab+TABS.length-1)%TABS.length;render();return;}
   if(target.dataset.action==="next-tab"){S.tab=(S.tab+1)%TABS.length;render();return;}
   if(target.dataset.menu!==undefined){S.menu=Number(target.dataset.menu);if(S.view==="home")render();openMenuItem(MENU[S.menu]);return;}
-  if(target.dataset.party!==undefined){const i=Number(target.dataset.party);if(i===S.party)openDetails();else selectParty(i);return;}
+  if(target.dataset.party!==undefined){const i=Number(target.dataset.party);if(S.view==="bag"){S.party=i;app.querySelectorAll(".bag-party-list .party-member").forEach(function(row){row.setAttribute("aria-pressed",String(Number(row.dataset.party)===i));});return;}if(i===S.party)openDetails();else selectParty(i);return;}
   if(target.dataset.tab!==undefined){S.tab=Number(target.dataset.tab);render();return;}
   if(target.dataset.dex!==undefined){selectDex(Number(target.dataset.dex));return;}
   if(target.dataset.bag!==undefined){updateBagCategory(Number(target.dataset.bag));return;}
@@ -716,7 +1357,16 @@ document.addEventListener("keydown",function(event){
   if(event.altKey||event.ctrlKey||event.metaKey)return;
   const k=event.key;
   if(k==="Escape"||k==="Backspace"||k.toLowerCase()==="b"){event.preventDefault();goBack();return;}
-  if(S.view==="home"){
+  if(S.view==="settings"){
+    if(event.target.closest&&event.target.closest(".settings-scrollbar")){const list=app.querySelector(".settings-rows"),step=Math.max(36,list.clientHeight*.14);if(k==="ArrowDown")list.scrollTop+=step;else if(k==="ArrowUp")list.scrollTop-=step;else if(k==="PageDown")list.scrollTop+=list.clientHeight*.85;else if(k==="PageUp")list.scrollTop-=list.clientHeight*.85;else if(k==="Home")list.scrollTop=0;else if(k==="End")list.scrollTop=list.scrollHeight;else return;event.preventDefault();return;}
+    const rows=app.querySelectorAll(".setting-row[data-setting]");
+    if(k==="ArrowDown"){selectSetting((S.setting+1)%rows.length,true);event.preventDefault();}
+    else if(k==="ArrowUp"){selectSetting((S.setting+rows.length-1)%rows.length,true);event.preventDefault();}
+    else if(k==="ArrowRight"){setSettingValue(S.setting,S.settingValues[S.setting]+1);event.preventDefault();}
+    else if(k==="ArrowLeft"){setSettingValue(S.setting,S.settingValues[S.setting]-1);event.preventDefault();}
+    else if(k.toLowerCase()==="y"){resetSettings();event.preventDefault();}
+    else if(k==="Enter"||k.toLowerCase()==="z"){event.preventDefault();}
+  }else if(S.view==="home"){
     if(k==="ArrowRight"||k.toLowerCase()==="d"){S.menu=(S.menu+1)%MENU.length;render();event.preventDefault();}
     else if(k==="ArrowLeft"||k.toLowerCase()==="a"){S.menu=(S.menu+MENU.length-1)%MENU.length;render();event.preventDefault();}
     else if(k==="ArrowDown"){S.menu=Math.min(MENU.length-1,S.menu+(demo.dataset.layout==="portrait"?2:4));render();event.preventDefault();}
@@ -741,6 +1391,7 @@ document.addEventListener("keydown",function(event){
 });
 setLayout(window.innerWidth<700?"portrait":"landscape",false);setTheme("day");render();
 window.addEventListener("resize",function(){if(!manualLayout)setLayout(window.innerWidth<700?"portrait":"landscape",false);});
+const previewDevice=document.querySelector(".device");if(previewDevice)previewDevice.addEventListener("transitionend",function(event){if(event.propertyName==="width"||event.propertyName==="aspect-ratio")updateSelectionArrow();});
 </script>
 </body>
 </html>
