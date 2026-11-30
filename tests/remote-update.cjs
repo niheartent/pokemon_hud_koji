@@ -9,7 +9,7 @@ try{for(const channel of ['bw2','swsh']){
   const dir=path.join(root,'src',channel),version=require(path.join(dir,'package.json')).version;
   const folder=channel==='bw2'?path.join(dir,'黑白2双版本-v'+version,'完整版'):path.join(dir,'HUD美化版-交付');
   const code=fs.readFileSync(path.join(folder,channel==='bw2'?'宝可梦HUD-完整版.js':'宝可梦HUD-剑盾风格.js'),'utf8');
-  const native=(channel==='swsh'?require('../src/swsh/upstream-core.cjs'):require('../src/shared/upstream-core.cjs'))();
+  const native=require('../src/shared/upstream-core.cjs')();
   const core=native.match(/var PK_VER='([^']+)'/)[1],nextCore=core.replace(/\d+$/,n=>Number(n)+1),nextUi=version.replace(/\d+$/,n=>Number(n)+1);
   const pkg=packageOf(code),future={...pkg,version:nextUi,beauty:pkg.beauty+'\n'+bridge};
   const scope={PK_BEAUTY_PACKAGE:future};vm.createContext(scope);vm.runInContext(future.runtime,scope);const futureCode=scope.pkBeautyBuildRemote(native);
