@@ -1,25 +1,29 @@
 # 项目当前状态
 
-更新时间：2026-12-01。版本与发布状态按本地通道清单、Git 标签和 GitHub Release 核对。
+更新时间：2026-12-01。版本与发布状态按 `main` 的源码、通道清单、版本目录和 GitHub Release 核对。
 
-## 已发布版本
+## main 稳定基线
 
-| 通道 | 版本 | 弦九核心 | 发布标签 | 状态 |
+| 通道 | 源码版本 | 更新清单版本 | 内置核心 | 状态 |
 | --- | --- | --- | --- | --- |
-| 剑盾 | `1.7.7` | `6.0.30` | `swsh-v1.7.7` | Release、附件和主分支更新清单已核实 |
-| 黑白2 | `0.4.27` | `5.9.2` | `bw2-v0.4.27` | 正式发布版本 |
+| 剑盾 | `1.7.6` | `1.7.6` | `5.9.2` | 当前可自动更新的稳定版 |
+| 黑白2 | `0.4.32` | `0.4.32` | `5.9.2` | 当前稳定版 |
 
-剑盾发布工作流已通过全量 build、test、package、verify。Release 包含 HUD JSON 和 ZIP。主分支 `updates/swsh.json` 指向 v1.7.7，清单哈希与 Release HUD JSON 校验一致。
+`main` 中两个通道的源代码、构建目录、版本目录和更新清单保持一致。全量 build、test、package、verify 已在本地通过。
 
-## 当前工作区
+## 分支职责
 
-- 分支：`demo/swsh-interaction-no-release`
-- HEAD：`e5067e9 release: align Sword and Shield with Xianjiu 6.0.30`
-- 远程 `main` 已包含 v1.7.7 更新清单同步提交 `f8ed95c`。
-- 工作区仍有之前的 README、黑白2 UI、交互 demo 和资料文档改动，以及本轮发布文档修改。这些改动未随 v1.7.7 混入发布提交。
+- `main` 保存完整、可构建、可测试的生产源和两个通道的更新清单。
+- `work/bw2-*` 只开发黑白2功能，完成后合并到 `main`。
+- `work/swsh-*` 只开发剑盾功能，完成后合并到 `main`。
+- `release/swsh-v1.7.7` 保存已经发布的弦九 v6.0.30 适配包，不能直接覆盖 `main` 的 v1.7.6 基线。
+- `demo/*` 只保存预览与实验，不打正式标签、不改 `updates/*.json`。
+- 正式标签只从已合并并通过全量 CI 的 `main` 提交创建。
 
-## 下一步维护规则
+## 失败原因与修复
 
-正式发布前先同步最新 `origin/main`，检查本地与远程同名标签，使用干净 worktree 运行和 GitHub Actions 一致的全仓库验证，只暂存目标文件。发布提交和更新清单进入 `main` 后再推标签。等待 Actions 成功后，核对 Release 附件、SHA-256 和 `main/updates/<channel>.json`。
+之前的 `5122087` 将 `updates/swsh.json` 指向 v1.7.7，却没有把 `versions/swsh/1.7.7/hud.js` 放入 `main`，导致 `live-writeback-upgrade.cjs` 失败。随后直接合并 v1.7.7 源码又会让已发布 v1.7.7 产物与最新 v1.7.5/v1.7.6 修复发生字节差异。当前主分支已恢复为完整 v1.7.6 基线。
 
-完整步骤与失败修复方式见 [PUBLISHING.md](PUBLISHING.md)。
+下一次剑盾适配必须从最新 `main` 创建独立 `work/swsh-*` 分支，保留搭档标识去重和宽度设置清理，再生成新的版本目录和新标签。
+
+发布步骤见 [PUBLISHING.md](PUBLISHING.md)。
