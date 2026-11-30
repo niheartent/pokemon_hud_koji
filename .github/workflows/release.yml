@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
@@ -31,6 +31,26 @@ jobs:
       - run: npm test
       - run: npm run package
       - run: npm run verify
+      - name: Check main update manifest
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          git fetch origin main:refs/remotes/origin/main --depth=1
+          node <<'NODE'
+          const fs = require('node:fs');
+          const cp = require('node:child_process');
+          const tag = process.env.RELEASE_TAG;
+          const match = tag.match(/^(bw2|swsh)-v(\d+\.\d+\.\d+)$/);
+          if (!match) throw new Error('Invalid release tag');
+          const channel = match[1];
+          const local = JSON.parse(fs.readFileSync(`updates/${channel}.json`, 'utf8'));
+          const main = JSON.parse(cp.execFileSync('git', ['show', `origin/main:updates/${channel}.json`], {encoding: 'utf8'}));
+          for (const key of ['channel', 'ui', 'core', 'script', 'import', 'release', 'sha256']) {
+            if (local[key] !== main[key]) throw new Error(`main update manifest is stale for ${channel}: ${key}`);
+          }
+          if (local.ui !== match[2]) throw new Error('main update manifest UI version does not match tag');
+          console.log(`main update manifest verified for ${channel} ${local.ui}`);
+          NODE
       - name: Check tag matches source version
         env:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}

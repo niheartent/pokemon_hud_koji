@@ -1,6 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{unzipSync}=require('fflate'),acorn=require('acorn');
 const root=path.join(__dirname,'..'),sha=data=>crypto.createHash('sha256').update(data).digest('hex');
-for(const channel of ['bw2','swsh']){
+const selected=process.argv[2]?[process.argv[2]]:['bw2','swsh'];
+if(selected.some(channel=>!['bw2','swsh'].includes(channel)))throw Error('channel must be bw2 or swsh');
+for(const channel of selected){
   const m=JSON.parse(fs.readFileSync(path.join(root,'updates',channel+'.json'),'utf8')),dir=path.join(root,'versions',channel,m.ui),tag=channel+'-v'+m.ui;
   const expectedVersion=require(path.join(root,'src',channel,'package.json')).version,repo=require('./release-config.cjs').repository,code=fs.readFileSync(path.join(dir,'hud.js'),'utf8');
   assert.equal(m.channel,channel);assert.equal(m.ui,expectedVersion);assert.equal(m.release,'https://github.com/'+repo+'/releases/tag/'+tag);

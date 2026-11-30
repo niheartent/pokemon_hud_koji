@@ -6,15 +6,15 @@
 
 | 版本 | 下载入口 | 更新方式 |
 | --- | --- | --- |
-| 黑白2完整版 v0.4.26 | [黑白2发布页](https://github.com/niheartent/pokemon_hud_koji/releases/tag/bw2-v0.4.26) | 设置 → 检查更新，检查美化版与弦九核心 |
-| 黑白2独立版 v0.4.26 | 同一发布页的 independent JSON | 重新导入升级 |
-| 剑盾版 v1.7.3 | [剑盾发布页](https://github.com/niheartent/pokemon_hud_koji/releases/tag/swsh-v1.7.3) | 设置 → 检查更新，检查美化版与弦九核心 |
+| 黑白2完整版 v0.4.27 | [黑白2发布页](https://github.com/niheartent/pokemon_hud_koji/releases/tag/bw2-v0.4.27) | 设置 → 检查更新，检查美化版与弦九核心 |
+| 黑白2独立版 v0.4.27 | 同一发布页的 independent JSON | 重新导入升级 |
+| 剑盾版 v1.7.7 | [剑盾发布页](https://github.com/niheartent/pokemon_hud_koji/releases/tag/swsh-v1.7.7) | 设置 → 检查更新，检查美化版与弦九核心 |
 
 下载 Release 附件中的 JSON，导入酒馆助手脚本并替换对应旧版。只启用一个 HUD 脚本。旧版首次接入本仓库更新源需要重新导入一次。
 
 两版的功能、安装方式和设计目标分别见 [黑白2 HUD 文档](docs/BW2-README.md) 与 [剑盾 HUD 文档](docs/SWSH-README.md)。
 
-两套内置核心均为 v5.9.2。页面模板、根布局、属性色表和基础样式由本仓库维护，下载的新核心不提供最终页面模板或 CSS。核心数据、操作、图片解析与宿主交互继续通过功能边界接入。
+剑盾内置弦九核心 v6.0.30，黑白2继续固定 v5.9.2。页面模板、根布局、属性色表和基础样式由本仓库维护，下载的新核心不提供最终页面模板或 CSS。核心数据、操作、图片解析与宿主交互继续通过功能边界接入。
 
 ## 更新逻辑
 
@@ -56,8 +56,14 @@ docs/          发布说明、代码边界与验证记录
 
 [发布流程](docs/PUBLISHING.md) · [代码边界](docs/ARCHITECTURE.md) · [第三方来源](THIRD_PARTY.md)
 
+## 维护入口
+
+[项目提示词](docs/PROJECT-PROMPT.md) · [文档索引](docs/DOCS-INDEX.md) · [当前进程](docs/PROJECT-STATUS.md)
+
+项目提示词规定了两套 HUD 的边界、横竖屏隔离、上游适配、IndexedDB/角色卡写回、demo 与 Release 的工作规则。接手任务前先阅读它和当前进程文档。
+
 ## 致谢
 
 核心业务来自 [弦九 pkm-hud](https://github.com/xianjiu0926/pkm-hud)，精灵与道具图像继续使用核心已有在线数据源。本仓库管理美化与适配代码，不包含用户真实聊天存档。
 
-上游核心适配与手动兼容检查见 [UPSTREAM-COMPATIBILITY.md](docs/UPSTREAM-COMPATIBILITY.md)。当前两套内置核心为 v5.8.5。
+上游核心适配与手动兼容检查见 [UPSTREAM-COMPATIBILITY.md](docs/UPSTREAM-COMPATIBILITY.md)。当前剑盾内置核心为 v6.0.30，黑白2内置核心为 v5.9.2。
