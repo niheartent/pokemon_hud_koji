@@ -1,19 +1,18 @@
 /* Real published updater -> current release. Isolated host, real IndexedDB. */
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium,launchOptions}=require('../src/swsh/browser-runtime.cjs');
-const root=path.join(__dirname,'..'),upstream=process.env.UPSTREAM_CANDIDATE?fs.readFileSync(path.resolve(process.env.UPSTREAM_CANDIDATE),'utf8'):require('../src/shared/upstream-core.cjs')();
-const expectedCore=upstream.match(/var PK_VER='([^']+)'/)[1];
-const targets=[['swsh','1.5.1'],['swsh','1.6.0'],['bw2','0.3.10'],['bw2','0.4.0'],['swsh','1.6.2'],['swsh','1.6.3'],['bw2','0.4.1'],['swsh','1.6.4'],['bw2','0.4.2'],['bw2','0.4.3'],['bw2','0.4.4'],['bw2','0.4.5'],['bw2','0.4.6'],['swsh','1.6.5'],['bw2','0.4.7'],['swsh','1.6.6'],['swsh','1.6.7'],['bw2','0.4.8'],['swsh','1.6.8'],['bw2','0.4.9'],['swsh','1.6.9'],['bw2','0.4.10'],['swsh','1.6.10'],['bw2','0.4.11'],['swsh','1.6.11'],['bw2','0.4.12'],['swsh','1.6.12'],['bw2','0.4.13'],['swsh','1.6.13'],['bw2','0.4.14'],['swsh','1.6.14'],['bw2','0.4.15'],['swsh','1.6.15'],['bw2','0.4.16']];
-if(process.env.UPSTREAM_CANDIDATE&&expectedCore!==require('../src/shared/upstream/manifest.json').version)for(const channel of ['swsh','bw2'])targets.push([channel,require(path.join(root,'src',channel,'package.json')).version]);
+const root=path.join(__dirname,'..'),candidate=process.env.UPSTREAM_CANDIDATE?fs.readFileSync(path.resolve(process.env.UPSTREAM_CANDIDATE),'utf8'):null;
+function upstreamFor(channel){return candidate||((channel==='swsh'?require('../src/swsh/upstream-core.cjs'):require('../src/shared/upstream-core.cjs'))());}
+const targets=[['swsh','1.5.1'],['swsh','1.6.0'],['bw2','0.3.10'],['bw2','0.4.0'],['swsh','1.6.2'],['swsh','1.6.3'],['bw2','0.4.1'],['swsh','1.6.4'],['bw2','0.4.2'],['bw2','0.4.3'],['bw2','0.4.4'],['bw2','0.4.5'],['bw2','0.4.6'],['swsh','1.6.5'],['bw2','0.4.7'],['swsh','1.6.6'],['swsh','1.6.7'],['bw2','0.4.8'],['swsh','1.6.8'],['bw2','0.4.9'],['swsh','1.6.9'],['bw2','0.4.10'],['swsh','1.6.10'],['bw2','0.4.11'],['swsh','1.6.11'],['bw2','0.4.12'],['swsh','1.6.12'],['bw2','0.4.13'],['swsh','1.6.13'],['bw2','0.4.14'],['swsh','1.6.14'],['bw2','0.4.15'],['swsh','1.6.15'],['bw2','0.4.16'],['swsh','1.7.3']];
+if(candidate){const candidateVersion=candidate.match(/var PK_VER='([^']+)'/)[1];for(const channel of ['swsh','bw2']){const manifest=JSON.parse(fs.readFileSync(path.join(root,'updates',channel+'.json'),'utf8'));const release=fs.readFileSync(path.join(root,'versions',channel,manifest.ui,'hud.js'),'utf8');const installedCore=release.match(/var PK_VER='([^']+)'/)[1];if(candidateVersion!==installedCore)targets.push([channel,manifest.ui]);}}
 (async()=>{const browser=await chromium.launch({headless:true,...launchOptions}),results=[];
 try{for(const [channel,oldUi] of targets){
+ const upstream=upstreamFor(channel),expectedCore=upstream.match(/var PK_VER='([^']+)'/)[1];
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'updates',channel+'.json'),'utf8'));
  const release=fs.readFileSync(path.join(root,'versions',channel,manifest.ui,'hud.js'),'utf8');
  const old=fs.readFileSync(path.join(root,'versions',channel,oldUi,'hud.js'),'utf8');
  const folder=channel==='swsh'?path.join(root,'src/swsh/HUD美化版-交付'):path.join(root,'src/bw2','黑白2双版本-v'+manifest.ui,'完整版');
- let templatePath=path.join(folder,channel==='swsh'?'剑盾版预览.html':'预览与测试.html');
- if(channel==='bw2'&&!fs.existsSync(templatePath))templatePath=path.join(root,'src/bw2','黑白2双版本-v'+require('../src/bw2/package.json').version,'完整版','预览与测试.html');
- const template=fs.readFileSync(templatePath,'utf8');
+ const template=fs.readFileSync(path.join(folder,channel==='swsh'?'剑盾版预览.html':'预览与测试.html'),'utf8');
  for(const installedCore of [old.match(/var PK_VER='([^']+)'/)[1],'3.3.27']){
   // The second case simulates the reported cached core version; updater code is unchanged.
   let script=old.replace(/var PK_VER='[^']+';/,"var PK_VER='"+installedCore+"';");

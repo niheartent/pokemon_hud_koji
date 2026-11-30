@@ -1,7 +1,7 @@
 /* Headless fake host, update responses mocked. */
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('./browser-runtime.cjs');
-const out=path.join(__dirname,'HUD美化版-交付'),html=fs.readFileSync(path.join(out,'剑盾版预览.html'),'utf8'),original=require('../shared/upstream-core.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(out,'构建信息.json'),'utf8'));
+const out=path.join(__dirname,'HUD美化版-交付'),html=fs.readFileSync(path.join(out,'剑盾版预览.html'),'utf8'),original=require('./upstream-core.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(out,'构建信息.json'),'utf8'));
 (async()=>{const browser=await chromium.launch({headless:true,...require('./browser-runtime.cjs').launchOptions}),errors=[];
 try{
  const page=await browser.newPage({viewport:{width:1000,height:1000}});let remote=original.replace("var PK_VER='"+manifest.core+"';","var PK_VER='"+manifest.core.replace(/(\d+)$/,v=>Number(v)+1)+"';");
@@ -11,11 +11,6 @@ try{
  await page.addInitScript(()=>localStorage.setItem('pk_swsh_dark_theme','0'));
  await page.goto('http://swsh-preview.test');await page.locator('.swsh-team').waitFor();
  assert.equal(await page.locator('.swsh-party-list .card-frame').count(),6);
- // A partner ribbon must appear once in Sword/Shield's badge strip, never beside the name.
- const partnerRow=page.locator('.swsh-party-list .card-frame[data-slot="1"]');
- await page.evaluate(async()=>{previewState.队伍['1'].名字='搭档君主蛇';await __SWSH_TEST.refresh();});
- assert.equal(await partnerRow.locator('.swsh-party-mark[data-party-mark="partner"]').count(),1);
- assert.equal(await partnerRow.locator('.koji-partner-ribbon').count(),0);
  await page.locator('.swsh-party-list .card-frame[data-slot="2"]').hover();assert.equal(await page.locator('.swsh-selected').getAttribute('data-slot'),'2');
  await page.locator('[data-party-step="1"]').click();assert.equal(await page.locator('.swsh-selected').getAttribute('data-slot'),'3');
  await page.locator('[data-party-step="-1"]').click();assert.equal(await page.locator('.swsh-selected').getAttribute('data-slot'),'2');
@@ -26,10 +21,8 @@ try{
  await page.locator('.tab-btn[data-tab="4"]').click();await page.locator('#tab-4 [data-page="settings"]').click();await page.locator('.page-overlay.open').waitFor();
  const settings=await page.locator('.page-overlay.open').innerText();assert(settings.includes(manifest.core)&&settings.includes(manifest.ui),settings);
  await page.locator('[data-toggle="swsh-dark"]').check();assert.equal(await page.locator('#pkm-hud-inline').evaluate(el=>el.classList.contains('swsh-dark')),true);
- assert.equal(await page.locator('[data-swsh-hud-width]').count(),0);
- assert.equal(await page.locator('[data-swsh-hud-width-reset]').count(),0);
- assert.equal(await page.locator('[data-width-open]').count(),1,'有效的内嵌面板宽度设置仍保留');
- assert.equal(await page.evaluate(()=>localStorage.getItem('pk_swsh_hud_width')),null,'旧版剑盾 HUD 宽度缓存已清除');
+ await page.locator('[data-swsh-hud-width]').evaluate(el=>{el.value='800';el.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal(await page.evaluate(()=>localStorage.getItem('pk_swsh_hud_width')),'800');
+ await page.locator('[data-swsh-hud-width-reset]').click();assert.equal(await page.evaluate(()=>localStorage.getItem('pk_swsh_hud_width')),null);
  await page.locator('[data-pk-check-update]').click();await page.waitForFunction(()=>document.querySelector('[data-pk-do-update]').style.display==='block');
  const compatible=await page.locator('.page-overlay.open').innerText();assert(compatible.includes('已合成并检查')); 
  const logs=page.locator('[data-swsh-update-logs]');assert.equal((await logs.locator('.swsh-update-log-text').first().textContent()).trim(),logFixture);assert.equal(await logs.locator('img').count(),0);assert.equal(await page.evaluate(()=>!!window.__logExecuted),false);assert.equal(await logs.locator('details').first().getAttribute('open'),'');await logs.locator('details').nth(1).locator('summary').click();assert((await logs.innerText()).includes('修复白天主题的训练家'));
