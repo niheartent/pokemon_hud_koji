@@ -1,7 +1,7 @@
 /* Headless fake host, update responses mocked. */
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('./browser-runtime.cjs');
-const out=path.join(__dirname,'HUD美化版-交付'),html=fs.readFileSync(path.join(out,'剑盾版预览.html'),'utf8'),original=require('../shared/upstream-core.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(out,'构建信息.json'),'utf8'));
+const out=path.join(__dirname,'HUD美化版-交付'),html=fs.readFileSync(path.join(out,'剑盾版预览.html'),'utf8'),original=require('./upstream-core.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(out,'构建信息.json'),'utf8'));
 (async()=>{const browser=await chromium.launch({headless:true,...require('./browser-runtime.cjs').launchOptions}),errors=[];
 try{
  const page=await browser.newPage({viewport:{width:1000,height:1000}});let remote=original.replace("var PK_VER='"+manifest.core+"';","var PK_VER='"+manifest.core.replace(/(\d+)$/,v=>Number(v)+1)+"';");

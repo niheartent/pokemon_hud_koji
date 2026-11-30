@@ -1,14 +1,14 @@
 /* Pinned/candidate core: semantic guards, native behavior preservation and real boot. */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),acorn=require('acorn');
 const {chromium,launchOptions}=require('../src/swsh/browser-runtime.cjs');
-const root=path.join(__dirname,'..'),raw=process.env.UPSTREAM_CANDIDATE?fs.readFileSync(path.resolve(process.env.UPSTREAM_CANDIDATE),'utf8'):require('../src/shared/upstream-core.cjs')();
-const version=raw.match(/var PK_VER='([^']+)'/)[1];
+const root=path.join(__dirname,'..'),candidate=process.env.UPSTREAM_CANDIDATE?fs.readFileSync(path.resolve(process.env.UPSTREAM_CANDIDATE),'utf8'):null;
+function pinnedRaw(channel){return channel==='swsh'?require('../src/swsh/upstream-core.cjs')():require('../src/shared/upstream-core.cjs')();}
 function functions(code){const map={};walk(acorn.parse(code,{ecmaVersion:'latest'}),n=>{if(n.type==='FunctionDeclaration')map[n.id.name]=code.slice(n.start,n.end);});return map;}
 function walk(n,f){if(!n||!n.type)return;f(n);for(const v of Object.values(n))if(Array.isArray(v))v.forEach(x=>walk(x,f));else if(v&&v.type)walk(v,f);}
 const business=['ensureSpriteMap','spriteMapBase','slugCandidates','resolvePkmIconRepo','resolvePkmBgRepo','candsFor','pkmSrcSlugs','bindPkmSlider','pkmScheduleRender','updatePkmStats','updatePkmStatsNow','diagInfo'];
 (async()=>{const browser=await chromium.launch({headless:true,...launchOptions}),results=[];
-try{for(const target of (process.env.UPSTREAM_CANDIDATE?['bw2','swsh']:['bw2','swsh','bw2-independent'])){
- const channel=target==='bw2-independent'?'bw2':target,independent=target==='bw2-independent';
+try{for(const target of (candidate?['bw2','swsh']:['bw2','swsh','bw2-independent'])){
+ const channel=target==='bw2-independent'?'bw2':target,independent=target==='bw2-independent',raw=candidate||pinnedRaw(channel),version=raw.match(/var PK_VER='([^']+)'/)[1];
  const ui=require(path.join(root,'src',channel,'package.json')).version;
  const folder=channel==='bw2'?path.join(root,'src/bw2','黑白2双版本-v'+ui,independent?'独立版':'完整版'):path.join(root,'src/swsh/HUD美化版-交付');
  const local=fs.readFileSync(path.join(folder,channel==='bw2'?(independent?'宝可梦HUD-独立版.js':'宝可梦HUD-完整版.js'):'宝可梦HUD-剑盾风格.js'),'utf8');let pkg;

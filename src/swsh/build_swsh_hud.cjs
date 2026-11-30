@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const acorn=require('acorn');
 const releaseConfig=require('../../tools/release-config.cjs');
 const root=__dirname,out=path.join(root,'HUD美化版-交付'),sourcePath=path.join(root,'pkm-hud-swsh-upstream.json');
-const payload=JSON.parse(fs.readFileSync(sourcePath,'utf8').replace(/^\uFEFF/,'')),source=require('../shared/upstream-core.cjs')();
+const payload=JSON.parse(fs.readFileSync(sourcePath,'utf8').replace(/^\uFEFF/,'')),source=require('./upstream-core.cjs')();
 const read=name=>fs.readFileSync(path.join(root,name),'utf8').replace(/\r\n/g,'\n');
 const version=require('./package.json').version,sourceAst=acorn.parse(source,{ecmaVersion:'latest'});
 const outer=sourceAst.body[0].expression.callee.body,versionDeclaration=outer.body.filter(n=>n.type==='VariableDeclaration').flatMap(n=>n.declarations).find(n=>n.id.name==='PK_VER');
@@ -20,7 +20,7 @@ acorn.parse(code,{ecmaVersion:'latest'});new Function(code);
 payload.name='宝可梦 HUD 美化版';payload.id='7a84833f-6436-599b-a78a-952d0578c9e7';
 payload.info='剑盾美化版 v'+version+'，基于弦九核心 v'+core+'。自有页面模板、根布局与明暗样式；核心仅接入数据与功能接口，兼容检查通过后更新。';payload.content=code;
 fs.mkdirSync(out,{recursive:true});for(const folder of [root,out])for(const stem of ['宝可梦HUD-美化版','宝可梦HUD-剑盾风格']){fs.writeFileSync(path.join(folder,stem+'.json'),JSON.stringify(payload,null,2));fs.writeFileSync(path.join(folder,stem+'.js'),code);}
-const manifest={core,ui:version,schema:2,source:'../shared/upstream/pkm-hud.js',sourceSha256:crypto.createHash('sha256').update(source).digest('hex'),runtimeDb:pkg.runtimeDb,scriptId:payload.id,injectionPoints:4,interfaces:pkg.interfaces,businessFunctionsPreserved:true,presentationOwnership:'local',styleOwnership:'swsh',visualFoundation:'swsh-foundation.css',aliasesContainSameScript:true,embeddedParser:'Acorn '+acorn.version};
+const manifest={core,ui:version,schema:2,source:'upstream/pkm-hud.js',sourceSha256:crypto.createHash('sha256').update(source).digest('hex'),runtimeDb:pkg.runtimeDb,scriptId:payload.id,injectionPoints:4,interfaces:pkg.interfaces,businessFunctionsPreserved:true,presentationOwnership:'local',styleOwnership:'swsh',visualFoundation:'swsh-foundation.css',aliasesContainSameScript:true,embeddedParser:'Acorn '+acorn.version};
 fs.writeFileSync(path.join(out,'构建信息.json'),JSON.stringify(manifest,null,2));fs.writeFileSync(path.join(out,'Acorn许可证.txt'),license);
 console.log(JSON.stringify({core,ui:version,schema:2,injectionPoints:4,bytes:Buffer.byteLength(code)}));
 
