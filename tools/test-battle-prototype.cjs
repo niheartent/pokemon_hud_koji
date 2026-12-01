@@ -32,6 +32,22 @@ async function playMatch(browser) {
   await page.locator('#start-battle').click();
   await page.locator('.move-choice').first().waitFor();
 
+  const initialPlayerName = await page.locator('#player-active h3').textContent();
+  const switchChip = page.locator('.switch-chip').first();
+  assert.ok(await switchChip.count(), 'player should have a legal manual switch');
+  const slot = Number((await switchChip.getAttribute('data-command')).match(/switch (\d+)/)?.[1]);
+  const selectedPokemon = JSON.parse(await page.locator('#player-team-input').inputValue())[slot - 1];
+  await switchChip.click();
+  await page.waitForFunction(expected => document.querySelector('#player-active h3')?.textContent === expected,
+    selectedPokemon.name, { timeout: 5000 });
+  assert.notEqual(selectedPokemon.name, initialPlayerName, 'manual switch should change the active name');
+  const activeSprite = await page.locator('#player-active .combatant-sprite').getAttribute('src');
+  assert.match(activeSprite, new RegExp(`${selectedPokemon.species.toLowerCase().replace(/[^a-z0-9]+/g, '')}\\.png$`), 'manual switch should change the active sprite');
+  const activeRosterRows = page.locator('#battle-rosters .roster-row.is-active');
+  assert.equal(await activeRosterRows.count(), 2, 'one active roster row per side should be highlighted');
+  const activeTexts = await activeRosterRows.allTextContents();
+  assert.ok(activeTexts.some(text => text.includes(selectedPokemon.name)), `switched-in player should be highlighted: ${activeTexts.join(' | ')}`);
+
   for (let action = 0; action < 40; action += 1) {
     const move = page.locator('.move-choice:not([disabled])').first();
     const replacement = page.locator('.switch-choice').first();

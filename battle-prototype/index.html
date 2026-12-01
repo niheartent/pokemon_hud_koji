@@ -22,7 +22,7 @@
       <div>
         <div class="section-kicker">ENGINE RESOLVES · AI NARRATES</div>
         <h2>先完成整场对战，再生成正文</h2>
-        <p>玩家选择行动，@pkmn/sim 内置 AI 控制对手，战斗引擎决定全部结果。LLM 只接收最终记录并润色叙事。</p>
+        <p>玩家选择行动，@pkmn/sim 的 RandomPlayerAI 临时随机选择合法行动，仅用于验证回合闭环，不具备战术评估。LLM 只接收最终记录并润色叙事。</p>
       </div>
       <div class="rule-chip"><span>GEN 9</span><b>Custom Game</b><small>固定种子 · 单打 3 对 3</small></div>
     </section>
@@ -84,7 +84,7 @@
         </section>
         <section class="panel side-panel engine-panel">
           <div class="section-kicker">ENGINE</div><h2>结算来源</h2>
-          <div class="engine-facts"><div><span class="fact-icon">01</span><p><b>行动合法性</b><small>由引擎 request 校验</small></p></div><div><span class="fact-icon">02</span><p><b>伤害与状态</b><small>由 BattleStream 结算</small></p></div><div><span class="fact-icon">03</span><p><b>敌方策略</b><small>引擎内置 AI，不读取 LLM 回复</small></p></div></div>
+          <div class="engine-facts"><div><span class="fact-icon">01</span><p><b>行动合法性</b><small>由引擎 request 校验</small></p></div><div><span class="fact-icon">02</span><p><b>伤害与状态</b><small>由 BattleStream 结算</small></p></div><div><span class="fact-icon">03</span><p><b>敌方行动</b><small>RandomPlayerAI 随机合法行动；临时流程测试，无战术评估</small></p></div></div>
           <div class="policy-note" id="policy-note">等待对战初始化</div>
         </section>
       </aside>

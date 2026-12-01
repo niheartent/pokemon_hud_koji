@@ -23,12 +23,23 @@ const hashSeed=(text)=>{let h=2166136261;for(let i=0;i<text.length;i++){h^=text.
 const hpInfo=(condition)=>{const match=String(condition||'').match(/(\d+)\/(\d+)/);if(!match)return {current:0,max:1,percent:0,fainted:/fnt/.test(condition||'')};const current=Number(match[1]),max=Math.max(1,Number(match[2]));return {current,max,percent:Math.max(0,Math.min(100,current/max*100)),fainted:/fnt/.test(condition||'')||current===0};};
 const displayPokemon=(teamPokemon)=>({name:teamPokemon.name||teamPokemon.species,species:teamPokemon.species,icon:teamPokemon.icon||slug(teamPokemon.species)});
 
+function speciesId(value){return dex.species.get(String(value||'')).id;}
+function activeRosterEntry(team,snapshot,side){
+  const activeSpecies=state.activeSpecies[side];
+  const speciesKey=speciesId(activeSpecies);
+  const activeIndex=team.findIndex(pokemon=>speciesId(pokemon.species)===speciesKey);
+  const snapshotEntry=snapshot?.pokemon?.find(pokemon=>pokemon.active);
+  const snapshotIndex=snapshotEntry?snapshot.pokemon.indexOf(snapshotEntry):-1;
+  const index=activeIndex>=0?activeIndex:snapshotIndex>=0?snapshotIndex:0;
+  return {pokemon:team[index]||team[0],snapshot:snapshot?.pokemon?.[index]||snapshotEntry,index};
+}
 function renderRosterHtml(team,snapshot,side){
   const active=state.activeSpecies[side];
+  const activeTeamIndex=team.findIndex(pokemon=>speciesId(pokemon.species)===speciesId(active));
   const rows=team.map((pokemon,index)=>{
     const actual=snapshot?.pokemon?.[index];
     const hp=hpInfo(actual?.condition);
-    const isActive=actual?.active||actual?.details?.split(',')[0]===active;
+    const isActive=activeTeamIndex>=0?index===activeTeamIndex:Boolean(actual?.active);
     return `<div class="roster-row ${isActive?'is-active':''} ${hp.fainted?'is-fainted':''}"><span class="roster-slot">${String(index+1).padStart(2,'0')}</span><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span class="roster-name">${escapeHtml(pokemon.name||pokemon.species)}</span><span class="roster-hp">${actual?`${hp.current}/${hp.max}`:'—'}</span></div>`;
   }).join('');
   return rows;
@@ -36,11 +47,11 @@ function renderRosterHtml(team,snapshot,side){
 function renderRoster(target,team,snapshot){el(target).innerHTML=renderRosterHtml(team,snapshot,target==='player-roster'?'p1':'p2');}
 function statusPill(condition){const match=String(condition||'').match(/\b(brn|par|psn|tox|slp|frz)\b/);const names={brn:'灼伤',par:'麻痹',psn:'中毒',tox:'剧毒',slp:'睡眠',frz:'冰冻'};return match?`<span class="status-pill">${names[match[1]]}</span>`:'';}
 function renderCombatant(target,team,snapshot,side){
-  const active=snapshot?.pokemon?.find(pokemon=>pokemon.active)||snapshot?.pokemon?.[0];
-  if(!active){el(target).innerHTML='<div class="combatant-placeholder">等待战斗初始化</div>';return;}
-  const selected=team.find(pokemon=>pokemon.species===state.activeSpecies[side])||team.find(pokemon=>pokemon.name===active.details?.split(',')[0])||team[0];
-  const hp=hpInfo(active.condition);const tone=hp.percent>50?'healthy':hp.percent>20?'warning':'danger';
-  el(target).innerHTML=`<div class="combatant-copy"><div class="combatant-owner">${side==='p1'?'玩家':'引擎 AI'} · ${escapeHtml(side==='p1'?'P1':'P2')}</div><h3>${escapeHtml(active.name||selected?.name||'宝可梦')}</h3><div class="combatant-meta">Lv.${escapeHtml(active.details?.match(/L(\d+)/)?.[1]||selected?.level||50)} ${statusPill(active.condition)}</div><div class="hp-line"><div class="hp-track"><span class="${tone}" style="width:${hp.percent}%"></span></div><b>${hp.current} / ${hp.max}</b></div></div><img class="combatant-sprite" src="${spriteUrl(selected||{species:active.details?.split(',')[0]})}" alt="${escapeHtml(active.name||'') }" onerror="this.style.visibility='hidden'">`;
+  const {pokemon:selected,snapshot:active}=activeRosterEntry(team,snapshot,side);
+  if(!active&&!selected){el(target).innerHTML='<div class="combatant-placeholder">等待战斗初始化</div>';return;}
+  const species=state.activeSpecies[side]||active?.details?.split(',')[0]||selected?.species;
+  const hp=hpInfo(active?.condition);const tone=hp.percent>50?'healthy':hp.percent>20?'warning':'danger';
+  el(target).innerHTML=`<div class="combatant-copy"><div class="combatant-owner">${side==='p1'?'玩家':'引擎 AI'} · ${escapeHtml(side==='p1'?'P1':'P2')}</div><h3>${escapeHtml(selected?.name||active?.ident?.replace(/^p[12][a-z]?:\s*/, '')||species||'宝可梦')}</h3><div class="combatant-meta">Lv.${escapeHtml(active?.details?.match(/L(\d+)/)?.[1]||selected?.level||50)} ${statusPill(active?.condition)}</div><div class="hp-line"><div class="hp-track"><span class="${tone}" style="width:${hp.percent}%"></span></div><b>${hp.current} / ${hp.max}</b></div></div><img class="combatant-sprite" src="${spriteUrl(selected||{species})}" alt="${escapeHtml(selected?.name||species||'') }" onerror="this.style.visibility='hidden'">`;
 }
 function updateViews(){
   renderRoster('player-roster',state.playerTeam,state.playerSnapshot);
@@ -57,8 +68,8 @@ function eventText(line){
   if(!parsed?.length)return '';
   const [kind,...args]=parsed;
   const ident=(value)=>String(value||'').replace(/^p[12][a-z]?:\s*/,'');
-  if(kind==='turn'){state.turn=Number(args[0])||state.turn;return `回合 ${args[0]}`;}
-  if(kind==='switch'||kind==='drag'){const side=String(args[0]||'').startsWith('p1')?'p1':'p2';const species=String(args[2]||args[0]||'').split(',')[0];state.activeSpecies[side]=species;return `${side==='p1'?'玩家':'对手'}派出 ${ident(args[0])}（${species}）`}
+  if(kind==='turn')return `回合 ${args[0]}`;
+  if(kind==='switch'||kind==='drag'){const side=String(args[0]||'').startsWith('p1')?'p1':'p2';const species=String(args[2]||'').split(',')[0];return `${side==='p1'?'玩家':'对手'}派出 ${ident(args[0])}（${species}）`}
   if(kind==='move')return `${ident(args[0])} 使用 ${args[1]}${args[2]?` → ${ident(args[2])}`:''}`;
   if(kind==='-damage')return `${ident(args[0])} 受到伤害，HP ${args[1]}`;
   if(kind==='-heal')return `${ident(args[0])} 恢复 HP ${args[1]}`;
@@ -72,8 +83,8 @@ function eventText(line){
   if(kind==='-weather')return `天气变化：${args[0]}`;
   if(kind==='-fieldstart')return `场地效果：${args[0]}`;
   if(kind==='-fieldend')return `场地效果结束：${args[0]}`;
-  if(kind==='win'){state.result={winner:args[0],draw:false};return `战斗结束，${args[0]} 获胜`}
-  if(kind==='tie'){state.result={winner:'平局',draw:true};return '战斗以平局结束'}
+  if(kind==='win')return `战斗结束，${args[0]} 获胜`;
+  if(kind==='tie')return '战斗以平局结束';
   if(kind==='cant')return `${ident(args[0])} 无法行动：${args[1]||''}`;
   if(kind==='-boost'||kind==='-unboost'||kind==='-setboost')return `${ident(args[0])} 的 ${args[1]} ${kind==='-unboost'?'下降':kind==='-setboost'?'变为':'提升'} ${args[2]}`;
   if(kind==='-ability')return `${ident(args[0])} 触发特性 ${args[1]}`;
@@ -116,6 +127,7 @@ class BattleController{
     this.rawLines.push(line);
     const parsed=Protocol.parseBattleLine(line).args;
     if(parsed?.[0]==='turn')this.turn=Number(parsed[1])||this.turn;
+    if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeSpecies[side]=String(parsed[2]||'').split(',')[0];}
     if(parsed?.[0]==='win')this.result={winner:parsed[1],draw:false};
     if(parsed?.[0]==='tie')this.result={winner:'平局',draw:true};
     const result=eventText(line);if(result)this.timeline.push({turn:this.turn,text:result,raw:line});
@@ -222,7 +234,7 @@ function startBattle(){
   try{
     state.playerTeam=teamFromInput('player-team-input');state.enemyTeam=teamFromInput('enemy-team-input');state.scenario=el('scenario-input').value.trim();
     const controller=new BattleController({playerTeam:state.playerTeam,enemyTeam:state.enemyTeam,seedText:el('seed-input').value.trim()||BATTLE_SEED_TEXT,onChange:render});state.controller=controller;
-    el('setup-panel').classList.add('hidden');el('battle-panel').classList.remove('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='引擎运行中 · @pkmn/sim 内置 AI';
+    el('setup-panel').classList.add('hidden');el('battle-panel').classList.remove('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='引擎运行中 · RandomPlayerAI 随机测试策略';
     state.turn=0;state.logs=[];state.actions=[];state.result=null;state.finished=false;render(controller);void controller.start();
   }catch(error){window.alert(error.message);}
 }
