@@ -81,34 +81,44 @@ export class BattleQueue {
                     }));
                 }
                 if (action.mega && !action.pokemon.isSkyDropped()) {
-                    actions.unshift(...this.resolveAction({
+                    const mechanicActions = this.resolveAction({
                         choice: 'megaEvo',
                         pokemon: action.pokemon,
-                    }));
+                    });
+                    for (const mechanicAction of mechanicActions) mechanicAction.kojiFollowup = action;
+                    actions.unshift(...mechanicActions);
                 }
                 if (action.megax && !action.pokemon.isSkyDropped()) {
-                    actions.unshift(...this.resolveAction({
+                    const mechanicActions = this.resolveAction({
                         choice: 'megaEvoX',
                         pokemon: action.pokemon,
-                    }));
+                    });
+                    for (const mechanicAction of mechanicActions) mechanicAction.kojiFollowup = action;
+                    actions.unshift(...mechanicActions);
                 }
                 if (action.megay && !action.pokemon.isSkyDropped()) {
-                    actions.unshift(...this.resolveAction({
+                    const mechanicActions = this.resolveAction({
                         choice: 'megaEvoY',
                         pokemon: action.pokemon,
-                    }));
+                    });
+                    for (const mechanicAction of mechanicActions) mechanicAction.kojiFollowup = action;
+                    actions.unshift(...mechanicActions);
                 }
                 if (action.terastallize && !action.pokemon.terastallized) {
-                    actions.unshift(...this.resolveAction({
+                    const mechanicActions = this.resolveAction({
                         choice: 'terastallize',
                         pokemon: action.pokemon,
-                    }));
+                    });
+                    for (const mechanicAction of mechanicActions) mechanicAction.kojiFollowup = action;
+                    actions.unshift(...mechanicActions);
                 }
                 if (action.maxMove && !action.pokemon.volatiles['dynamax']) {
-                    actions.unshift(...this.resolveAction({
+                    const mechanicActions = this.resolveAction({
                         choice: 'runDynamax',
                         pokemon: action.pokemon,
-                    }));
+                    });
+                    for (const mechanicAction of mechanicActions) mechanicAction.kojiFollowup = action;
+                    actions.unshift(...mechanicActions);
                 }
                 if (!action.maxMove && !action.zmove && action.move.priorityChargeCallback) {
                     actions.unshift(...this.resolveAction({

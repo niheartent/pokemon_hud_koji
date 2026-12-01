@@ -22,14 +22,14 @@ const sampleEnemyTeam=[
   {name:'班基拉斯',species:'Tyranitar',item:'Tyranitarite',ability:'Sand Stream',moves:['Stone Edge','Crunch','Earthquake','Dragon Dance'],nature:'Adamant',evs:{atk:252,hp:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},level:50,gender:'M',teraType:'Rock'},
   {name:'巨金怪',species:'Metagross',item:'Metagrossite',ability:'Clear Body',moves:['Meteor Mash','Zen Headbutt','Earthquake','Bullet Punch'],nature:'Adamant',evs:{atk:252,hp:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},level:50,gender:'',teraType:'Steel'},
 ];
-const state={controller:null,playerTeam:samplePlayerTeam,enemyTeam:sampleEnemyTeam,playerRequest:null,playerSnapshot:null,enemySnapshot:null,turn:0,finished:false,logs:[],records:[],actions:[],activeSpecies:{p1:'',p2:''},result:null,scenario:'',playerPlanOverride:null,enemyPlanOverride:null};
+const state={controller:null,playerTeam:samplePlayerTeam,enemyTeam:sampleEnemyTeam,playerRequest:null,playerSnapshot:null,enemySnapshot:null,turn:0,finished:false,logs:[],records:[],actions:[],activeSpecies:{p1:'',p2:''},activeFormes:{p1:'',p2:''},activeMechanics:{p1:'',p2:''},result:null,scenario:'',playerPlanOverride:null,enemyPlanOverride:null};
 const el=(id)=>document.getElementById(id);
 const escapeHtml=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const slug=(value)=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+const slug=(value)=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const spriteUrl=(pokemon)=>`https://raw.githubusercontent.com/xianjiu0926/Pokemon/main/pokemon-sprites/static/showdown/normal/${slug(pokemon.species)}.png`;
 const hashSeed=(text)=>{let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}let a=h>>>0;return [a&65535,(a>>>16)&65535,(a*2654435761)>>>16,(a*2246822519)>>>16];};
 const hpInfo=(condition)=>{const match=String(condition||'').match(/(\d+)\/(\d+)/);if(!match)return {current:0,max:1,percent:0,fainted:/fnt/.test(condition||'')};const current=Number(match[1]),max=Math.max(1,Number(match[2]));return {current,max,percent:Math.max(0,Math.min(100,current/max*100)),fainted:/fnt/.test(condition||'')||current===0};};
-const displayPokemon=(teamPokemon)=>({name:teamPokemon.name||teamPokemon.species,species:teamPokemon.species,icon:teamPokemon.icon||slug(teamPokemon.species)});
+const displayPokemon=(teamPokemon)=>({name:teamPokemon.name||teamPokemon.species,species:teamPokemon.species,item:teamPokemon.item||'',ability:teamPokemon.ability||'',moves:[...(teamPokemon.moves||[])],teraType:teamPokemon.teraType||'',icon:teamPokemon.icon||slug(teamPokemon.species)});
 const INTENT_ALIASES={weather:'天气',weatherTeam:'天气',trickRoom:'空间',space:'空间',terrain:'场地',hazard:'撒钉',stall:'受队',offense:'进攻',balance:'平衡',pivot:'轮转'};
 function normalizeIntent(value){
   if(!value)return [];
@@ -64,7 +64,7 @@ function renderRosterHtml(team,snapshot,side){
     const actual=snapshot?.pokemon?.[index];
     const hp=hpInfo(actual?.condition);
     const isActive=activeTeamIndex>=0?index===activeTeamIndex:Boolean(actual?.active);
-    return `<div class="roster-row ${isActive?'is-active':''} ${hp.fainted?'is-fainted':''}"><span class="roster-slot">${String(index+1).padStart(2,'0')}</span><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span class="roster-name">${escapeHtml(pokemon.name||pokemon.species)}</span><span class="roster-hp">${actual?`${hp.current}/${hp.max}`:'—'}</span></div>`;
+    return `<div class="roster-row ${isActive?'is-active':''} ${hp.fainted?'is-fainted':''}"><span class="roster-slot">${String(index+1).padStart(2,'0')}</span><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span class="roster-name" title="${escapeHtml(pokemon.item?`携带：${pokemon.item}`:'未携带道具')}">${escapeHtml(pokemon.name||pokemon.species)}${pokemon.item?`<small class="roster-item"> · ${escapeHtml(pokemon.item)}</small>`:''}</span><span class="roster-hp">${actual?`${hp.current}/${hp.max}`:'—'}</span></div>`;
   }).join('');
   return rows;
 }
@@ -73,9 +73,13 @@ function statusPill(condition){const match=String(condition||'').match(/\b(brn|p
 function renderCombatant(target,team,snapshot,side){
   const {pokemon:selected,snapshot:active}=activeRosterEntry(team,snapshot,side);
   if(!active&&!selected){el(target).innerHTML='<div class="combatant-placeholder">等待战斗初始化</div>';return;}
-  const species=state.activeSpecies[side]||active?.details?.split(',')[0]||selected?.species;
+  const baseSpecies=state.activeSpecies[side]||active?.details?.split(',')[0]||selected?.species;
+  const species=state.activeFormes[side]||baseSpecies;
   const hp=hpInfo(active?.condition);const tone=hp.percent>50?'healthy':hp.percent>20?'warning':'danger';
-  el(target).innerHTML=`<div class="combatant-copy"><div class="combatant-owner">${side==='p1'?'玩家':'引擎 AI'} · ${escapeHtml(side==='p1'?'P1':'P2')}</div><h3>${escapeHtml(selected?.name||active?.ident?.replace(/^p[12][a-z]?:\s*/, '')||species||'宝可梦')}</h3><div class="combatant-meta">Lv.${escapeHtml(active?.details?.match(/L(\d+)/)?.[1]||selected?.level||50)} ${statusPill(active?.condition)}</div><div class="hp-line"><div class="hp-track"><span class="${tone}" style="width:${hp.percent}%"></span></div><b>${hp.current} / ${hp.max}</b></div></div><img class="combatant-sprite" src="${spriteUrl(selected||{species})}" alt="${escapeHtml(selected?.name||species||'') }" onerror="this.style.visibility='hidden'">`;
+  const item=selected?.item||'无';const moves=(selected?.moves||[]).map(move=>`<span>${escapeHtml(dex.moves.get(move).name||move)}</span>`).join('');
+  const forme=speciesId(species)!==speciesId(baseSpecies)?`<span class="forme-pill">${escapeHtml(dex.species.get(species).name||species)}</span>`:'';
+  const mechanic=state.activeMechanics[side]?`<span class="mechanic-active">${escapeHtml(state.activeMechanics[side])}</span>`:'';
+  el(target).innerHTML=`<div class="combatant-copy"><div class="combatant-owner">${side==='p1'?'玩家':'引擎 AI'} · ${escapeHtml(side==='p1'?'P1':'P2')}</div><h3>${escapeHtml(selected?.name||active?.ident?.replace(/^p[12][a-z]?:\s*/, '')||species||'宝可梦')} ${forme} ${mechanic}</h3><div class="combatant-meta">Lv.${escapeHtml(active?.details?.match(/L(\d+)/)?.[1]||selected?.level||50)} ${statusPill(active?.condition)}</div><div class="held-item">携带道具：<b>${escapeHtml(item)}</b></div><div class="hp-line"><div class="hp-track"><span class="${tone}" style="width:${hp.percent}%"></span></div><b>${hp.current} / ${hp.max}</b></div><div class="combatant-moves">${moves}</div></div><img class="combatant-sprite" src="${spriteUrl({species})}" alt="${escapeHtml(selected?.name||species||'') }" onerror="this.style.visibility='hidden'">`;
 }
 function updateViews(){
   renderRoster('player-roster',state.playerTeam,state.playerSnapshot);
@@ -94,7 +98,13 @@ function eventText(line){
   const [kind,...args]=parsed;
   const ident=(value)=>String(value||'').replace(/^p[12][a-z]?:\s*/,'');
   if(kind==='turn')return `回合 ${args[0]}`;
-  if(kind==='switch'||kind==='drag'){const side=String(args[0]||'').startsWith('p1')?'p1':'p2';const species=String(args[2]||'').split(',')[0];return `${side==='p1'?'玩家':'对手'}派出 ${ident(args[0])}（${species}）`}
+  if(kind==='switch'||kind==='drag'){const side=String(args[0]||'').startsWith('p1')?'p1':'p2';const species=String(args[2]||'').split(',')[0];return `${side==='p1'?'玩家':'对手'}派出 ${ident(args[0])}（${species}）`;}
+  if(kind==='detailschange'||kind==='-formechange'){const details=String(args[1]||'');const forme=details.split(',')[0];return `${ident(args[0])} 形态变为 ${forme}`;}
+  if(kind==='-mega')return `${ident(args[0])} 发动 Mega 进化`;
+  if(kind==='-zpower')return `${ident(args[0])} 发动 Z 招式`;
+  if(kind==='-terastallize')return `${ident(args[0])} 太晶化为 ${args[1]||'未知属性'}`;
+  if(kind==='-start'&&/dynamax/i.test(String(args[1]||'')))return `${ident(args[0])} 极巨化`;
+  if(kind==='-end'&&/dynamax/i.test(String(args[1]||'')))return `${ident(args[0])} 结束极巨化`;
   if(kind==='move')return `${ident(args[0])} 使用 ${args[1]}${args[2]?` → ${ident(args[2])}`:''}`;
   if(kind==='-damage')return `${ident(args[0])} 受到伤害，HP ${args[1]}`;
   if(kind==='-heal')return `${ident(args[0])} 恢复 HP ${args[1]}`;
@@ -144,15 +154,25 @@ class EngineEnemyAI extends RandomPlayerAI{
 
 class BattleController{
   constructor({playerTeam,enemyTeam,playerPlan,enemyPlan,scenario,rulesInput,seedText,onChange}){
-    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
+    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.crossgenRules=normalizeCrossgenRules(rulesInput);this.playerMechanics=createMechanicState(playerTeam,this.crossgenRules);this.enemyMechanics=createMechanicState(enemyTeam,this.crossgenRules);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.activeFormes={p1:'',p2:''};this.activeMechanics={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
   }
   publish(){this.onChange?.(this);}
+  recordMechanic(side,mechanic){
+    const species=this.activeSpecies[side];const team=side==='p1'?this.playerTeam:this.enemyTeam;const tracker=side==='p1'?this.playerMechanics:this.enemyMechanics;
+    const index=team.findIndex(pokemon=>speciesId(pokemon.species)===speciesId(species));if(index>=0)tracker.usedBySlot[String(index+1)]=mechanic;
+  }
   recordLine(line){
     if(!line.startsWith('|'))return;
     this.rawLines.push(line);
     const parsed=Protocol.parseBattleLine(line).args;
     if(parsed?.[0]==='turn')this.turn=Number(parsed[1])||this.turn;
-    if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeSpecies[side]=String(parsed[2]||'').split(',')[0];}
+    if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeSpecies[side]=String(parsed[2]||'').split(',')[0];this.activeFormes[side]='';this.activeMechanics[side]='';}
+    if(parsed?.[0]==='-mega'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Mega';this.recordMechanic(side,'mega');}
+    if(parsed?.[0]==='detailschange'||parsed?.[0]==='-formechange'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeFormes[side]=String(parsed[2]||'').split(',')[0];}
+    if(parsed?.[0]==='-zpower'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Z 招式';this.recordMechanic(side,'zmove');}
+    if(parsed?.[0]==='-terastallize'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]=`太晶化 · ${parsed[2]||''}`;this.recordMechanic(side,'terastal');}
+    if(parsed?.[0]==='-start'&&/dynamax/i.test(String(parsed[2]||''))){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='极巨化';this.recordMechanic(side,'dynamax');}
+    if(parsed?.[0]==='-end'&&/dynamax/i.test(String(parsed[2]||''))){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='';}
     if(parsed?.[0]==='win')this.result={winner:parsed[1],draw:false};
     if(parsed?.[0]==='tie')this.result={winner:'平局',draw:true};
     const result=eventText(line);if(result)this.timeline.push({turn:this.turn,text:result,raw:line});
@@ -218,11 +238,22 @@ function renderCommand(controller){
   if(request.forceSwitch){el('command-title').textContent='选择替补';el('command-state').textContent='FORCED SWITCH';body.innerHTML=controller.legalSwitches().map(pokemon=>`<button class="switch-choice" data-command="switch ${pokemon.slot}"><span>${String(pokemon.slot).padStart(2,'0')}</span><img src="${spriteUrl({species:pokemon.details.split(',')[0]})}" onerror="this.style.visibility=\'hidden\'"><b>${escapeHtml(pokemon.name||pokemon.details.split(',')[0])}</b><small>${escapeHtml(pokemon.condition)}</small></button>`).join('');body.querySelectorAll('[data-command]').forEach(button=>button.addEventListener('click',()=>controller.choosePlayer(button.dataset.command,`玩家换上 ${button.querySelector('b').textContent}`)));return;}
   el('command-title').textContent='选择招式或换人';el('command-state').textContent='PLAYER TURN';
   const moves=controller.legalMoves();const active=request.side.pokemon.find(pokemon=>pokemon.active)||request.side.pokemon[0];
-  const moveButtons=moves.map(move=>{const data=dex.moves.get(move.id);const power=data.basePower?`威力 ${data.basePower}`:'变化招式';const disabled=move.disabled?`disabled title="${escapeHtml(move.disabledSource||'当前不可用')}"`:'';return `<button class="move-choice" data-command="move ${move.slot}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(move.move)}</b><small>${escapeHtml(data.type)} · ${escapeHtml(data.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>`;}).join('');
-  const mechanicButtons=[];const firstMove=moves.find(move=>!move.disabled);const available=request.active?.[0]||{};if(firstMove){if(available.canMegaEvo||available.canMegaEvoX||available.canMegaEvoY)mechanicButtons.push(`<button class="mechanic-chip" data-command="move ${firstMove.slot} mega">Mega 进化</button>`);if(available.canZMove?.some(Boolean))mechanicButtons.push(`<button class="mechanic-chip" data-command="move ${firstMove.slot} zmove">Z 招式</button>`);if(available.canDynamax)mechanicButtons.push(`<button class="mechanic-chip" data-command="move ${firstMove.slot} dynamax">极巨化</button>`);if(available.canTerastallize)mechanicButtons.push(`<button class="mechanic-chip" data-command="move ${firstMove.slot} terastallize">太晶化 · ${escapeHtml(available.canTerastallize)}</button>`);}
+  const available=request.active?.[0]||{};
+  const moveButtons=moves.map(move=>{
+    const data=dex.moves.get(move.id);const power=data.basePower?`威力 ${data.basePower}`:'变化招式';const disabled=move.disabled?`disabled title="${escapeHtml(move.disabledSource||'当前不可用')}"`:'';
+    const actions=[];
+    const add=(mechanic,label)=>actions.push(`<button class="mechanic-action" data-command="move ${move.slot} ${mechanic}" data-label="${escapeHtml(label)} + ${escapeHtml(move.move)}">${escapeHtml(label)}</button>`);
+    if(available.canMegaEvo)add('mega','Mega 进化');
+    if(available.canMegaEvoX)add('megax','Mega X');
+    if(available.canMegaEvoY)add('megay','Mega Y');
+    if(available.canDynamax)add('dynamax','极巨化');
+    if(available.canTerastallize)add('terastallize',`太晶化 · ${available.canTerastallize}`);
+    if(available.canZMove?.[move.slot-1])add('zmove','Z 招式');
+    return `<div class="move-action-group"><button class="move-choice" data-command="move ${move.slot}" data-label="使用 ${escapeHtml(move.move)}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(move.move)}</b><small>${escapeHtml(data.type)} · ${escapeHtml(data.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>${actions.length?`<div class="move-mechanic-options">${actions.join('')}</div>`:''}</div>`;
+  }).join('');
   const switches=controller.legalSwitches();const switchButtons=active?.trapped?'':switches.map(pokemon=>`<button class="switch-chip" data-command="switch ${pokemon.slot}">换上 ${escapeHtml(pokemon.name||pokemon.details.split(',')[0])}</button>`).join('');
-  body.innerHTML=`<div class="move-grid">${moveButtons}</div>${mechanicButtons.length?`<div class="mechanic-row"><span>机制</span>${mechanicButtons.join('')}</div>`:''}${switchButtons?`<div class="switch-row"><span>切换</span>${switchButtons}</div>`:''}`;
-  body.querySelectorAll('.move-choice,.switch-chip,.mechanic-chip').forEach(button=>button.addEventListener('click',()=>controller.choosePlayer(button.dataset.command,button.classList.contains('move-choice')?`玩家使用 ${button.querySelector('b').textContent}`:button.textContent.trim())));
+  body.innerHTML=`<div class="move-grid">${moveButtons}</div>${switchButtons?`<div class="switch-row"><span>切换</span>${switchButtons}</div>`:''}`;
+  body.querySelectorAll('.move-choice,.switch-chip,.mechanic-action').forEach(button=>button.addEventListener('click',()=>controller.choosePlayer(button.dataset.command,button.dataset.label||button.textContent.trim())));
 }
 function renderLog(){
   const list=el('battle-log');
@@ -230,7 +261,7 @@ function renderLog(){
   list.innerHTML=state.logs.slice(-80).map(entry=>`<li class="log-entry"><span class="log-turn">${entry.turn?`T${entry.turn}`:'SYS'}</span><span>${escapeHtml(entry.text)}</span></li>`).join('');list.scrollTop=list.scrollHeight;
 }
 function render(controller){
-  state.playerRequest=controller.playerRequest;state.playerSnapshot=controller.playerSnapshot;state.enemySnapshot=controller.enemySnapshot;state.turn=controller.turn;state.finished=controller.finished;state.logs=controller.timeline;state.actions=controller.actions;state.activeSpecies=controller.activeSpecies;state.result=controller.result;
+  state.playerRequest=controller.playerRequest;state.playerSnapshot=controller.playerSnapshot;state.enemySnapshot=controller.enemySnapshot;state.turn=controller.turn;state.finished=controller.finished;state.logs=controller.timeline;state.actions=controller.actions;state.activeSpecies=controller.activeSpecies;state.activeFormes=controller.activeFormes;state.activeMechanics=controller.activeMechanics;state.result=controller.result;
   updateViews();renderCommand(controller);renderLog();
   if(controller.finished)showResult(controller);
 }
@@ -256,8 +287,8 @@ function teamFromInput(id){
 function populateRoster(){
   el('player-team-input').value=JSON.stringify(state.playerTeam,null,2);
   el('enemy-team-input').value=JSON.stringify(state.enemyTeam,null,2);
-  el('player-roster').innerHTML=state.playerTeam.map(pokemon=>`<div class="mini-pokemon"><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span>${escapeHtml(pokemon.name)}</span><small>${escapeHtml(dex.species.get(pokemon.species).types.join(' / '))}</small></div>`).join('');
-  el('enemy-roster').innerHTML=state.enemyTeam.map(pokemon=>`<div class="mini-pokemon"><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span>${escapeHtml(pokemon.name)}</span><small>${escapeHtml(dex.species.get(pokemon.species).types.join(' / '))}</small></div>`).join('');
+  el('player-roster').innerHTML=state.playerTeam.map(pokemon=>`<div class="mini-pokemon"><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span>${escapeHtml(pokemon.name)}</span><small>${escapeHtml(dex.species.get(pokemon.species).types.join(' / '))}${pokemon.item?` · 携带 ${escapeHtml(pokemon.item)}`:''}</small></div>`).join('');
+  el('enemy-roster').innerHTML=state.enemyTeam.map(pokemon=>`<div class="mini-pokemon"><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span>${escapeHtml(pokemon.name)}</span><small>${escapeHtml(dex.species.get(pokemon.species).types.join(' / '))}${pokemon.item?` · 携带 ${escapeHtml(pokemon.item)}`:''}</small></div>`).join('');
 }
 function startBattle(){
   try{
@@ -269,7 +300,7 @@ function startBattle(){
   }catch(error){window.alert(error.message);}
 }
 async function copyText(text){try{await navigator.clipboard.writeText(text);return true;}catch{const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();return ok;}}
-function reset(){if(state.controller?.stream)void state.controller.stream.writeEnd();state.controller=null;state.playerRequest=null;state.playerSnapshot=null;state.enemySnapshot=null;state.turn=0;state.finished=false;state.logs=[];state.actions=[];state.activeSpecies={p1:'',p2:''};state.result=null;el('setup-panel').classList.remove('hidden');el('battle-panel').classList.add('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='离线原型 · 未连接酒馆';el('turn-label').textContent='等待开战';el('battle-log').innerHTML='<li class="log-empty">战斗开始后，双方行动和引擎结算将记录在这里。</li>';}
+function reset(){if(state.controller?.stream)void state.controller.stream.writeEnd();state.controller=null;state.playerRequest=null;state.playerSnapshot=null;state.enemySnapshot=null;state.turn=0;state.finished=false;state.logs=[];state.actions=[];state.activeSpecies={p1:'',p2:''};state.activeFormes={p1:'',p2:''};state.activeMechanics={p1:'',p2:''};state.result=null;el('setup-panel').classList.remove('hidden');el('battle-panel').classList.add('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='离线原型 · 未连接酒馆';el('turn-label').textContent='等待开战';el('battle-log').innerHTML='<li class="log-empty">战斗开始后，双方行动和引擎结算将记录在这里。</li>';}
 
 populateRoster();
 el('start-battle').addEventListener('click',startBattle);

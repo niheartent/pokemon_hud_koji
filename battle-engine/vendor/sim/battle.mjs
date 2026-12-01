@@ -2485,6 +2485,13 @@ export class Battle {
             }
         }
     }
+    runKojiMechanicFollowup(action) {
+        const followup=action.kojiFollowup;
+        if (!followup || followup.choice !== 'move') return;
+        const index=this.queue.list.indexOf(followup);
+        if (index>=0) this.queue.list.splice(index,1);
+        this.runAction(followup);
+    }
     runAction(action) {
         const pokemonOriginalHP = action.pokemon?.hp;
         let residualPokemon = [];
@@ -2535,12 +2542,15 @@ export class Battle {
                 break;
             case 'megaEvo':
                 this.actions.runMegaEvo(action.pokemon);
+                this.runKojiMechanicFollowup(action);
                 break;
             case 'megaEvoX':
                 this.actions.runMegaEvoX?.(action.pokemon);
+                this.runKojiMechanicFollowup(action);
                 break;
             case 'megaEvoY':
                 this.actions.runMegaEvoY?.(action.pokemon);
+                this.runKojiMechanicFollowup(action);
                 break;
             case 'runDynamax':
                 action.pokemon.addVolatile('dynamax');
@@ -2548,9 +2558,11 @@ export class Battle {
                 action.pokemon.side.dynamaxUsed = true;
                 if (action.pokemon.side.allySide)
                     action.pokemon.side.allySide.dynamaxUsed = true;
+                this.runKojiMechanicFollowup(action);
                 break;
             case 'terastallize':
                 this.actions.terastallize(action.pokemon);
+                this.runKojiMechanicFollowup(action);
                 break;
             case 'beforeTurnMove':
                 if (!action.pokemon.isActive)

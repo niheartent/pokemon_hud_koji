@@ -8,3 +8,5 @@
 .mechanic-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;color:#8299b2;font-size:11px}.mechanic-chip{border:1px solid #587a90;border-radius:999px;background:#1a3242;color:#c7eee7;padding:7px 11px;font-size:11px}.mechanic-chip:hover{border-color:var(--accent);background:#21485a}
 
 .battle-controls{display:flex;align-items:center;gap:12px}.reset-live{border:1px solid #49627a;border-radius:9px;padding:7px 10px;background:#17283a;color:#d6e4f4}.reset-live:hover{border-color:#81d6c6;color:#fff}
+
+.mechanic-chip[data-mechanic]{border-style:dashed}.mechanic-chip[data-mechanic].selected{border-color:var(--accent);background:#285467}

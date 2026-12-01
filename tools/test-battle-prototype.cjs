@@ -33,7 +33,24 @@ async function playMatch(browser) {
   await page.locator('.move-choice').first().waitFor();
   assert.equal(JSON.parse(await page.locator('#player-team-input').inputValue()).length, 6, 'demo player team should be 6v6');
   assert.equal(JSON.parse(await page.locator('#enemy-team-input').inputValue()).length, 6, 'demo enemy team should be 6v6');
-  assert.ok(await page.locator('.mechanic-chip').count(), 'active Pokemon should expose available cross-generation mechanics');
+  assert.match(await page.locator('#player-roster').textContent(), /Charizardite X/, 'player preview should show held items');
+  assert.match(await page.locator('#enemy-roster').textContent(), /Blastoisinite/, 'enemy preview should show held items');
+  assert.ok(await page.locator('.mechanic-action').count(), 'active Pokemon should expose available cross-generation mechanics');
+  const megaButton=page.locator('.mechanic-action').filter({hasText:'Mega 进化'}).first();
+  assert.equal(await megaButton.count(),1,'demo lead should expose a Mega + move action');
+  const megaCommand=await megaButton.getAttribute('data-command');
+  assert.equal(megaCommand,'move 1 mega','Mega action should submit mechanic and move together');
+  await megaButton.click();
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#battle-log li')).some(node => node.textContent.includes('形态变为') || node.textContent.includes('Mega 进化')), null, {timeout:5000});
+  assert.match(await page.locator('#battle-log').textContent(), /形态变为 Charizard-Mega-X|Mega 进化/, `Mega command should reach the engine; error=${await page.locator('.error-copy').textContent().catch(()=> '')}; log=${await page.locator('#battle-log').textContent()}`);
+  assert.match(await page.locator('#player-active').textContent(), /携带道具：Charizardite X/, 'held item should be visible during battle');
+  assert.match(await page.locator('#player-active .combatant-moves').textContent(), /Flamethrower/, 'active moves should be visible during battle');
+  assert.match(await page.locator('#player-active h3').textContent(), /Charizard-Mega-X/, 'Mega form should update the active display');
+  assert.match(await page.locator('#player-active .combatant-sprite').getAttribute('src'), /charizard-mega-x\.png$/, 'Mega form sprite should update');
+  const firstBattleLog=await page.locator('#battle-log .log-entry').allTextContents();
+  const megaEntry=firstBattleLog.find(line=>line.includes('Mega 进化'));
+  const moveEntry=firstBattleLog.find(line=>line.includes('使用 Flamethrower'));
+  assert.ok(megaEntry&&moveEntry&&megaEntry.startsWith('T1')&&moveEntry.startsWith('T1'), 'Mega and the selected move must resolve in the same turn');
 
   const initialPlayerName = await page.locator('#player-active h3').textContent();
   const switchChip = page.locator('.switch-chip').first();
@@ -41,15 +58,25 @@ async function playMatch(browser) {
   const slot = Number((await switchChip.getAttribute('data-command')).match(/switch (\d+)/)?.[1]);
   const selectedPokemon = JSON.parse(await page.locator('#player-team-input').inputValue())[slot - 1];
   await switchChip.click();
-  await page.waitForFunction(expected => document.querySelector('#player-active h3')?.textContent === expected,
+  await page.waitForTimeout(800);
+  await page.waitForFunction(expected => document.querySelector('#player-active h3')?.textContent.includes(expected),
     selectedPokemon.name, { timeout: 5000 });
   assert.notEqual(selectedPokemon.name, initialPlayerName, 'manual switch should change the active name');
   const activeSprite = await page.locator('#player-active .combatant-sprite').getAttribute('src');
-  assert.match(activeSprite, new RegExp(`${selectedPokemon.species.toLowerCase().replace(/[^a-z0-9]+/g, '')}\\.png$`), 'manual switch should change the active sprite');
+  assert.match(activeSprite, new RegExp(`${selectedPokemon.species.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png$`), 'manual switch should change the active sprite');
   const activeRosterRows = page.locator('#battle-rosters .roster-row.is-active');
   assert.equal(await activeRosterRows.count(), 2, 'one active roster row per side should be highlighted');
   const activeTexts = await activeRosterRows.allTextContents();
   assert.ok(activeTexts.some(text => text.includes(selectedPokemon.name)), `switched-in player should be highlighted: ${activeTexts.join(' | ')}`);
+  assert.match(await page.locator('#player-active').textContent(), /携带道具：Pikanium Z/, 'switching Pokemon should update held item display');
+  const zButton=page.locator('.mechanic-action').filter({hasText:'Z 招式'}).first();
+  assert.equal(await zButton.count(),1,'Pikachu should expose its eligible Z move');
+  assert.equal(await zButton.getAttribute('data-command'),'move 1 zmove','Z action should submit the selected Z-compatible move');
+  await zButton.click();
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#battle-log li')).some(node => node.textContent.includes('发动 Z 招式')), null, {timeout:5000});
+  const zLog=await page.locator('#battle-log').textContent();
+  assert.match(zLog, /发动 Z 招式/, 'Z move should reach engine');
+  assert.match(zLog, /使用 Catastropika/, 'Z activation should execute the calculated Z move');
 
   await page.locator('#reset-battle-live').click();
   assert.equal(await page.locator('#setup-panel:not(.hidden)').count(), 1, 'live reset should return to setup');
@@ -98,7 +125,25 @@ async function playMatch(browser) {
   assert.equal(await page.locator('#setup-panel:not(.hidden)').count(), 1, 'reset button should return to setup');
   assert.equal(await page.locator('#battle-panel:not(.hidden)').count(), 0, 'reset button should hide battle panel');
   await page.close();
+  await verifyMechanic(browser, origin, '极巨化', '极巨化');
+  await verifyMechanic(browser, origin, '太晶化', '太晶化');
   return report;
+}
+
+async function verifyMechanic(browser, origin, buttonText, logText) {
+  const page=await browser.newPage({viewport:{width:1280,height:1000}});
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(origin);await page.locator('#start-battle').click();await page.locator('.move-choice').first().waitFor();
+  const button=page.locator('.mechanic-action').filter({hasText:buttonText}).first();
+  assert.equal(await button.count(),1,`${buttonText} should be available for the demo lead`);
+  const command=await button.getAttribute('data-command');assert.match(command,/^move \d+ /,`${buttonText} should be combined with a move`);await button.click();
+  await page.waitForFunction(expected=>Array.from(document.querySelectorAll('#battle-log li')).some(node=>node.textContent.includes(expected)),logText,{timeout:5000});
+  const entries=await page.locator('#battle-log .log-entry').allTextContents();
+  const mechanicEntry=entries.find(entry=>entry.includes(logText));
+  const moveEntry=entries.find(entry=>entry.includes('使用 Flamethrower')||entry.includes('使用 Max Flare'));
+  assert.ok(mechanicEntry&&moveEntry&&mechanicEntry.startsWith('T1')&&moveEntry.startsWith('T1'),`${buttonText} and move should resolve in one turn`);
+  assert.deepEqual(errors,[]);
+  await page.close();
 }
 
 (async () => {

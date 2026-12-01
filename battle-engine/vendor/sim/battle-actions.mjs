@@ -341,6 +341,7 @@ export class BattleActions {
             }
             this.battle.add('-zpower', pokemon);
             pokemon.side.zMoveUsed = true;
+            pokemon.kojiMechanicUsed = 'zmove';
         }
         const oldActiveMove = move;
         const moveDidSomething = this.useMove(baseMove, pokemon, { target, sourceEffect, zMove, maxMove });
@@ -1424,7 +1425,7 @@ export class BattleActions {
     getZMove(move, pokemon, skipChecks) {
         const item = pokemon.getItem();
         if (!skipChecks) {
-            if (pokemon.side.zMoveUsed || pokemon.kojiMechanicUsed)
+            if (pokemon.kojiMechanicUsed)
                 return;
             if (!item.zMove)
                 return;
@@ -1474,7 +1475,7 @@ export class BattleActions {
         return zMove;
     }
     canZMove(pokemon) {
-        if (pokemon.side.zMoveUsed || pokemon.kojiMechanicUsed)
+        if (pokemon.kojiMechanicUsed)
             return;
         const item = pokemon.getItem();
         if (!item.zMove)
@@ -1918,9 +1919,7 @@ export class BattleActions {
         this.battle.add('-terastallize', pokemon, type);
         pokemon.terastallized = type;
         pokemon.kojiMechanicUsed = 'terastal';
-        for (const ally of pokemon.side.pokemon) {
-            ally.canTerastallize = null;
-        }
+        // Koji Cross-Gen: Terastallization is tracked per Pokemon. Keep allies eligible.
         pokemon.addedType = '';
         pokemon.knownType = true;
         pokemon.apparentType = type;

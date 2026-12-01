@@ -447,9 +447,6 @@ export class Side {
         if (event === 'zmove' && !zMove) {
             return this.emitChoiceError(`Can't move: ${pokemon.name} can't use ${move.name} as a Z-move`);
         }
-        if (zMove && this.choice.zMove) {
-            return this.emitChoiceError(`Can't move: You can't Z-move more than once per battle`);
-        }
         if (zMove)
             targetType = this.battle.dex.moves.get(zMove).target;
         // Dynamax
@@ -642,10 +639,6 @@ export class Side {
             this.choice.mega = true;
         if (ultra)
             this.choice.ultra = true;
-        if (zMove)
-            this.choice.zMove = true;
-        if (dynamax)
-            this.choice.dynamax = true;
         if (terastallize)
             this.choice.terastallize = true;
         return true;
