@@ -22,7 +22,7 @@ const sampleEnemyTeam=[
   {name:'班基拉斯',species:'Tyranitar',item:'Tyranitarite',ability:'Sand Stream',moves:['Stone Edge','Crunch','Earthquake','Dragon Dance'],nature:'Adamant',evs:{atk:252,hp:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},level:50,gender:'M',teraType:'Rock'},
   {name:'巨金怪',species:'Metagross',item:'Metagrossite',ability:'Clear Body',moves:['Meteor Mash','Zen Headbutt','Earthquake','Bullet Punch'],nature:'Adamant',evs:{atk:252,hp:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},level:50,gender:'',teraType:'Steel'},
 ];
-const state={controller:null,playerTeam:samplePlayerTeam,enemyTeam:sampleEnemyTeam,playerRequest:null,playerSnapshot:null,enemySnapshot:null,turn:0,finished:false,logs:[],records:[],actions:[],activeSpecies:{p1:'',p2:''},activeFormes:{p1:'',p2:''},activeMechanics:{p1:'',p2:''},result:null,scenario:'',playerPlanOverride:null,enemyPlanOverride:null};
+const state={controller:null,playerTeam:samplePlayerTeam,enemyTeam:sampleEnemyTeam,playerRequest:null,playerSnapshot:null,enemySnapshot:null,turn:0,finished:false,logs:[],records:[],actions:[],activeSpecies:{p1:'',p2:''},activeFormes:{p1:'',p2:''},activeMechanics:{p1:'',p2:''},pendingMechanic:'',pendingMechanicSlot:0,result:null,scenario:'',playerPlanOverride:null,enemyPlanOverride:null};
 const el=(id)=>document.getElementById(id);
 const escapeHtml=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const slug=(value)=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -230,6 +230,7 @@ function finalReport(controller){
     result:controller.result,truth:buildTruth(controller),finishedAt:new Date().toISOString(),
   };
 }
+function mechanicLabel(id){return ({mega:'Mega进化',megax:'Mega X',megay:'Mega Y',zmove:'Z招式',dynamax:'极巨化',terastallize:'太晶化'})[id]||id;}
 function renderCommand(controller){
   const body=el('command-body'),request=controller.playerRequest;
   if(controller.finished){el('command-title').textContent='战斗已结束';el('command-state').textContent='FINAL';body.innerHTML='<p class="waiting-copy">战斗记录已冻结。你可以检查最终记录，再复制给 AI 润色。</p>';return;}
@@ -239,21 +240,24 @@ function renderCommand(controller){
   el('command-title').textContent='选择招式或换人';el('command-state').textContent='PLAYER TURN';
   const moves=controller.legalMoves();const active=request.side.pokemon.find(pokemon=>pokemon.active)||request.side.pokemon[0];
   const available=request.active?.[0]||{};
+  const moveSuffix=state.pendingMechanic?` ${state.pendingMechanic}`:'';
   const moveButtons=moves.map(move=>{
     const data=dex.moves.get(move.id);const power=data.basePower?`威力 ${data.basePower}`:'变化招式';const disabled=move.disabled?`disabled title="${escapeHtml(move.disabledSource||'当前不可用')}"`:'';
-    const actions=[];
-    const add=(mechanic,label)=>actions.push(`<button class="mechanic-action" data-command="move ${move.slot} ${mechanic}" data-label="${escapeHtml(label)} + ${escapeHtml(move.move)}">${escapeHtml(label)}</button>`);
-    if(available.canMegaEvo)add('mega','Mega 进化');
-    if(available.canMegaEvoX)add('megax','Mega X');
-    if(available.canMegaEvoY)add('megay','Mega Y');
-    if(available.canDynamax)add('dynamax','极巨化');
-    if(available.canTerastallize)add('terastallize',`太晶化 · ${available.canTerastallize}`);
-    if(available.canZMove?.[move.slot-1])add('zmove','Z 招式');
-    return `<div class="move-action-group"><button class="move-choice" data-command="move ${move.slot}" data-label="使用 ${escapeHtml(move.move)}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(move.move)}</b><small>${escapeHtml(data.type)} · ${escapeHtml(data.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>${actions.length?`<div class="move-mechanic-options">${actions.join('')}</div>`:''}</div>`;
+    const selected=state.pendingMechanic&&(!state.pendingMechanicSlot||state.pendingMechanicSlot===move.slot)?' selected-move':'';
+    return `<button class="move-choice${selected}" data-command="move ${move.slot}${moveSuffix}" data-label="使用 ${escapeHtml(move.move)}${state.pendingMechanic?` · ${escapeHtml(mechanicLabel(state.pendingMechanic))}`:''}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(move.move)}</b><small>${escapeHtml(data.type)} · ${escapeHtml(data.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>`;
   }).join('');
+  const mechanisms=[];const addMechanic=(id,label,slot=0)=>mechanisms.push(`<button class="mechanic-chip ${state.pendingMechanic===id?'selected':''}" data-mechanic="${id}" data-slot="${slot}">${label}</button>`);
+  if(available.canMegaEvo)addMechanic('mega','Mega 进化');
+  if(available.canMegaEvoX)addMechanic('megax','Mega X');
+  if(available.canMegaEvoY)addMechanic('megay','Mega Y');
+  if(available.canDynamax)addMechanic('dynamax','极巨化');
+  if(available.canTerastallize)addMechanic('terastallize',`太晶化 · ${escapeHtml(available.canTerastallize)}`);
+  (available.canZMove||[]).forEach((zMove,index)=>{if(zMove&&!moves[index]?.disabled)addMechanic('zmove',`Z 招式 · ${escapeHtml(moves[index].move)}`,index+1);});
+  const mechanicPanel=mechanisms.length?`<div class="mechanic-row"><span>${state.pendingMechanic?`已选择：${escapeHtml(mechanicLabel(state.pendingMechanic))}，请点击招式`:'机制（选择后再点招式）'}</span>${mechanisms.join('')}</div>`:'';
   const switches=controller.legalSwitches();const switchButtons=active?.trapped?'':switches.map(pokemon=>`<button class="switch-chip" data-command="switch ${pokemon.slot}">换上 ${escapeHtml(pokemon.name||pokemon.details.split(',')[0])}</button>`).join('');
-  body.innerHTML=`<div class="move-grid">${moveButtons}</div>${switchButtons?`<div class="switch-row"><span>切换</span>${switchButtons}</div>`:''}`;
-  body.querySelectorAll('.move-choice,.switch-chip,.mechanic-action').forEach(button=>button.addEventListener('click',()=>controller.choosePlayer(button.dataset.command,button.dataset.label||button.textContent.trim())));
+  body.innerHTML=`${mechanicPanel}<div class="move-grid">${moveButtons}</div>${switchButtons?`<div class="switch-row"><span>切换</span>${switchButtons}</div>`:''}`;
+  body.querySelectorAll('.mechanic-chip').forEach(button=>button.addEventListener('click',()=>{state.pendingMechanic=button.dataset.mechanic;state.pendingMechanicSlot=Number(button.dataset.slot)||0;render(controller);}));
+  body.querySelectorAll('.move-choice,.switch-chip').forEach(button=>button.addEventListener('click',()=>{state.pendingMechanic='';state.pendingMechanicSlot=0;controller.choosePlayer(button.dataset.command,button.dataset.label||button.textContent.trim());}));
 }
 function renderLog(){
   const list=el('battle-log');
@@ -300,7 +304,7 @@ function startBattle(){
   }catch(error){window.alert(error.message);}
 }
 async function copyText(text){try{await navigator.clipboard.writeText(text);return true;}catch{const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();return ok;}}
-function reset(){if(state.controller?.stream)void state.controller.stream.writeEnd();state.controller=null;state.playerRequest=null;state.playerSnapshot=null;state.enemySnapshot=null;state.turn=0;state.finished=false;state.logs=[];state.actions=[];state.activeSpecies={p1:'',p2:''};state.activeFormes={p1:'',p2:''};state.activeMechanics={p1:'',p2:''};state.result=null;el('setup-panel').classList.remove('hidden');el('battle-panel').classList.add('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='离线原型 · 未连接酒馆';el('turn-label').textContent='等待开战';el('battle-log').innerHTML='<li class="log-empty">战斗开始后，双方行动和引擎结算将记录在这里。</li>';}
+function reset(){if(state.controller?.stream)void state.controller.stream.writeEnd();state.controller=null;state.playerRequest=null;state.playerSnapshot=null;state.enemySnapshot=null;state.turn=0;state.finished=false;state.logs=[];state.actions=[];state.activeSpecies={p1:'',p2:''};state.activeFormes={p1:'',p2:''};state.activeMechanics={p1:'',p2:''};state.pendingMechanic='';state.pendingMechanicSlot=0;state.result=null;el('setup-panel').classList.remove('hidden');el('battle-panel').classList.add('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='离线原型 · 未连接酒馆';el('turn-label').textContent='等待开战';el('battle-log').innerHTML='<li class="log-empty">战斗开始后，双方行动和引擎结算将记录在这里。</li>';}
 
 populateRoster();
 el('start-battle').addEventListener('click',startBattle);
