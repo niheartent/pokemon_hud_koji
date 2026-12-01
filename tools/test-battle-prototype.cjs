@@ -31,6 +31,9 @@ async function playMatch(browser) {
   await page.goto(origin);
   await page.locator('#start-battle').click();
   await page.locator('.move-choice').first().waitFor();
+  assert.equal(JSON.parse(await page.locator('#player-team-input').inputValue()).length, 6, 'demo player team should be 6v6');
+  assert.equal(JSON.parse(await page.locator('#enemy-team-input').inputValue()).length, 6, 'demo enemy team should be 6v6');
+  assert.ok(await page.locator('.mechanic-chip').count(), 'active Pokemon should expose available cross-generation mechanics');
 
   const initialPlayerName = await page.locator('#player-active h3').textContent();
   const switchChip = page.locator('.switch-chip').first();
@@ -47,6 +50,11 @@ async function playMatch(browser) {
   assert.equal(await activeRosterRows.count(), 2, 'one active roster row per side should be highlighted');
   const activeTexts = await activeRosterRows.allTextContents();
   assert.ok(activeTexts.some(text => text.includes(selectedPokemon.name)), `switched-in player should be highlighted: ${activeTexts.join(' | ')}`);
+
+  await page.locator('#reset-battle-live').click();
+  assert.equal(await page.locator('#setup-panel:not(.hidden)').count(), 1, 'live reset should return to setup');
+  await page.locator('#start-battle').click();
+  await page.locator('.move-choice').first().waitFor();
 
   for (let action = 0; action < 40; action += 1) {
     const move = page.locator('.move-choice:not([disabled])').first();
@@ -86,6 +94,9 @@ async function playMatch(browser) {
   assert.match(reportText, /<battle_engine_truth>/);
   assert.match(reportText, /不得改变任何出招/);
   assert.deepEqual(errors, []);
+  await page.locator('#reset-battle-live').click();
+  assert.equal(await page.locator('#setup-panel:not(.hidden)').count(), 1, 'reset button should return to setup');
+  assert.equal(await page.locator('#battle-panel:not(.hidden)').count(), 0, 'reset button should hide battle panel');
   await page.close();
   return report;
 }
