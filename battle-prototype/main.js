@@ -15,7 +15,7 @@ const sampleEnemyTeam=[
   {name:'耿鬼',species:'Gengar',item:'',ability:'Cursed Body',moves:['Shadow Ball','Sludge Bomb','Thunderbolt','Focus Blast'],nature:'Timid',evs:{spa:252,spe:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},level:50,gender:'M',icon:'gengar'},
   {name:'烈咬陆鲨',species:'Garchomp',item:'',ability:'Rough Skin',moves:['Earthquake','Dragon Claw','Rock Slide','Swords Dance'],nature:'Jolly',evs:{atk:252,spe:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},level:50,gender:'M',icon:'garchomp'},
 ];
-const state={controller:null,playerTeam:samplePlayerTeam,enemyTeam:sampleEnemyTeam,playerRequest:null,playerSnapshot:null,enemySnapshot:null,turn:0,finished:false,logs:[],records:[],actions:[],activeSpecies:{p1:'',p2:''},result:null,scenario:''};
+const state={controller:null,playerTeam:samplePlayerTeam,enemyTeam:sampleEnemyTeam,playerRequest:null,playerSnapshot:null,enemySnapshot:null,turn:0,finished:false,logs:[],records:[],actions:[],activeSpecies:{p1:'',p2:''},result:null,scenario:'',playerPlanOverride:null,enemyPlanOverride:null};
 const el=(id)=>document.getElementById(id);
 const escapeHtml=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const slug=(value)=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
@@ -38,7 +38,7 @@ function teamIntent(team){
   if(/撒钉|隐形岩|毒菱|黏黏网/.test(text))tags.push('撒钉');
   return tags.filter((item,index,all)=>all.indexOf(item)===index);
 }
-function teamPlan(team){return {tags:teamIntent(team),declared:team.map(pokemon=>pokemon.battleIntent||pokemon.intent||pokemon.strategy||pokemon.tactic).filter(Boolean)};}
+function teamPlan(team,override){const declared=[override,...team.map(pokemon=>pokemon.battleIntent||pokemon.intent||pokemon.strategy||pokemon.tactic)].filter(Boolean);return {tags:[...normalizeIntent(override),...teamIntent(team)].filter((item,index,all)=>all.indexOf(item)===index),declared};}
 
 function speciesId(value){return dex.species.get(String(value||'')).id;}
 function activeRosterEntry(team,snapshot,side){
@@ -136,8 +136,8 @@ class EngineEnemyAI extends RandomPlayerAI{
 }
 
 class BattleController{
-  constructor({playerTeam,enemyTeam,seedText,onChange}){
-    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam);this.enemyPlan=teamPlan(enemyTeam);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
+  constructor({playerTeam,enemyTeam,playerPlan,enemyPlan,scenario,seedText,onChange}){
+    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
   }
   publish(){this.onChange?.(this);}
   recordLine(line){
@@ -234,8 +234,11 @@ function showResult(controller){
 }
 function teamFromInput(id){
   let value;try{value=JSON.parse(el(id).value);}catch(error){throw new Error(`${id==='player-team-input'?'玩家':'对手'}队伍 JSON 格式错误：${error.message}`);}
-  if(!Array.isArray(value)||value.length<1||value.length>6)throw new Error('每队需配置 1 到 6 只宝可梦。');
-  return value.map((pokemon,index)=>{
+  const entries=Array.isArray(value)?value:(value?.team||value?.pokemon||value?.roster);
+  if(!Array.isArray(entries)||entries.length<1||entries.length>6)throw new Error('队伍 JSON 需是 1 到 6 只宝可梦的数组，或包含 team / pokemon / roster 数组的对象。');
+  const plan=value?.battleIntent||value?.intent||value?.strategy||value?.tactic||value?.对战意图||value?.战术||null;
+  if(id==='player-team-input')state.playerPlanOverride=plan;else state.enemyPlanOverride=plan;
+  return entries.map((pokemon,index)=>{
     const species=String(pokemon.species||'').trim();if(!species||!dex.species.get(species).exists)throw new Error(`第 ${index+1} 只宝可梦的 species 无法识别：${species||'空'}`);
     if(!Array.isArray(pokemon.moves)||pokemon.moves.length<1||pokemon.moves.length>4)throw new Error(`${species} 的 moves 需配置 1 到 4 个招式。`);
     pokemon.moves.forEach(move=>{if(!dex.moves.get(move).exists)throw new Error(`${species} 的招式无法识别：${move}`);});
@@ -251,7 +254,7 @@ function populateRoster(){
 function startBattle(){
   try{
     state.playerTeam=teamFromInput('player-team-input');state.enemyTeam=teamFromInput('enemy-team-input');state.scenario=el('scenario-input').value.trim();
-    const controller=new BattleController({playerTeam:state.playerTeam,enemyTeam:state.enemyTeam,seedText:el('seed-input').value.trim()||BATTLE_SEED_TEXT,onChange:render});state.controller=controller;
+    const controller=new BattleController({playerTeam:state.playerTeam,enemyTeam:state.enemyTeam,playerPlan:state.playerPlanOverride,enemyPlan:state.enemyPlanOverride,scenario:state.scenario,seedText:el('seed-input').value.trim()||BATTLE_SEED_TEXT,onChange:render});state.controller=controller;
     el('setup-panel').classList.add('hidden');el('battle-panel').classList.remove('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='引擎运行中 · RandomPlayerAI 随机测试策略';
     state.turn=0;state.logs=[];state.actions=[];state.result=null;state.finished=false;render(controller);void controller.start();
   }catch(error){window.alert(error.message);}
