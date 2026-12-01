@@ -18,13 +18,20 @@
     "test": "node tests/reference-data.cjs && npm run test:bw2 && npm run test:swsh && node tests/character-writeback.cjs && node tests/live-writeback-upgrade.cjs && node tests/remote-update.cjs && node tests/style-isolation.cjs && node tests/upstream-compatibility.cjs && node tests/upgrade-from-published.cjs && node tests/bw2-page-toggle.cjs && node tests/bw2-typechart.cjs && node tests/bw2-heading.cjs",
     "package": "node tools/package-release.cjs",
     "verify": "node tools/verify-release.cjs",
-    "check:upstream": "node tools/check-upstream.cjs --fetch"
+    "check:upstream": "node tools/check-upstream.cjs --fetch",
+    "battle:build": "node tools/build-battle-prototype.cjs",
+    "battle:dev": "node tools/serve-battle-prototype.cjs",
+    "battle:test": "node tools/test-battle-prototype.cjs"
   },
   "dependencies": {
+    "@pkmn/protocol": "0.7.4",
+    "@pkmn/sets": "8.0.0",
+    "@pkmn/sim": "0.11.0",
     "acorn": "8.18.0",
     "postcss": "8.5.28"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "fflate": "0.8.3",
     "playwright": "1.62.1"
   }

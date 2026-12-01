@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101925">
+  <title>同层战场 · 离线原型</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">B</div>
+      <div class="brand-copy">
+        <div class="eyebrow">BATTLE LAYER / PROTOTYPE</div>
+        <h1>同层战场</h1>
+      </div>
+      <div class="engine-state"><span class="status-dot"></span><span id="engine-status">离线原型 · 未连接酒馆</span></div>
+    </header>
+
+    <section class="intro panel">
+      <div>
+        <div class="section-kicker">ENGINE RESOLVES · AI NARRATES</div>
+        <h2>先完成整场对战，再生成正文</h2>
+        <p>玩家选择行动，@pkmn/sim 内置 AI 控制对手，战斗引擎决定全部结果。LLM 只接收最终记录并润色叙事。</p>
+      </div>
+      <div class="rule-chip"><span>GEN 9</span><b>Custom Game</b><small>固定种子 · 单打 3 对 3</small></div>
+    </section>
+
+    <section class="setup panel" id="setup-panel">
+      <div class="section-head">
+        <div><div class="section-kicker">MATCH SETUP</div><h2>战场信息</h2></div>
+        <span class="step-label">01 / SETUP</span>
+      </div>
+      <label class="field-label" for="scenario-input">战斗背景 / 玩家宣言</label>
+      <textarea id="scenario-input" rows="2" maxlength="600" placeholder="例如：暴雨压住竞技场的灯光，训练家决定先派出喷火龙迎战。">训练家在冠军杯决赛中迎战对手。双方按规则轮流行动，战斗结果由引擎结算。</textarea>
+      <div class="teams-preview">
+        <div class="team-preview-card player-preview">
+          <div class="team-name"><span class="side-mark">P1</span><div><b>玩家队伍</b><small>示例阵容，可用于验证完整流程</small></div></div>
+          <div class="mini-roster" id="player-roster"></div>
+        </div>
+        <div class="versus">VS</div>
+        <div class="team-preview-card opponent-preview">
+          <div class="team-name"><span class="side-mark enemy">AI</span><div><b>对手队伍</b><small>@pkmn/sim AI 按合法请求行动</small></div></div>
+          <div class="mini-roster" id="enemy-roster"></div>
+        </div>
+      </div>
+      <details class="advanced-setup"><summary>查看示例队伍与固定 seed</summary><label class="field-label" for="seed-input">战斗 seed</label><input id="seed-input" value="koji-demo-01"><label class="field-label" for="player-team-input">玩家队伍 JSON</label><textarea id="player-team-input" rows="5"></textarea><label class="field-label" for="enemy-team-input">对手队伍 JSON</label><textarea id="enemy-team-input" rows="5"></textarea></details><div class="setup-foot"><span class="seed-note">固定战斗随机种子，便于复现本次结果</span><button class="primary-button" id="start-battle">开始对战 <span>→</span></button></div>
+    </section>
+
+    <section class="battle-layout hidden" id="battle-panel" aria-live="polite">
+      <div class="battle-main">
+        <section class="arena panel">
+          <div class="arena-topline"><span id="turn-label">等待开战</span><span id="field-label">标准场地</span></div>
+          <div class="combatants">
+            <article class="combatant player-combatant" id="player-active"></article>
+            <div class="arena-center"><span class="arena-cross">✳</span><b>VS</b><i></i></div>
+            <article class="combatant enemy-combatant" id="enemy-active"></article>
+          </div>
+          <div class="battle-banner" id="battle-banner">等待引擎启动</div>
+        </section>
+
+        <section class="command panel" id="command-panel">
+          <div class="section-head compact-head">
+            <div><div class="section-kicker">YOUR DECISION</div><h2 id="command-title">选择行动</h2></div>
+            <span class="step-label" id="command-state">ENGINE REQUEST</span>
+          </div>
+          <div id="command-body" class="command-body"><p class="waiting-copy">等待战斗引擎请求玩家行动…</p></div>
+        </section>
+
+        <section class="records panel">
+          <div class="section-head compact-head">
+            <div><div class="section-kicker">BATTLE LOG</div><h2>战斗记录</h2></div>
+
+          </div>
+          <ol id="battle-log" class="battle-log"><li class="log-empty">战斗开始后，双方行动和引擎结算将记录在这里。</li></ol>
+        </section>
+      </div>
+
+      <aside class="battle-side">
+        <section class="panel side-panel">
+          <div class="section-kicker">TEAM STATUS</div><h2>队伍状态</h2>
+          <div class="roster-list" id="battle-rosters"></div>
+        </section>
+        <section class="panel side-panel engine-panel">
+          <div class="section-kicker">ENGINE</div><h2>结算来源</h2>
+          <div class="engine-facts"><div><span class="fact-icon">01</span><p><b>行动合法性</b><small>由引擎 request 校验</small></p></div><div><span class="fact-icon">02</span><p><b>伤害与状态</b><small>由 BattleStream 结算</small></p></div><div><span class="fact-icon">03</span><p><b>敌方策略</b><small>引擎内置 AI，不读取 LLM 回复</small></p></div></div>
+          <div class="policy-note" id="policy-note">等待对战初始化</div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="result panel hidden" id="result-panel">
+      <div class="result-heading"><span class="result-emblem">✓</span><div><div class="section-kicker">BATTLE COMPLETE</div><h2 id="result-title">战斗结束</h2><p id="result-subtitle"></p></div></div>
+      <label class="field-label" for="polish-request">发送给 AI 的正文要求</label>
+      <textarea id="polish-request" rows="3">请根据下方战斗事实写成连贯的小说正文。可以扩写动作、神态、对话和环境描写，不得改变任何出招、命中、伤害、HP、状态和胜负结果。</textarea>
+      <label class="field-label" for="final-record">完整战斗记录与 AI 事实</label>
+      <textarea id="final-record" rows="12" readonly></textarea>
+      <div class="result-actions"><button class="secondary-button" id="copy-record" type="button">复制完整记录</button><button class="primary-button" id="copy-polish" type="button">复制 AI 润色请求 <span>↗</span></button><button class="text-button" id="new-battle" type="button">重新开始</button></div>
+      <p class="offline-note">当前是离线原型：点击复制后可粘贴到酒馆输入框。正式版本再接入当前楼层和发送接口。</p>
+    </section>
+
+    <footer class="page-footer"><span>KOJI BATTLE LAYER</span><span>OFFLINE PROTOTYPE · NO CHAT WRITEBACK</span></footer>
+  </main>
+  <script src="/app.bundle.js"></script>
+</body>
+</html>

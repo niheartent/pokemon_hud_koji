@@ -1,0 +1,105 @@
+const assert = require('node:assert/strict');
+const { spawn } = require('node:child_process');
+const path = require('node:path');
+const { chromium, launchOptions } = require('../src/swsh/browser-runtime.cjs');
+
+const root = path.join(__dirname, '..');
+const port = 4174;
+const origin = `http://127.0.0.1:${port}`;
+const server = spawn(process.execPath, [path.join(root, 'tools/serve-battle-prototype.cjs')], {
+  cwd: root,
+  env: { ...process.env, BATTLE_PORT: String(port) },
+  stdio: 'ignore',
+});
+
+
+async function waitForServer() {
+  for (let attempt = 0; attempt < 80; attempt += 1) {
+    try {
+      const response = await fetch(origin);
+      if (response.ok) return;
+    } catch {}
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  throw new Error('Battle prototype server did not start.');
+}
+
+async function playMatch(browser) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(origin);
+  await page.locator('#start-battle').click();
+  await page.locator('.move-choice').first().waitFor();
+
+  for (let action = 0; action < 40; action += 1) {
+    const move = page.locator('.move-choice:not([disabled])').first();
+    const replacement = page.locator('.switch-choice').first();
+    if (await move.count()) {
+      await move.click();
+    } else if (await replacement.count()) {
+      await replacement.click();
+    } else {
+      const errorText = await page.locator('.error-copy').textContent().catch(() => '');
+      throw new Error(`Player action unavailable: ${errorText}`);
+    }
+
+    await page.waitForFunction(() =>
+      document.querySelector('#result-panel:not(.hidden)') ||
+      document.querySelector('.move-choice:not([disabled])') ||
+      document.querySelector('.switch-choice') ||
+      document.querySelector('.error-copy'),
+    { timeout: 5000 });
+
+    if (await page.locator('#result-panel:not(.hidden)').count()) break;
+    if (action === 39) throw new Error('Battle did not finish within 40 player decisions.');
+  }
+
+  assert.equal(await page.locator('#result-panel:not(.hidden)').count(), 1, 'final result should be shown');
+  const reportText = await page.locator('#final-record').inputValue();
+  const report = JSON.parse(reportText.split('\n\n<battle_engine_truth>')[0]);
+  assert.ok(report.result?.winner, 'engine should record a winner or draw');
+  assert.ok(report.rawProtocol.some(line => line.startsWith('|move|')), 'protocol log should include moves');
+  assert.ok(report.rawProtocol.some(line => line.startsWith('|faint|')), 'full match should record faint events');
+  assert.ok(report.rawProtocol.filter(line => line.startsWith('|switch|')).length > 2, 'battle should record replacement switches');
+  assert.ok(report.actions.some(action => action.source === 'pkmn-sim-random-player-ai'), 'enemy actions should come from the engine AI');
+  assert.ok(!report.actions.some(action => String(action.source).includes('llm')), 'LLM should not issue battle actions');
+  assert.match(reportText, /<battle_engine_truth>/);
+  assert.match(reportText, /不得改变任何出招/);
+  assert.deepEqual(errors, []);
+  await page.close();
+  return report;
+}
+
+(async () => {
+  let browser;
+  try {
+    await waitForServer();
+    browser = await chromium.launch({ headless: true, ...launchOptions });
+    const first = await playMatch(browser);
+    const second = await playMatch(browser);
+    const enemyActions = report => report.actions.filter(action => action.side === 'p2').map(action => action.command);
+    assert.deepEqual(enemyActions(first), enemyActions(second), 'fixed seed should reproduce engine AI choices');
+    assert.deepEqual(first.rawProtocol.filter(line => !line.startsWith('|t:|')), second.rawProtocol.filter(line => !line.startsWith('|t:|')),
+      'fixed seed and identical player commands should reproduce protocol results');
+    console.log(JSON.stringify({
+      passed: true,
+      engine: first.engine,
+      engineVersion: first.engineVersion,
+      policyVersion: first.policyVersion,
+      completeBattle: true,
+      playerActions: first.actions.filter(action => action.side === 'p1').length,
+      engineAiActions: enemyActions(first).length,
+      recordedEvents: first.events.length,
+      deterministicReplay: true,
+      realChatConnected: false,
+      realMvuWriteback: false,
+    }));
+  } finally {
+    if (browser) await browser.close();
+    server.kill();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
