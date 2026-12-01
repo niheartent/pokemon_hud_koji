@@ -45,7 +45,7 @@
           <div class="mini-roster" id="enemy-roster"></div>
         </div>
       </div>
-      <details class="advanced-setup"><summary>查看示例队伍与固定 seed</summary><label class="field-label" for="seed-input">战斗 seed</label><input id="seed-input" value="koji-demo-01"><label class="field-label" for="player-team-input">玩家队伍 JSON</label><textarea id="player-team-input" rows="5"></textarea><label class="field-label" for="enemy-team-input">对手队伍 JSON（可用 battleIntent / 对战意图 声明天气队、空间队等计划）</label><textarea id="enemy-team-input" rows="7"></textarea></details><div class="setup-foot"><span class="seed-note">固定战斗随机种子，便于复现本次结果</span><button class="primary-button" id="start-battle">开始对战 <span>→</span></button></div>
+      <details class="advanced-setup"><summary>查看示例队伍、机制规则与固定 seed</summary><label class="field-label" for="mechanics-input">本场开放机制 JSON</label><textarea id="mechanics-input" rows="3">{"enabledMechanics":["mega","zmove","dynamax","terastal"]}</textarea><label class="field-label" for="seed-input">战斗 seed</label><input id="seed-input" value="koji-demo-01"><label class="field-label" for="player-team-input">玩家队伍 JSON</label><textarea id="player-team-input" rows="5"></textarea><label class="field-label" for="enemy-team-input">对手队伍 JSON（可用 battleIntent / 对战意图 声明天气队、空间队等计划）</label><textarea id="enemy-team-input" rows="7"></textarea></details><div class="setup-foot"><span class="seed-note">固定战斗随机种子，便于复现本次结果</span><button class="primary-button" id="start-battle">开始对战 <span>→</span></button></div>
     </section>
 
     <section class="battle-layout hidden" id="battle-panel" aria-live="polite">

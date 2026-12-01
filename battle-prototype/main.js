@@ -1,6 +1,7 @@
 import {BattleStreams, Dex, RandomPlayerAI, Teams} from '@pkmn/sim';
 import {Protocol} from '@pkmn/protocol';
 import {toXianjiuBattleData} from './host-adapter.js';
+import {createMechanicState, normalizeCrossgenRules} from '../battle-engine/koji-crossgen-rules.mjs';
 
 const POLICY_VERSION='@pkmn/sim RandomPlayerAI 0.11.0';
 const BATTLE_SEED_TEXT='koji-demo-01';
@@ -136,7 +137,7 @@ class EngineEnemyAI extends RandomPlayerAI{
 }
 
 class BattleController{
-  constructor({playerTeam,enemyTeam,playerPlan,enemyPlan,scenario,seedText,onChange}){
+  constructor({playerTeam,enemyTeam,playerPlan,enemyPlan,scenario,rulesInput,seedText,onChange}){
     this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
   }
   publish(){this.onChange?.(this);}
@@ -199,7 +200,7 @@ function finalReport(controller){
     schemaVersion:1,engine:'@pkmn/sim',engineVersion:'0.11.0',protocolVersion:'@pkmn/protocol 0.7.4',policyVersion:POLICY_VERSION,
     formatId:'gen9customgame',seedText:controller.seedText,seed:controller.seed,
     playerTeam:controller.playerTeam.map(displayPokemon),enemyTeam:controller.enemyTeam.map(displayPokemon),
-    actions:controller.actions,events:controller.timeline,rawProtocol:controller.rawLines,plans:{player:controller.playerPlan,enemy:controller.enemyPlan},xianjiuBattle:toXianjiuBattleData(controller).战场,
+    actions:controller.actions,events:controller.timeline,rawProtocol:controller.rawLines,plans:{player:controller.playerPlan,enemy:controller.enemyPlan},crossgenRules:controller.crossgenRules,mechanicState:{player:controller.playerMechanics,enemy:controller.enemyMechanics},xianjiuBattle:toXianjiuBattleData(controller).战场,
     result:controller.result,truth:buildTruth(controller),finishedAt:new Date().toISOString(),
   };
 }
@@ -242,7 +243,7 @@ function teamFromInput(id){
     const species=String(pokemon.species||'').trim();if(!species||!dex.species.get(species).exists)throw new Error(`第 ${index+1} 只宝可梦的 species 无法识别：${species||'空'}`);
     if(!Array.isArray(pokemon.moves)||pokemon.moves.length<1||pokemon.moves.length>4)throw new Error(`${species} 的 moves 需配置 1 到 4 个招式。`);
     pokemon.moves.forEach(move=>{if(!dex.moves.get(move).exists)throw new Error(`${species} 的招式无法识别：${move}`);});
-    return {...pokemon,name:String(pokemon.name||species),item:pokemon.item||'',ability:pokemon.ability||dex.species.get(species).abilities['0'],nature:pokemon.nature||'Serious',level:Number(pokemon.level)||50};
+    return {...pokemon,teamSlot:index+1,types:dex.species.get(species).types,name:String(pokemon.name||species),item:pokemon.item||'',ability:pokemon.ability||dex.species.get(species).abilities['0'],nature:pokemon.nature||'Serious',level:Number(pokemon.level)||50};
   });
 }
 function populateRoster(){
@@ -254,7 +255,7 @@ function populateRoster(){
 function startBattle(){
   try{
     state.playerTeam=teamFromInput('player-team-input');state.enemyTeam=teamFromInput('enemy-team-input');state.scenario=el('scenario-input').value.trim();
-    const controller=new BattleController({playerTeam:state.playerTeam,enemyTeam:state.enemyTeam,playerPlan:state.playerPlanOverride,enemyPlan:state.enemyPlanOverride,scenario:state.scenario,seedText:el('seed-input').value.trim()||BATTLE_SEED_TEXT,onChange:render});state.controller=controller;
+    const controller=new BattleController({playerTeam:state.playerTeam,enemyTeam:state.enemyTeam,playerPlan:state.playerPlanOverride,enemyPlan:state.enemyPlanOverride,scenario:state.scenario,rulesInput:JSON.parse(el('mechanics-input').value||'{}'),seedText:el('seed-input').value.trim()||BATTLE_SEED_TEXT,onChange:render});state.controller=controller;
     el('setup-panel').classList.add('hidden');el('battle-panel').classList.remove('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='引擎运行中 · RandomPlayerAI 随机测试策略';
     state.turn=0;state.logs=[];state.actions=[];state.result=null;state.finished=false;render(controller);void controller.start();
   }catch(error){window.alert(error.message);}

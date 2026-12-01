@@ -21,7 +21,8 @@
     "check:upstream": "node tools/check-upstream.cjs --fetch",
     "battle:build": "node tools/build-battle-prototype.cjs",
     "battle:dev": "node tools/serve-battle-prototype.cjs",
-    "battle:test": "node tools/test-battle-prototype.cjs"
+    "battle:test": "npm run battle:rules:test && node tools/test-battle-prototype.cjs",
+    "battle:rules:test": "node tools/test-crossgen-rules.cjs"
   },
   "dependencies": {
     "@pkmn/protocol": "0.7.4",
