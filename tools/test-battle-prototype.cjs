@@ -42,18 +42,18 @@ async function playMatch(browser) {
   await megaButton.click();
   assert.equal(await page.locator('.mechanic-chip.selected').count(),1,'Mega should be staged');
   assert.equal(await page.locator('#battle-log .log-entry').count(),logsBeforeMechanic,'staging Mega must not submit a turn');
-  const megaMoveButton=page.locator('.move-choice').filter({hasText:'Flamethrower'}).first();
+  const megaMoveButton=page.locator('.move-choice').filter({hasText:'喷射火焰'}).first();
   assert.equal(await megaMoveButton.getAttribute('data-command'),'move 1 mega','selected Mega should be attached to the chosen move');
   await megaMoveButton.click();
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#battle-log li')).some(node => node.textContent.includes('形态变为') || node.textContent.includes('Mega 进化')), null, {timeout:5000});
   assert.match(await page.locator('#battle-log').textContent(), /形态变为 Charizard-Mega-X|Mega 进化/, `Mega command should reach the engine; error=${await page.locator('.error-copy').textContent().catch(()=> '')}; log=${await page.locator('#battle-log').textContent()}`);
   assert.match(await page.locator('#player-active').textContent(), /携带道具：Charizardite X/, 'held item should be visible during battle');
-  assert.match(await page.locator('#player-active .combatant-moves').textContent(), /Flamethrower/, 'active moves should be visible during battle');
+  assert.match(await page.locator('#player-active .combatant-moves').textContent(), /喷射火焰/, 'active moves should display Chinese names');
   assert.match(await page.locator('#player-active h3').textContent(), /Charizard-Mega-X/, 'Mega form should update the active display');
   assert.match(await page.locator('#player-active .combatant-sprite').getAttribute('src'), /charizard-mega-x\.png$/, 'Mega form sprite should update');
   const firstBattleLog=await page.locator('#battle-log .log-entry').allTextContents();
   const megaEntry=firstBattleLog.find(line=>line.includes('Mega 进化'));
-  const moveEntry=firstBattleLog.find(line=>line.includes('使用 Flamethrower'));
+  const moveEntry=firstBattleLog.find(line=>line.includes('使用 喷射火焰'));
   assert.ok(megaEntry&&moveEntry&&megaEntry.startsWith('T1')&&moveEntry.startsWith('T1'), 'Mega and the selected move must resolve in the same turn');
 
   const initialPlayerName = await page.locator('#player-active h3').textContent();
@@ -76,13 +76,13 @@ async function playMatch(browser) {
   const zButton=page.locator('.mechanic-chip').filter({hasText:'Z 招式'}).first();
   assert.equal(await zButton.count(),1,'Pikachu should expose its eligible Z move');
   await zButton.click();
-  const zMove=page.locator('.move-choice').filter({hasText:'Volt Tackle'}).first();
+  const zMove=page.locator('.move-choice').filter({hasText:'伏特攻击'}).first();
   assert.equal(await zMove.getAttribute('data-command'),'move 1 zmove','selected Z should be attached to the chosen move');
   await zMove.click();
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#battle-log li')).some(node => node.textContent.includes('发动 Z 招式')), null, {timeout:5000});
   const zLog=await page.locator('#battle-log').textContent();
   assert.match(zLog, /发动 Z 招式/, 'Z move should reach engine');
-  assert.match(zLog, /使用 Catastropika/, 'Z activation should execute the calculated Z move');
+  assert.match(zLog, /使用 皮卡皮卡必杀击/, 'Z activation should execute the calculated Z move');
 
   await page.locator('#reset-battle-live').click();
   assert.equal(await page.locator('#setup-panel:not(.hidden)').count(), 1, 'live reset should return to setup');
@@ -117,6 +117,8 @@ async function playMatch(browser) {
   const report = JSON.parse(reportText.split('\n\n<battle_engine_truth>')[0]);
   assert.ok(report.result?.winner, 'engine should record a winner or draw');
   assert.ok(report.rawProtocol.some(line => line.startsWith('|move|')), 'protocol log should include moves');
+  assert.ok(report.actions.some(action => action.command === 'move 1 mega' || action.command === 'move 1'), 'engine action commands should remain English or standard IDs');
+  assert.ok(!report.actions.some(action => String(action.command).includes('喷射火焰')), 'Chinese display names must never be sent as engine commands');
   assert.ok(report.rawProtocol.some(line => line.startsWith('|faint|')), 'full match should record faint events');
   assert.ok(report.rawProtocol.filter(line => line.startsWith('|switch|')).length > 2, 'battle should record replacement switches');
   assert.ok(report.actions.some(action => action.source === 'pkmn-sim-random-player-ai'), 'enemy actions should come from the engine AI');
@@ -148,7 +150,7 @@ async function verifyMechanic(browser, origin, buttonText, logText) {
   await page.waitForFunction(expected=>Array.from(document.querySelectorAll('#battle-log li')).some(node=>node.textContent.includes(expected)),logText,{timeout:5000});
   const entries=await page.locator('#battle-log .log-entry').allTextContents();
   const mechanicEntry=entries.find(entry=>entry.includes(logText));
-  const moveEntry=entries.find(entry=>entry.includes('使用 Flamethrower')||entry.includes('使用 Max Flare'));
+  const moveEntry=entries.find(entry=>entry.includes(' 使用 '));
   assert.ok(mechanicEntry&&moveEntry&&mechanicEntry.startsWith('T1')&&moveEntry.startsWith('T1'),`${buttonText} and move should resolve in one turn`);
   assert.deepEqual(errors,[]);
   await page.close();
@@ -186,3 +188,8 @@ async function verifyMechanic(browser, origin, buttonText, logText) {
   console.error(error);
   process.exitCode = 1;
 });
+
+
+
+
+

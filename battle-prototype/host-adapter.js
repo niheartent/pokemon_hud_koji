@@ -1,3 +1,4 @@
+import moveNameMap from '../battle-engine/move-name-map.json';
 // Compatibility boundary for the current Xianjiu HUD battle renderer.
 // Its stable contract is stat_data.战场.{规则,场景,场上,各方}; the extension
 // namespace 同层战场 stores only a compact session index, never engine internals.
@@ -15,7 +16,7 @@ function pokemonDetail(pokemon,battle,withHp=true){
   const status=statusLine(battle?.condition);if(status)parts.push(status);
   if(pokemon?.ability)parts.push(`特性：${human(pokemon.ability)}`);
   if(pokemon?.item)parts.push(`携带物：${human(pokemon.item)}`);
-  if(Array.isArray(pokemon?.moves)&&pokemon.moves.length)parts.push(`招式：${pokemon.moves.map(human).join('、')}`);
+  if(Array.isArray(pokemon?.moves)&&pokemon.moves.length)parts.push(`招式：${pokemon.moves.map(move=>moveNameMap.enToZh[String(move)]||human(move)).join('、')}`);
   return parts;
 }
 function teamString(team,plan){

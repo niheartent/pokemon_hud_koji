@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const map=require('../battle-engine/move-name-map.json');assert.equal(map.enToZh.Flamethrower,'喷射火焰');assert.equal(map.zhToEn['喷射火焰'],'Flamethrower');assert.equal(map.zhAlias['火焰放射'],'喷射火焰');console.log(JSON.stringify({passed:true,english:'Flamethrower',display:'喷射火焰',aliases:Object.keys(map.zhAlias).length}));

@@ -2,6 +2,7 @@ import {BattleStreams, Dex, RandomPlayerAI, Teams} from '../battle-engine/vendor
 import {Protocol} from '@pkmn/protocol';
 import {toXianjiuBattleData} from './host-adapter.js';
 import {createMechanicState, normalizeCrossgenRules} from '../battle-engine/koji-crossgen-rules.mjs';
+import moveNameMap from '../battle-engine/move-name-map.json';
 
 const POLICY_VERSION='@pkmn/sim RandomPlayerAI 0.11.0';
 const BATTLE_SEED_TEXT='koji-demo-01';
@@ -29,6 +30,8 @@ const slug=(value)=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g
 const spriteUrl=(pokemon)=>`https://raw.githubusercontent.com/xianjiu0926/Pokemon/main/pokemon-sprites/static/showdown/normal/${slug(pokemon.species)}.png`;
 const hashSeed=(text)=>{let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}let a=h>>>0;return [a&65535,(a>>>16)&65535,(a*2654435761)>>>16,(a*2246822519)>>>16];};
 const hpInfo=(condition)=>{const match=String(condition||'').match(/(\d+)\/(\d+)/);if(!match)return {current:0,max:1,percent:0,fainted:/fnt/.test(condition||'')};const current=Number(match[1]),max=Math.max(1,Number(match[2]));return {current,max,percent:Math.max(0,Math.min(100,current/max*100)),fainted:/fnt/.test(condition||'')||current===0};};
+const moveEnglishName=(value)=>{const raw=String(value||'').trim();if(dex.moves.get(raw).exists)return dex.moves.get(raw).name;const canonical=moveNameMap.zhAlias[raw]||raw;return moveNameMap.zhToEn[canonical]||raw;};
+const moveDisplayName=(value)=>moveNameMap.enToZh[String(value||'').trim()]||String(value||'');
 const displayPokemon=(teamPokemon)=>({name:teamPokemon.name||teamPokemon.species,species:teamPokemon.species,item:teamPokemon.item||'',ability:teamPokemon.ability||'',moves:[...(teamPokemon.moves||[])],teraType:teamPokemon.teraType||'',icon:teamPokemon.icon||slug(teamPokemon.species)});
 const INTENT_ALIASES={weather:'天气',weatherTeam:'天气',trickRoom:'空间',space:'空间',terrain:'场地',hazard:'撒钉',stall:'受队',offense:'进攻',balance:'平衡',pivot:'轮转'};
 function normalizeIntent(value){
@@ -76,7 +79,7 @@ function renderCombatant(target,team,snapshot,side){
   const baseSpecies=state.activeSpecies[side]||active?.details?.split(',')[0]||selected?.species;
   const species=state.activeFormes[side]||baseSpecies;
   const hp=hpInfo(active?.condition);const tone=hp.percent>50?'healthy':hp.percent>20?'warning':'danger';
-  const item=selected?.item||'无';const moves=(selected?.moves||[]).map(move=>`<span>${escapeHtml(dex.moves.get(move).name||move)}</span>`).join('');
+  const item=selected?.item||'无';const moves=(selected?.moves||[]).map(move=>`<span>${escapeHtml(moveDisplayName(move))}</span>`).join('');
   const forme=speciesId(species)!==speciesId(baseSpecies)?`<span class="forme-pill">${escapeHtml(dex.species.get(species).name||species)}</span>`:'';
   const mechanic=state.activeMechanics[side]?`<span class="mechanic-active">${escapeHtml(state.activeMechanics[side])}</span>`:'';
   el(target).innerHTML=`<div class="combatant-copy"><div class="combatant-owner">${side==='p1'?'玩家':'引擎 AI'} · ${escapeHtml(side==='p1'?'P1':'P2')}</div><h3>${escapeHtml(selected?.name||active?.ident?.replace(/^p[12][a-z]?:\s*/, '')||species||'宝可梦')} ${forme} ${mechanic}</h3><div class="combatant-meta">Lv.${escapeHtml(active?.details?.match(/L(\d+)/)?.[1]||selected?.level||50)} ${statusPill(active?.condition)}</div><div class="held-item">携带道具：<b>${escapeHtml(item)}</b></div><div class="hp-line"><div class="hp-track"><span class="${tone}" style="width:${hp.percent}%"></span></div><b>${hp.current} / ${hp.max}</b></div><div class="combatant-moves">${moves}</div></div><img class="combatant-sprite" src="${spriteUrl({species})}" alt="${escapeHtml(selected?.name||species||'') }" onerror="this.style.visibility='hidden'">`;
@@ -105,7 +108,7 @@ function eventText(line){
   if(kind==='-terastallize')return `${ident(args[0])} 太晶化为 ${args[1]||'未知属性'}`;
   if(kind==='-start'&&/dynamax/i.test(String(args[1]||'')))return `${ident(args[0])} 极巨化`;
   if(kind==='-end'&&/dynamax/i.test(String(args[1]||'')))return `${ident(args[0])} 结束极巨化`;
-  if(kind==='move')return `${ident(args[0])} 使用 ${args[1]}${args[2]?` → ${ident(args[2])}`:''}`;
+  if(kind==='move')return `${ident(args[0])} 使用 ${moveDisplayName(args[1])}${args[2]?` → ${ident(args[2])}`:''}`;
   if(kind==='-damage')return `${ident(args[0])} 受到伤害，HP ${args[1]}`;
   if(kind==='-heal')return `${ident(args[0])} 恢复 HP ${args[1]}`;
   if(kind==='-supereffective')return `${ident(args[0])} 受到效果绝佳的攻击`;
@@ -244,7 +247,7 @@ function renderCommand(controller){
   const moveButtons=moves.map(move=>{
     const data=dex.moves.get(move.id);const power=data.basePower?`威力 ${data.basePower}`:'变化招式';const disabled=move.disabled?`disabled title="${escapeHtml(move.disabledSource||'当前不可用')}"`:'';
     const selected=state.pendingMechanic&&(!state.pendingMechanicSlot||state.pendingMechanicSlot===move.slot)?' selected-move':'';
-    return `<button class="move-choice${selected}" data-command="move ${move.slot}${moveSuffix}" data-label="使用 ${escapeHtml(move.move)}${state.pendingMechanic?` · ${escapeHtml(mechanicLabel(state.pendingMechanic))}`:''}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(move.move)}</b><small>${escapeHtml(data.type)} · ${escapeHtml(data.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>`;
+    return `<button class="move-choice${selected}" data-command="move ${move.slot}${moveSuffix}" data-label="使用 ${escapeHtml(moveDisplayName(move.move))}${state.pendingMechanic?` · ${escapeHtml(mechanicLabel(state.pendingMechanic))}`:''}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(moveDisplayName(move.move))}</b><small>${escapeHtml(data.type)} · ${escapeHtml(data.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>`;
   }).join('');
   const mechanisms=[];const addMechanic=(id,label,slot=0)=>mechanisms.push(`<button class="mechanic-chip ${state.pendingMechanic===id?'selected':''}" data-mechanic="${id}" data-slot="${slot}">${label}</button>`);
   if(available.canMegaEvo)addMechanic('mega','Mega 进化');
@@ -252,7 +255,7 @@ function renderCommand(controller){
   if(available.canMegaEvoY)addMechanic('megay','Mega Y');
   if(available.canDynamax)addMechanic('dynamax','极巨化');
   if(available.canTerastallize)addMechanic('terastallize',`太晶化 · ${escapeHtml(available.canTerastallize)}`);
-  (available.canZMove||[]).forEach((zMove,index)=>{if(zMove&&!moves[index]?.disabled)addMechanic('zmove',`Z 招式 · ${escapeHtml(moves[index].move)}`,index+1);});
+  (available.canZMove||[]).forEach((zMove,index)=>{if(zMove&&!moves[index]?.disabled)addMechanic('zmove',`Z 招式 · ${escapeHtml(moveDisplayName(moves[index].move))}`,index+1);});
   const mechanicPanel=mechanisms.length?`<div class="mechanic-row"><span>${state.pendingMechanic?`已选择：${escapeHtml(mechanicLabel(state.pendingMechanic))}，请点击招式`:'机制（选择后再点招式）'}</span>${mechanisms.join('')}</div>`:'';
   const switches=controller.legalSwitches();const switchButtons=active?.trapped?'':switches.map(pokemon=>`<button class="switch-chip" data-command="switch ${pokemon.slot}">换上 ${escapeHtml(pokemon.name||pokemon.details.split(',')[0])}</button>`).join('');
   body.innerHTML=`${mechanicPanel}<div class="move-grid">${moveButtons}</div>${switchButtons?`<div class="switch-row"><span>切换</span>${switchButtons}</div>`:''}`;
@@ -284,8 +287,9 @@ function teamFromInput(id){
   return entries.map((pokemon,index)=>{
     const species=String(pokemon.species||'').trim();if(!species||!dex.species.get(species).exists)throw new Error(`第 ${index+1} 只宝可梦的 species 无法识别：${species||'空'}`);
     if(!Array.isArray(pokemon.moves)||pokemon.moves.length<1||pokemon.moves.length>4)throw new Error(`${species} 的 moves 需配置 1 到 4 个招式。`);
-    pokemon.moves.forEach(move=>{if(!dex.moves.get(move).exists)throw new Error(`${species} 的招式无法识别：${move}`);});
-    return {...pokemon,teamSlot:index+1,types:dex.species.get(species).types,name:String(pokemon.name||species),item:pokemon.item||'',ability:pokemon.ability||dex.species.get(species).abilities['0'],nature:pokemon.nature||'Serious',level:Number(pokemon.level)||50};
+    const normalizedMoves=pokemon.moves.map(moveEnglishName);
+    normalizedMoves.forEach(move=>{if(!dex.moves.get(move).exists)throw new Error(`${species} 的招式无法识别：${move}`);});
+    return {...pokemon,moves:normalizedMoves,teamSlot:index+1,types:dex.species.get(species).types,name:String(pokemon.name||species),item:pokemon.item||'',ability:pokemon.ability||dex.species.get(species).abilities['0'],nature:pokemon.nature||'Serious',level:Number(pokemon.level)||50};
   });
 }
 function populateRoster(){
