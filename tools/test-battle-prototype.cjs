@@ -79,6 +79,9 @@ async function playMatch(browser) {
   assert.ok(report.rawProtocol.some(line => line.startsWith('|faint|')), 'full match should record faint events');
   assert.ok(report.rawProtocol.filter(line => line.startsWith('|switch|')).length > 2, 'battle should record replacement switches');
   assert.ok(report.actions.some(action => action.source === 'pkmn-sim-random-player-ai'), 'enemy actions should come from the engine AI');
+  assert.ok(report.xianjiuBattle?.同层战场?.schemaVersion === 1, 'report should expose Xianjiu-compatible battle summary');
+  assert.ok(report.xianjiuBattle?.场上 && report.xianjiuBattle?.各方, 'report should expose legacy battle field and side strings');
+  assert.ok(Array.isArray(report.plans?.enemy?.tags), 'report should preserve structured enemy plan tags');
   assert.ok(!report.actions.some(action => String(action.source).includes('llm')), 'LLM should not issue battle actions');
   assert.match(reportText, /<battle_engine_truth>/);
   assert.match(reportText, /不得改变任何出招/);

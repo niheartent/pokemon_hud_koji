@@ -1,5 +1,6 @@
 import {BattleStreams, Dex, RandomPlayerAI, Teams} from '@pkmn/sim';
 import {Protocol} from '@pkmn/protocol';
+import {toXianjiuBattleData} from './host-adapter.js';
 
 const POLICY_VERSION='@pkmn/sim RandomPlayerAI 0.11.0';
 const BATTLE_SEED_TEXT='koji-demo-01';
@@ -22,6 +23,22 @@ const spriteUrl=(pokemon)=>`https://raw.githubusercontent.com/xianjiu0926/Pokemo
 const hashSeed=(text)=>{let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}let a=h>>>0;return [a&65535,(a>>>16)&65535,(a*2654435761)>>>16,(a*2246822519)>>>16];};
 const hpInfo=(condition)=>{const match=String(condition||'').match(/(\d+)\/(\d+)/);if(!match)return {current:0,max:1,percent:0,fainted:/fnt/.test(condition||'')};const current=Number(match[1]),max=Math.max(1,Number(match[2]));return {current,max,percent:Math.max(0,Math.min(100,current/max*100)),fainted:/fnt/.test(condition||'')||current===0};};
 const displayPokemon=(teamPokemon)=>({name:teamPokemon.name||teamPokemon.species,species:teamPokemon.species,icon:teamPokemon.icon||slug(teamPokemon.species)});
+const INTENT_ALIASES={weather:'天气',weatherTeam:'天气',trickRoom:'空间',space:'空间',terrain:'场地',hazard:'撒钉',stall:'受队',offense:'进攻',balance:'平衡',pivot:'轮转'};
+function normalizeIntent(value){
+  if(!value)return [];
+  const values=Array.isArray(value)?value:[value];
+  return values.flatMap(item=>String(item||'').split(/[、,，/|]/)).map(item=>item.trim()).filter(Boolean).map(item=>INTENT_ALIASES[item]||item).filter((item,index,all)=>all.indexOf(item)===index);
+}
+function teamIntent(team){
+  const explicit=team.flatMap(pokemon=>[pokemon.battleIntent,pokemon.intent,pokemon.strategy,pokemon.tactic]);
+  const tags=normalizeIntent(explicit);
+  const text=team.map(pokemon=>String(pokemon.notes||pokemon.description||'')).join(' ');
+  if(/天气|雨天|晴天|沙暴|雪天/.test(text))tags.push('天气');
+  if(/空间|戏法空间|Trick Room/i.test(text))tags.push('空间');
+  if(/撒钉|隐形岩|毒菱|黏黏网/.test(text))tags.push('撒钉');
+  return tags.filter((item,index,all)=>all.indexOf(item)===index);
+}
+function teamPlan(team){return {tags:teamIntent(team),declared:team.map(pokemon=>pokemon.battleIntent||pokemon.intent||pokemon.strategy||pokemon.tactic).filter(Boolean)};}
 
 function speciesId(value){return dex.species.get(String(value||'')).id;}
 function activeRosterEntry(team,snapshot,side){
@@ -61,7 +78,8 @@ function updateViews(){
   const battleRoster=el('battle-rosters');
   battleRoster.innerHTML='<div class="roster-section-label">玩家</div>' + renderRosterHtml(state.playerTeam,state.playerSnapshot,'p1') + '<div class="roster-section-label enemy-label">@pkmn/sim AI</div>' + renderRosterHtml(state.enemyTeam,state.enemySnapshot,'p2');
   el('turn-label').textContent=state.turn?`第 ${state.turn} 回合`:'准备中';
-  el('policy-note').textContent=`敌方策略 ${POLICY_VERSION} · 固定 seed 重放`;
+  el('policy-note').textContent=`敌方策略 ${POLICY_VERSION} · 固定 seed 重放 · 计划标签：${state.controller?.enemyPlan?.tags?.join(' / ')||'未声明'}`;
+  const intentEl=el('enemy-intent');if(intentEl)intentEl.innerHTML=(state.controller?.enemyPlan?.tags||[]).map(tag=>`<span class="intent-chip">${escapeHtml(tag)}</span>`).join('')||'<span class="intent-empty">未声明体系计划</span>';
 }
 function eventText(line){
   let parsed;try{parsed=Protocol.parseBattleLine(line).args;}catch{return '';}
@@ -119,7 +137,7 @@ class EngineEnemyAI extends RandomPlayerAI{
 
 class BattleController{
   constructor({playerTeam,enemyTeam,seedText,onChange}){
-    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
+    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam);this.enemyPlan=teamPlan(enemyTeam);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
   }
   publish(){this.onChange?.(this);}
   recordLine(line){
@@ -181,7 +199,7 @@ function finalReport(controller){
     schemaVersion:1,engine:'@pkmn/sim',engineVersion:'0.11.0',protocolVersion:'@pkmn/protocol 0.7.4',policyVersion:POLICY_VERSION,
     formatId:'gen9customgame',seedText:controller.seedText,seed:controller.seed,
     playerTeam:controller.playerTeam.map(displayPokemon),enemyTeam:controller.enemyTeam.map(displayPokemon),
-    actions:controller.actions,events:controller.timeline,rawProtocol:controller.rawLines,
+    actions:controller.actions,events:controller.timeline,rawProtocol:controller.rawLines,plans:{player:controller.playerPlan,enemy:controller.enemyPlan},xianjiuBattle:toXianjiuBattleData(controller).战场,
     result:controller.result,truth:buildTruth(controller),finishedAt:new Date().toISOString(),
   };
 }

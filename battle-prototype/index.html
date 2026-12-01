@@ -41,7 +41,7 @@
         </div>
         <div class="versus">VS</div>
         <div class="team-preview-card opponent-preview">
-          <div class="team-name"><span class="side-mark enemy">AI</span><div><b>对手队伍</b><small>@pkmn/sim AI 按合法请求行动</small></div></div>
+          <div class="team-name"><span class="side-mark enemy">AI</span><div><b>对手队伍</b><small>规则由 @pkmn/sim 结算；策略层读取队伍计划</small></div></div>
           <div class="mini-roster" id="enemy-roster"></div>
         </div>
       </div>
@@ -82,6 +82,7 @@
           <div class="section-kicker">TEAM STATUS</div><h2>队伍状态</h2>
           <div class="roster-list" id="battle-rosters"></div>
         </section>
+        <section class="panel side-panel intent-panel"><div class="section-kicker">BATTLE PLAN</div><h2>对手计划</h2><div id="enemy-intent" class="intent-list"><span class="intent-empty">未声明体系计划</span></div><p class="intent-help">标签来自完整配队输入；不会改变引擎结算。</p></section>
         <section class="panel side-panel engine-panel">
           <div class="section-kicker">ENGINE</div><h2>结算来源</h2>
           <div class="engine-facts"><div><span class="fact-icon">01</span><p><b>行动合法性</b><small>由引擎 request 校验</small></p></div><div><span class="fact-icon">02</span><p><b>伤害与状态</b><small>由 BattleStream 结算</small></p></div><div><span class="fact-icon">03</span><p><b>敌方行动</b><small>RandomPlayerAI 随机合法行动；临时流程测试，无战术评估</small></p></div></div>
