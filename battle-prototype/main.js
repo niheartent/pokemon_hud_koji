@@ -23,7 +23,7 @@ const sampleEnemyTeam=[
   {name:'班基拉斯',species:'Tyranitar',item:'Tyranitarite',ability:'Sand Stream',moves:['Stone Edge','Crunch','Earthquake','Dragon Dance'],nature:'Adamant',evs:{atk:252,hp:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},level:50,gender:'M',teraType:'Rock'},
   {name:'巨金怪',species:'Metagross',item:'Metagrossite',ability:'Clear Body',moves:['Meteor Mash','Zen Headbutt','Earthquake','Bullet Punch'],nature:'Adamant',evs:{atk:252,hp:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},level:50,gender:'',teraType:'Steel'},
 ];
-const state={controller:null,playerTeam:samplePlayerTeam,enemyTeam:sampleEnemyTeam,playerRequest:null,playerSnapshot:null,enemySnapshot:null,turn:0,finished:false,logs:[],records:[],actions:[],activeSpecies:{p1:'',p2:''},activeFormes:{p1:'',p2:''},activeMechanics:{p1:'',p2:''},pendingMechanic:'',pendingMechanicSlot:0,result:null,scenario:'',playerPlanOverride:null,enemyPlanOverride:null};
+const state={controller:null,playerTeam:samplePlayerTeam,enemyTeam:sampleEnemyTeam,playerRequest:null,playerSnapshot:null,enemySnapshot:null,turn:0,finished:false,logs:[],records:[],actions:[],activeSpecies:{p1:'',p2:''},activeFormes:{p1:'',p2:''},activeMechanics:{p1:'',p2:''},faintedSpecies:{p1:'',p2:''},pendingMechanic:'',pendingMechanicSlot:0,result:null,scenario:'',playerPlanOverride:null,enemyPlanOverride:null};
 const el=(id)=>document.getElementById(id);
 const escapeHtml=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const slug=(value)=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -65,7 +65,8 @@ function renderRosterHtml(team,snapshot,side){
   const activeTeamIndex=team.findIndex(pokemon=>speciesId(pokemon.species)===speciesId(active));
   const rows=team.map((pokemon,index)=>{
     const actual=snapshot?.pokemon?.[index];
-    const hp=hpInfo(actual?.condition);
+    const actualSpecies=actual?.details?.split(',')[0]||'';
+    const hp=hpInfo(state.faintedSpecies[side]&&speciesId(state.faintedSpecies[side])===speciesId(actualSpecies)?'0 fnt':actual?.condition);
     const isActive=activeTeamIndex>=0?index===activeTeamIndex:Boolean(actual?.active);
     return `<div class="roster-row ${isActive?'is-active':''} ${hp.fainted?'is-fainted':''}"><span class="roster-slot">${String(index+1).padStart(2,'0')}</span><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span class="roster-name" title="${escapeHtml(pokemon.item?`携带：${pokemon.item}`:'未携带道具')}">${escapeHtml(pokemon.name||pokemon.species)}${pokemon.item?`<small class="roster-item"> · ${escapeHtml(pokemon.item)}</small>`:''}</span><span class="roster-hp">${actual?`${hp.current}/${hp.max}`:'—'}</span></div>`;
   }).join('');
@@ -78,7 +79,8 @@ function renderCombatant(target,team,snapshot,side){
   if(!active&&!selected){el(target).innerHTML='<div class="combatant-placeholder">等待战斗初始化</div>';return;}
   const baseSpecies=state.activeSpecies[side]||active?.details?.split(',')[0]||selected?.species;
   const species=state.activeFormes[side]||baseSpecies;
-  const hp=hpInfo(active?.condition);const tone=hp.percent>50?'healthy':hp.percent>20?'warning':'danger';
+  const isFainted=state.faintedSpecies[side]&&speciesId(state.faintedSpecies[side])===speciesId(baseSpecies);
+  const hp=hpInfo(isFainted?'0 fnt':active?.condition);const tone=hp.percent>50?'healthy':hp.percent>20?'warning':'danger';
   const item=selected?.item||'无';const moves=(selected?.moves||[]).map(move=>`<span>${escapeHtml(moveDisplayName(move))}</span>`).join('');
   const forme=speciesId(species)!==speciesId(baseSpecies)?`<span class="forme-pill">${escapeHtml(dex.species.get(species).name||species)}</span>`:'';
   const mechanic=state.activeMechanics[side]?`<span class="mechanic-active">${escapeHtml(state.activeMechanics[side])}</span>`:'';
@@ -157,7 +159,7 @@ class EngineEnemyAI extends RandomPlayerAI{
 
 class BattleController{
   constructor({playerTeam,enemyTeam,playerPlan,enemyPlan,scenario,rulesInput,seedText,onChange}){
-    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.crossgenRules=normalizeCrossgenRules(rulesInput);this.playerMechanics=createMechanicState(playerTeam,this.crossgenRules);this.enemyMechanics=createMechanicState(enemyTeam,this.crossgenRules);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.activeFormes={p1:'',p2:''};this.activeMechanics={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
+    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.crossgenRules=normalizeCrossgenRules(rulesInput);this.playerMechanics=createMechanicState(playerTeam,this.crossgenRules);this.enemyMechanics=createMechanicState(enemyTeam,this.crossgenRules);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.faintedSpecies={p1:'',p2:''};this.activeFormes={p1:'',p2:''};this.activeMechanics={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
   }
   publish(){this.onChange?.(this);}
   recordMechanic(side,mechanic){
@@ -169,7 +171,8 @@ class BattleController{
     this.rawLines.push(line);
     const parsed=Protocol.parseBattleLine(line).args;
     if(parsed?.[0]==='turn')this.turn=Number(parsed[1])||this.turn;
-    if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeSpecies[side]=String(parsed[2]||'').split(',')[0];this.activeFormes[side]='';this.activeMechanics[side]='';}
+    if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeSpecies[side]=String(parsed[2]||'').split(',')[0];this.faintedSpecies[side]='';this.activeFormes[side]='';this.activeMechanics[side]='';}
+    if(parsed?.[0]==='faint'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.faintedSpecies[side]=this.activeSpecies[side];}
     if(parsed?.[0]==='-mega'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Mega';this.recordMechanic(side,'mega');}
     if(parsed?.[0]==='detailschange'||parsed?.[0]==='-formechange'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeFormes[side]=String(parsed[2]||'').split(',')[0];}
     if(parsed?.[0]==='-zpower'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Z 招式';this.recordMechanic(side,'zmove');}
@@ -190,7 +193,7 @@ class BattleController{
       const aiSeed=`gen5,${this.seed.map(value=>value.toString(16).padStart(4,'0')).join('')}`;
       this.enemy=new EngineEnemyAI(streams.p2,this,aiSeed);
       void this.player.start();void this.enemy.start();
-      this.protocolLoop=(async()=>{for await(const chunk of streams.omniscient){for(const line of chunk.split('\n'))this.recordLine(line);this.publish();}})();
+      this.protocolLoop=(async()=>{for await(const chunk of streams.omniscient){for(const line of chunk.split('\n'))this.recordLine(line);this.syncSnapshots();this.publish();}})();
       const p1=Teams.pack(this.playerTeam),p2=Teams.pack(this.enemyTeam);
       await streams.omniscient.write(`>start ${JSON.stringify({formatid:'gen9customgame',seed:this.seed})}\n>player p1 ${JSON.stringify({name:'玩家',team:p1})}\n>player p2 ${JSON.stringify({name:'引擎 AI',team:p2})}`);
       await new Promise(resolve=>setTimeout(resolve,0));
@@ -268,7 +271,7 @@ function renderLog(){
   list.innerHTML=state.logs.slice(-80).map(entry=>`<li class="log-entry"><span class="log-turn">${entry.turn?`T${entry.turn}`:'SYS'}</span><span>${escapeHtml(entry.text)}</span></li>`).join('');list.scrollTop=list.scrollHeight;
 }
 function render(controller){
-  state.playerRequest=controller.playerRequest;state.playerSnapshot=controller.playerSnapshot;state.enemySnapshot=controller.enemySnapshot;state.turn=controller.turn;state.finished=controller.finished;state.logs=controller.timeline;state.actions=controller.actions;state.activeSpecies=controller.activeSpecies;state.activeFormes=controller.activeFormes;state.activeMechanics=controller.activeMechanics;state.result=controller.result;
+  state.playerRequest=controller.playerRequest;state.playerSnapshot=controller.playerSnapshot;state.enemySnapshot=controller.enemySnapshot;state.turn=controller.turn;state.finished=controller.finished;state.logs=controller.timeline;state.actions=controller.actions;state.activeSpecies=controller.activeSpecies;state.faintedSpecies=controller.faintedSpecies;state.activeFormes=controller.activeFormes;state.activeMechanics=controller.activeMechanics;state.result=controller.result;
   updateViews();renderCommand(controller);renderLog();
   if(controller.finished)showResult(controller);
 }
@@ -308,7 +311,7 @@ function startBattle(){
   }catch(error){window.alert(error.message);}
 }
 async function copyText(text){try{await navigator.clipboard.writeText(text);return true;}catch{const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();return ok;}}
-function reset(){if(state.controller?.stream)void state.controller.stream.writeEnd();state.controller=null;state.playerRequest=null;state.playerSnapshot=null;state.enemySnapshot=null;state.turn=0;state.finished=false;state.logs=[];state.actions=[];state.activeSpecies={p1:'',p2:''};state.activeFormes={p1:'',p2:''};state.activeMechanics={p1:'',p2:''};state.pendingMechanic='';state.pendingMechanicSlot=0;state.result=null;el('setup-panel').classList.remove('hidden');el('battle-panel').classList.add('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='离线原型 · 未连接酒馆';el('turn-label').textContent='等待开战';el('battle-log').innerHTML='<li class="log-empty">战斗开始后，双方行动和引擎结算将记录在这里。</li>';}
+function reset(){if(state.controller?.stream)void state.controller.stream.writeEnd();state.controller=null;state.playerRequest=null;state.playerSnapshot=null;state.enemySnapshot=null;state.turn=0;state.finished=false;state.logs=[];state.actions=[];state.activeSpecies={p1:'',p2:''};state.faintedSpecies={p1:'',p2:''};state.activeFormes={p1:'',p2:''};state.activeMechanics={p1:'',p2:''};state.pendingMechanic='';state.pendingMechanicSlot=0;state.result=null;el('setup-panel').classList.remove('hidden');el('battle-panel').classList.add('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='离线原型 · 未连接酒馆';el('turn-label').textContent='等待开战';el('battle-log').innerHTML='<li class="log-empty">战斗开始后，双方行动和引擎结算将记录在这里。</li>';}
 
 populateRoster();
 el('start-battle').addEventListener('click',startBattle);
