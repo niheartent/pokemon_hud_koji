@@ -1,4 +1,4 @@
-import {BattleStreams, Dex, RandomPlayerAI, Teams} from '@pkmn/sim';
+import {BattleStreams, Dex, RandomPlayerAI, Teams} from '../battle-engine/vendor/sim/index.mjs';
 import {Protocol} from '@pkmn/protocol';
 import {toXianjiuBattleData} from './host-adapter.js';
 import {createMechanicState, normalizeCrossgenRules} from '../battle-engine/koji-crossgen-rules.mjs';
@@ -213,9 +213,10 @@ function renderCommand(controller){
   el('command-title').textContent='选择招式或换人';el('command-state').textContent='PLAYER TURN';
   const moves=controller.legalMoves();const active=request.side.pokemon.find(pokemon=>pokemon.active)||request.side.pokemon[0];
   const moveButtons=moves.map(move=>{const data=dex.moves.get(move.id);const power=data.basePower?`威力 ${data.basePower}`:'变化招式';const disabled=move.disabled?`disabled title="${escapeHtml(move.disabledSource||'当前不可用')}"`:'';return `<button class="move-choice" data-command="move ${move.slot}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(move.move)}</b><small>${escapeHtml(data.type)} · ${escapeHtml(data.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>`;}).join('');
+  const mechanicButtons=[];const firstMove=moves.find(move=>!move.disabled);if(firstMove){if(active?.canMegaEvo)mechanicButtons.push(`<button class="mechanic-chip" data-command="move ${firstMove.slot} mega">Mega 进化</button>`);if(active?.canZMove?.some(Boolean))mechanicButtons.push(`<button class="mechanic-chip" data-command="move ${firstMove.slot} zmove">Z 招式</button>`);if(active?.canDynamax)mechanicButtons.push(`<button class="mechanic-chip" data-command="move ${firstMove.slot} dynamax">极巨化</button>`);if(active?.canTerastallize)mechanicButtons.push(`<button class="mechanic-chip" data-command="move ${firstMove.slot} terastallize">太晶化 · ${escapeHtml(active.canTerastallize)}</button>`);}
   const switches=controller.legalSwitches();const switchButtons=active?.trapped?'':switches.map(pokemon=>`<button class="switch-chip" data-command="switch ${pokemon.slot}">换上 ${escapeHtml(pokemon.name||pokemon.details.split(',')[0])}</button>`).join('');
-  body.innerHTML=`<div class="move-grid">${moveButtons}</div>${switchButtons?`<div class="switch-row"><span>切换</span>${switchButtons}</div>`:''}`;
-  body.querySelectorAll('.move-choice,.switch-chip').forEach(button=>button.addEventListener('click',()=>controller.choosePlayer(button.dataset.command,button.classList.contains('move-choice')?`玩家使用 ${button.querySelector('b').textContent}`:button.textContent.trim())));
+  body.innerHTML=`<div class="move-grid">${moveButtons}</div>${mechanicButtons.length?`<div class="mechanic-row"><span>机制</span>${mechanicButtons.join('')}</div>`:''}${switchButtons?`<div class="switch-row"><span>切换</span>${switchButtons}</div>`:''}`;
+  body.querySelectorAll('.move-choice,.switch-chip,.mechanic-chip').forEach(button=>button.addEventListener('click',()=>controller.choosePlayer(button.dataset.command,button.classList.contains('move-choice')?`玩家使用 ${button.querySelector('b').textContent}`:button.textContent.trim())));
 }
 function renderLog(){
   const list=el('battle-log');

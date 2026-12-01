@@ -4,3 +4,5 @@
 
 /* v2 battle surface */
 .intent-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.intent-chip{padding:5px 9px;border:1px solid #4b7088;border-radius:999px;background:#193446;color:#b7eee1;font-size:11px;font-weight:800}.intent-empty,.intent-help{color:#839ab1;font-size:11px}.intent-help{margin:12px 0 0;line-height:1.6}.intent-panel{background:linear-gradient(145deg,rgba(25,45,61,.98),rgba(14,25,38,.98))}.battle-banner{background:#111f2d}.command.panel{border-color:#38546b}.primary-button{box-shadow:0 8px 20px rgba(90,190,170,.14)}@media(min-width:1000px){.battle-main{min-width:0}.battle-side{grid-template-columns:1fr}.arena{position:sticky;top:14px;z-index:2}}
+
+.mechanic-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;color:#8299b2;font-size:11px}.mechanic-chip{border:1px solid #587a90;border-radius:999px;background:#1a3242;color:#c7eee7;padding:7px 11px;font-size:11px}.mechanic-chip:hover{border-color:var(--accent);background:#21485a}
