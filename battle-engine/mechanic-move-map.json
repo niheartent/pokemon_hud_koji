@@ -1,7 +1,6 @@
 {
   "source": "@pkmn/sim bundled Dex",
   "engineVersion": "0.11.0",
-  "generatedAt": "2026-12-02T14:27:43.195Z",
   "maxMovesByType": {
     "Flying": {
       "id": "maxairstream",
@@ -4481,230 +4480,10 @@
       ]
     }
   },
-  "specialZByBaseMove": {
-    "thunderbolt": [
-      {
-        "itemId": "aloraichiumz",
-        "name": "Stoked Sparksurfer",
-        "nameZh": "驾雷驭电戏冲浪",
-        "moveId": "stokedsparksurfer",
-        "power": 175,
-        "itemUsers": [
-          "Raichu-Alola"
-        ]
-      },
-      {
-        "itemId": "pikashuniumz",
-        "name": "10,000,000 Volt Thunderbolt",
-        "nameZh": "千万伏特",
-        "moveId": "10000000voltthunderbolt",
-        "power": 195,
-        "itemUsers": [
-          "Pikachu-Original",
-          "Pikachu-Hoenn",
-          "Pikachu-Sinnoh",
-          "Pikachu-Unova",
-          "Pikachu-Kalos",
-          "Pikachu-Alola",
-          "Pikachu-Partner"
-        ]
-      }
-    ],
-    "spiritshackle": [
-      {
-        "itemId": "decidiumz",
-        "name": "Sinister Arrow Raid",
-        "nameZh": "遮天蔽日暗影箭",
-        "moveId": "sinisterarrowraid",
-        "power": 180,
-        "itemUsers": [
-          "Decidueye"
-        ]
-      }
-    ],
-    "lastresort": [
-      {
-        "itemId": "eeviumz",
-        "name": "Extreme Evoboost",
-        "nameZh": "九彩升华齐聚顶",
-        "moveId": "extremeevoboost",
-        "power": null,
-        "itemUsers": [
-          "Eevee"
-        ]
-      }
-    ],
-    "darkestlariat": [
-      {
-        "itemId": "inciniumz",
-        "name": "Malicious Moonsault",
-        "nameZh": "极恶飞跃粉碎击",
-        "moveId": "maliciousmoonsault",
-        "power": 180,
-        "itemUsers": [
-          "Incineroar"
-        ]
-      }
-    ],
-    "clangingscales": [
-      {
-        "itemId": "kommoniumz",
-        "name": "Clangorous Soulblaze",
-        "nameZh": "炽魂热舞烈音爆",
-        "moveId": "clangoroussoulblaze",
-        "power": 185,
-        "itemUsers": [
-          "Kommo-o",
-          "Kommo-o-Totem"
-        ]
-      }
-    ],
-    "moongeistbeam": [
-      {
-        "itemId": "lunaliumz",
-        "name": "Menacing Moonraze Maelstrom",
-        "nameZh": "月华飞溅落灵霄",
-        "moveId": "menacingmoonrazemaelstrom",
-        "power": 200,
-        "itemUsers": [
-          "Lunala",
-          "Necrozma-Dawn-Wings"
-        ]
-      }
-    ],
-    "stoneedge": [
-      {
-        "itemId": "lycaniumz",
-        "name": "Splintered Stormshards",
-        "nameZh": "狼啸石牙飓风暴",
-        "moveId": "splinteredstormshards",
-        "power": 190,
-        "itemUsers": [
-          "Lycanroc",
-          "Lycanroc-Midnight",
-          "Lycanroc-Dusk"
-        ]
-      }
-    ],
-    "spectralthief": [
-      {
-        "itemId": "marshadiumz",
-        "name": "Soul-Stealing 7-Star Strike",
-        "nameZh": "七星夺魂腿",
-        "moveId": "soulstealing7starstrike",
-        "power": 195,
-        "itemUsers": [
-          "Marshadow"
-        ]
-      }
-    ],
-    "psychic": [
-      {
-        "itemId": "mewniumz",
-        "name": "Genesis Supernova",
-        "nameZh": "起源超新星大爆炸",
-        "moveId": "genesissupernova",
-        "power": 185,
-        "itemUsers": [
-          "Mew"
-        ]
-      }
-    ],
-    "playrough": [
-      {
-        "itemId": "mimikiumz",
-        "name": "Let's Snuggle Forever",
-        "nameZh": "亲密无间大乱揍",
-        "moveId": "letssnuggleforever",
-        "power": 190,
-        "itemUsers": [
-          "Mimikyu",
-          "Mimikyu-Busted",
-          "Mimikyu-Totem",
-          "Mimikyu-Busted-Totem"
-        ]
-      }
-    ],
-    "volttackle": [
-      {
-        "itemId": "pikaniumz",
-        "name": "Catastropika",
-        "nameZh": "皮卡皮卡必杀击",
-        "moveId": "catastropika",
-        "power": 210,
-        "itemUsers": [
-          "Pikachu"
-        ]
-      }
-    ],
-    "sparklingaria": [
-      {
-        "itemId": "primariumz",
-        "name": "Oceanic Operetta",
-        "nameZh": "海神庄严交响乐",
-        "moveId": "oceanicoperetta",
-        "power": 195,
-        "itemUsers": [
-          "Primarina"
-        ]
-      }
-    ],
-    "gigaimpact": [
-      {
-        "itemId": "snorliumz",
-        "name": "Pulverizing Pancake",
-        "nameZh": "认真起来大爆击",
-        "moveId": "pulverizingpancake",
-        "power": 210,
-        "itemUsers": [
-          "Snorlax"
-        ]
-      }
-    ],
-    "sunsteelstrike": [
-      {
-        "itemId": "solganiumz",
-        "name": "Searing Sunraze Smash",
-        "nameZh": "日光回旋下苍穹",
-        "moveId": "searingsunrazesmash",
-        "power": 200,
-        "itemUsers": [
-          "Solgaleo",
-          "Necrozma-Dusk-Mane"
-        ]
-      }
-    ],
-    "naturesmadness": [
-      {
-        "itemId": "tapuniumz",
-        "name": "Guardian of Alola",
-        "nameZh": "巨人卫士・阿罗拉",
-        "moveId": "guardianofalola",
-        "power": null,
-        "itemUsers": [
-          "Tapu Koko",
-          "Tapu Lele",
-          "Tapu Bulu",
-          "Tapu Fini"
-        ]
-      }
-    ],
-    "photongeyser": [
-      {
-        "itemId": "ultranecroziumz",
-        "name": "Light That Burns the Sky",
-        "nameZh": "焚天灭世炽光爆",
-        "moveId": "lightthatburnsthesky",
-        "power": 200,
-        "itemUsers": [
-          "Necrozma-Ultra"
-        ]
-      }
-    ]
-  },
   "gigantamaxBySpecies": {
     "venusaur": {
       "species": "Venusaur",
+      "baseSpecies": "Venusaur",
       "speciesZh": "妙蛙花",
       "moveId": "gmaxvinelash",
       "name": "G-Max Vine Lash",
@@ -4713,6 +4492,7 @@
     },
     "charizard": {
       "species": "Charizard",
+      "baseSpecies": "Charizard",
       "speciesZh": "喷火龙",
       "moveId": "gmaxwildfire",
       "name": "G-Max Wildfire",
@@ -4721,6 +4501,7 @@
     },
     "blastoise": {
       "species": "Blastoise",
+      "baseSpecies": "Blastoise",
       "speciesZh": "水箭龟",
       "moveId": "gmaxcannonade",
       "name": "G-Max Cannonade",
@@ -4729,6 +4510,7 @@
     },
     "butterfree": {
       "species": "Butterfree",
+      "baseSpecies": "Butterfree",
       "speciesZh": "巴大蝶",
       "moveId": "gmaxbefuddle",
       "name": "G-Max Befuddle",
@@ -4737,6 +4519,7 @@
     },
     "pikachu": {
       "species": "Pikachu",
+      "baseSpecies": "Pikachu",
       "speciesZh": "皮卡丘",
       "moveId": "gmaxvoltcrash",
       "name": "G-Max Volt Crash",
@@ -4745,6 +4528,7 @@
     },
     "meowth": {
       "species": "Meowth",
+      "baseSpecies": "Meowth",
       "speciesZh": "喵喵",
       "moveId": "gmaxgoldrush",
       "name": "G-Max Gold Rush",
@@ -4753,6 +4537,7 @@
     },
     "machamp": {
       "species": "Machamp",
+      "baseSpecies": "Machamp",
       "speciesZh": "怪力",
       "moveId": "gmaxchistrike",
       "name": "G-Max Chi Strike",
@@ -4761,6 +4546,7 @@
     },
     "gengar": {
       "species": "Gengar",
+      "baseSpecies": "Gengar",
       "speciesZh": "耿鬼",
       "moveId": "gmaxterror",
       "name": "G-Max Terror",
@@ -4769,6 +4555,7 @@
     },
     "kingler": {
       "species": "Kingler",
+      "baseSpecies": "Kingler",
       "speciesZh": "巨钳蟹",
       "moveId": "gmaxfoamburst",
       "name": "G-Max Foam Burst",
@@ -4777,6 +4564,7 @@
     },
     "lapras": {
       "species": "Lapras",
+      "baseSpecies": "Lapras",
       "speciesZh": "拉普拉斯",
       "moveId": "gmaxresonance",
       "name": "G-Max Resonance",
@@ -4785,6 +4573,7 @@
     },
     "eevee": {
       "species": "Eevee",
+      "baseSpecies": "Eevee",
       "speciesZh": "伊布",
       "moveId": "gmaxcuddle",
       "name": "G-Max Cuddle",
@@ -4793,6 +4582,7 @@
     },
     "snorlax": {
       "species": "Snorlax",
+      "baseSpecies": "Snorlax",
       "speciesZh": "卡比兽",
       "moveId": "gmaxreplenish",
       "name": "G-Max Replenish",
@@ -4801,6 +4591,7 @@
     },
     "garbodor": {
       "species": "Garbodor",
+      "baseSpecies": "Garbodor",
       "speciesZh": "灰尘山",
       "moveId": "gmaxmalodor",
       "name": "G-Max Malodor",
@@ -4809,6 +4600,7 @@
     },
     "melmetal": {
       "species": "Melmetal",
+      "baseSpecies": "Melmetal",
       "speciesZh": "美录梅塔",
       "moveId": "gmaxmeltdown",
       "name": "G-Max Meltdown",
@@ -4817,6 +4609,7 @@
     },
     "rillaboom": {
       "species": "Rillaboom",
+      "baseSpecies": "Rillaboom",
       "speciesZh": "轰擂金刚猩",
       "moveId": "gmaxdrumsolo",
       "name": "G-Max Drum Solo",
@@ -4825,6 +4618,7 @@
     },
     "cinderace": {
       "species": "Cinderace",
+      "baseSpecies": "Cinderace",
       "speciesZh": "闪焰王牌",
       "moveId": "gmaxfireball",
       "name": "G-Max Fireball",
@@ -4833,6 +4627,7 @@
     },
     "inteleon": {
       "species": "Inteleon",
+      "baseSpecies": "Inteleon",
       "speciesZh": "千面避役",
       "moveId": "gmaxhydrosnipe",
       "name": "G-Max Hydrosnipe",
@@ -4841,6 +4636,7 @@
     },
     "corviknight": {
       "species": "Corviknight",
+      "baseSpecies": "Corviknight",
       "speciesZh": "钢铠鸦",
       "moveId": "gmaxwindrage",
       "name": "G-Max Wind Rage",
@@ -4849,6 +4645,7 @@
     },
     "orbeetle": {
       "species": "Orbeetle",
+      "baseSpecies": "Orbeetle",
       "speciesZh": "以欧路普",
       "moveId": "gmaxgravitas",
       "name": "G-Max Gravitas",
@@ -4857,6 +4654,7 @@
     },
     "drednaw": {
       "species": "Drednaw",
+      "baseSpecies": "Drednaw",
       "speciesZh": "暴噬龟",
       "moveId": "gmaxstonesurge",
       "name": "G-Max Stonesurge",
@@ -4865,6 +4663,7 @@
     },
     "coalossal": {
       "species": "Coalossal",
+      "baseSpecies": "Coalossal",
       "speciesZh": "巨炭山",
       "moveId": "gmaxvolcalith",
       "name": "G-Max Volcalith",
@@ -4873,6 +4672,7 @@
     },
     "flapple": {
       "species": "Flapple",
+      "baseSpecies": "Flapple",
       "speciesZh": "苹裹龙",
       "moveId": "gmaxtartness",
       "name": "G-Max Tartness",
@@ -4881,6 +4681,7 @@
     },
     "appletun": {
       "species": "Appletun",
+      "baseSpecies": "Appletun",
       "speciesZh": "丰蜜龙",
       "moveId": "gmaxsweetness",
       "name": "G-Max Sweetness",
@@ -4889,6 +4690,7 @@
     },
     "sandaconda": {
       "species": "Sandaconda",
+      "baseSpecies": "Sandaconda",
       "speciesZh": "沙螺蟒",
       "moveId": "gmaxsandblast",
       "name": "G-Max Sandblast",
@@ -4897,7 +4699,17 @@
     },
     "toxtricity": {
       "species": "Toxtricity",
+      "baseSpecies": "Toxtricity",
       "speciesZh": "颤弦蝾螈(高调)",
+      "moveId": "gmaxstunshock",
+      "name": "G-Max Stun Shock",
+      "nameZh": "超极巨异毒电场",
+      "type": "Electric"
+    },
+    "toxtricitylowkey": {
+      "species": "Toxtricity-Low-Key",
+      "baseSpecies": "Toxtricity",
+      "speciesZh": "Toxtricity-Low-Key",
       "moveId": "gmaxstunshock",
       "name": "G-Max Stun Shock",
       "nameZh": "超极巨异毒电场",
@@ -4905,6 +4717,7 @@
     },
     "centiskorch": {
       "species": "Centiskorch",
+      "baseSpecies": "Centiskorch",
       "speciesZh": "焚焰蚣",
       "moveId": "gmaxcentiferno",
       "name": "G-Max Centiferno",
@@ -4913,6 +4726,7 @@
     },
     "hatterene": {
       "species": "Hatterene",
+      "baseSpecies": "Hatterene",
       "speciesZh": "布莉姆温",
       "moveId": "gmaxsmite",
       "name": "G-Max Smite",
@@ -4921,6 +4735,7 @@
     },
     "grimmsnarl": {
       "species": "Grimmsnarl",
+      "baseSpecies": "Grimmsnarl",
       "speciesZh": "长毛巨魔",
       "moveId": "gmaxsnooze",
       "name": "G-Max Snooze",
@@ -4929,7 +4744,71 @@
     },
     "alcremie": {
       "species": "Alcremie",
+      "baseSpecies": "Alcremie",
       "speciesZh": "霜奶仙",
+      "moveId": "gmaxfinale",
+      "name": "G-Max Finale",
+      "nameZh": "超极巨幸福圆满",
+      "type": "Fairy"
+    },
+    "alcremierubycream": {
+      "species": "Alcremie-Ruby-Cream",
+      "baseSpecies": "Alcremie",
+      "speciesZh": "Alcremie-Ruby-Cream",
+      "moveId": "gmaxfinale",
+      "name": "G-Max Finale",
+      "nameZh": "超极巨幸福圆满",
+      "type": "Fairy"
+    },
+    "alcremiematchacream": {
+      "species": "Alcremie-Matcha-Cream",
+      "baseSpecies": "Alcremie",
+      "speciesZh": "Alcremie-Matcha-Cream",
+      "moveId": "gmaxfinale",
+      "name": "G-Max Finale",
+      "nameZh": "超极巨幸福圆满",
+      "type": "Fairy"
+    },
+    "alcremiemintcream": {
+      "species": "Alcremie-Mint-Cream",
+      "baseSpecies": "Alcremie",
+      "speciesZh": "Alcremie-Mint-Cream",
+      "moveId": "gmaxfinale",
+      "name": "G-Max Finale",
+      "nameZh": "超极巨幸福圆满",
+      "type": "Fairy"
+    },
+    "alcremielemoncream": {
+      "species": "Alcremie-Lemon-Cream",
+      "baseSpecies": "Alcremie",
+      "speciesZh": "Alcremie-Lemon-Cream",
+      "moveId": "gmaxfinale",
+      "name": "G-Max Finale",
+      "nameZh": "超极巨幸福圆满",
+      "type": "Fairy"
+    },
+    "alcremierubyswirl": {
+      "species": "Alcremie-Ruby-Swirl",
+      "baseSpecies": "Alcremie",
+      "speciesZh": "Alcremie-Ruby-Swirl",
+      "moveId": "gmaxfinale",
+      "name": "G-Max Finale",
+      "nameZh": "超极巨幸福圆满",
+      "type": "Fairy"
+    },
+    "alcremiecaramelswirl": {
+      "species": "Alcremie-Caramel-Swirl",
+      "baseSpecies": "Alcremie",
+      "speciesZh": "Alcremie-Caramel-Swirl",
+      "moveId": "gmaxfinale",
+      "name": "G-Max Finale",
+      "nameZh": "超极巨幸福圆满",
+      "type": "Fairy"
+    },
+    "alcremierainbowswirl": {
+      "species": "Alcremie-Rainbow-Swirl",
+      "baseSpecies": "Alcremie",
+      "speciesZh": "Alcremie-Rainbow-Swirl",
       "moveId": "gmaxfinale",
       "name": "G-Max Finale",
       "nameZh": "超极巨幸福圆满",
@@ -4937,6 +4816,7 @@
     },
     "copperajah": {
       "species": "Copperajah",
+      "baseSpecies": "Copperajah",
       "speciesZh": "大王铜象",
       "moveId": "gmaxsteelsurge",
       "name": "G-Max Steelsurge",
@@ -4945,6 +4825,7 @@
     },
     "duraludon": {
       "species": "Duraludon",
+      "baseSpecies": "Duraludon",
       "speciesZh": "铝钢龙",
       "moveId": "gmaxdepletion",
       "name": "G-Max Depletion",
@@ -4953,7 +4834,17 @@
     },
     "urshifu": {
       "species": "Urshifu",
+      "baseSpecies": "Urshifu",
       "speciesZh": "武道熊师(一击流)",
+      "moveId": "gmaxoneblow",
+      "name": "G-Max One Blow",
+      "nameZh": "超极巨夺命一击",
+      "type": "Dark"
+    },
+    "urshifurapidstrike": {
+      "species": "Urshifu-Rapid-Strike",
+      "baseSpecies": "Urshifu",
+      "speciesZh": "Urshifu-Rapid-Strike",
       "moveId": "gmaxrapidflow",
       "name": "G-Max Rapid Flow",
       "nameZh": "超极巨流水连击",

@@ -45,7 +45,9 @@ async function playMatch(browser) {
   await gmaxButton.click();
   const gmaxMoves=await page.locator('.move-choice').allTextContents();
   assert.match(gmaxMoves[0],/超极巨地狱灭焰/,'Fire move should use Charizard G-Max move');
+  assert.match(gmaxMoves[0],/威力 130/,'G-Max move should retain the base move Max power');
   assert.match(gmaxMoves[1],/极巨飞冲/,'Flying move should use regular Max Airstream');
+  assert.match(gmaxMoves[1],/威力 130/,'non-matching type should use regular Max power');
   assert.match(gmaxMoves[2],/极巨龙骑/,'Dragon move should use regular Max Wyrmwind');
   await gmaxButton.click();
   const logsBeforeMechanic=await page.locator('#battle-log .log-entry').count();

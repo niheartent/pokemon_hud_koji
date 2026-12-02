@@ -591,7 +591,7 @@ export class Side {
         const mega = (event === 'mega');
         const megax = (event === 'megax');
         const megay = (event === 'megay');
-        if (mega && !this.battle.kojiCanUse(this, 'mega')) {
+        if ((mega || megax || megay) && !this.battle.kojiCanUse(this, 'mega')) {
             return this.emitChoiceError(`Can't move: Mega 机制次数已用尽或本场未开放`);
         }
         if (mega && !pokemon.canMegaEvo) {

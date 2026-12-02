@@ -1,7 +1,7 @@
 import {BattleStreams, Dex, RandomPlayerAI, Teams} from '../battle-engine/vendor/sim/index.mjs';
 import {Protocol} from '@pkmn/protocol';
 import {toXianjiuBattleData} from './host-adapter.js';
-import {createMechanicState, normalizeCrossgenRules} from '../battle-engine/koji-crossgen-rules.mjs';
+import {createMechanicTracker, normalizeCrossgenRules, recordMechanicUse} from '../battle-engine/koji-crossgen-rules.mjs';
 import moveNameMap from '../battle-engine/move-name-map.json';
 import pokemonNameMap from '../battle-engine/pokemon-name-map.json';
 import itemNameMap from '../battle-engine/item-name-map.json';
@@ -39,29 +39,30 @@ const pokemonDisplayName=(value)=>pokemonNameMap.enToZh[String(value||'').trim()
 const itemEnglishName=(value)=>{const raw=String(value||'').trim();if(!raw)return '';const canonical=dex.items.get(raw);if(canonical.exists)return canonical.name;const alias=itemNameMap.aliases[raw]||itemNameMap.aliases[raw.toLowerCase()];const english=alias&&itemNameMap.zhToEn[alias];if(english&&dex.items.get(english).exists)return dex.items.get(english).name;throw new Error(`携带道具无法识别：${raw}`);};
 const normalizedItemNames=Object.fromEntries(Object.entries(itemNameMap.enToZh).map(([id,name])=>[id.replace(/[^a-z0-9]/g,''),name]));
 const mechanicMapId=(value)=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-function lookupMechanicMove({mechanic,baseMove,activePokemon,available}){
-  const baseId=mechanicMapId(baseMove);const speciesIdValue=mechanicMapId(activePokemon?.species);const itemId=mechanicMapId(activePokemon?.item);
+function lookupMechanicMove({mechanic,baseMove,activePokemon,available,slot}){
+  const baseData=dex.moves.get(baseMove);const baseId=mechanicMapId(baseMove);const itemId=mechanicMapId(activePokemon?.item);
   if(mechanic==='zmove'){
-    const special=(mechanicMoveMap.specialZByItem[itemId]&&mechanicMoveMap.specialZByItem[itemId].baseMoveId===baseId)?mechanicMoveMap.specialZByItem[itemId]:null;
-    if(special)return {id:special.moveId,name:special.name,power:special.power||null,kind:'special-z'};
-    const requestMove=available?.canZMove?.[Number(activePokemon?.selectedMoveSlot||0)-1];
-    if(!requestMove)return null;
-    const baseData=dex.moves.get(baseMove);
-    if(baseData.category==='Status')return {id:requestMove.move,name:requestMove.move,power:null,kind:'z-status'};
+    const requestMove=available?.canZMove?.[slot-1];if(!requestMove)return null;
+    const special=mechanicMoveMap.specialZByItem[itemId];
+    const specialMatches=special?.baseMoveId===baseId&&special.moveId===mechanicMapId(requestMove.move);
+    if(specialMatches)return {id:special.name,power:special.power,kind:'special-z'};
+    if(baseData.category==='Status')return {id:requestMove.move,displayName:`Z-${moveDisplayName(baseData.name)}`,power:null,kind:'z-status'};
     const standard=mechanicMoveMap.zMovesByType[baseData.type];
-    return standard?{id:standard.id,name:standard.name,power:baseData.zMove?.basePower||null,kind:'z'}:{id:requestMove.move,name:requestMove.move,power:null,kind:'z'};
+    if(standard&&mechanicMapId(standard.id)===mechanicMapId(requestMove.move))return {id:standard.name,power:baseData.zMove?.basePower||null,kind:'z'};
+    return {id:requestMove.move,power:baseData.zMove?.basePower||null,kind:'special-z'};
   }
-  if(mechanic==='gigantamax'){
-    const gmax=mechanicMoveMap.gigantamaxBySpecies[speciesIdValue];const baseData=dex.moves.get(baseMove);
-    if(!gmax||!baseData.exists)return null;
-    if(baseData.category==='Status'){const guard=mechanicMoveMap.maxMovesByType.Status;return guard?{id:guard.id,name:guard.name,power:null,kind:'max-guard'}:null;}
-    if(baseData.type!==gmax.type){const regular=mechanicMoveMap.maxMovesByBaseMove[baseId];return regular?{id:regular.moveId,name:regular.name,power:regular.power,kind:'max'}:null;}
-    const power=['gmaxdrumsolo','gmaxfireball','gmaxhydrosnipe'].includes(gmax.moveId)?dex.getActiveMove(gmax.name).basePower:baseData.maxMove?.basePower||null;
-    return {id:gmax.moveId,name:gmax.name,power,kind:'gmax'};
-  }
-  if(mechanic==='dynamax'){
-    const max=mechanicMoveMap.maxMovesByBaseMove[baseId];
-    return max?{id:max.moveId,name:max.name,power:max.power,kind:'max'}:null;
+  if(mechanic==='dynamax'||mechanic==='gigantamax'){
+    const request=available?.maxMoves;if(!request)return null;
+    const regularMove=request.maxMoves?.[slot-1]?.move;if(!regularMove)return null;
+    const gmax=mechanicMoveMap.gigantamaxBySpecies[mechanicMapId(activePokemon?.species)];
+    const gmaxData=gmax?dex.moves.get(gmax.moveId):null;
+    const useGmax=mechanic==='gigantamax'&&gmax&&request.gigantamax&&baseData.category!=='Status'&&baseData.type===gmaxData?.type;
+    const shownId=useGmax?gmax.moveId:regularMove;
+    const shownData=dex.moves.get(shownId);
+    const power=useGmax
+      ?(['gmaxdrumsolo','gmaxfireball','gmaxhydrosnipe'].includes(gmax.moveId)?dex.getActiveMove(gmax.name).basePower:baseData.maxMove?.basePower||null)
+      :(baseData.category==='Status'?null:(mechanicMoveMap.maxMovesByBaseMove[baseId]?.power||null));
+    return {id:shownData.exists?shownData.name:shownId,power,kind:useGmax?'gmax':'max'};
   }
   return null;
 }
@@ -199,12 +200,11 @@ class EngineEnemyAI extends RandomPlayerAI{
 
 class BattleController{
   constructor({playerTeam,enemyTeam,playerPlan,enemyPlan,scenario,rulesInput,seedText,onChange}){
-    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.crossgenRules=normalizeCrossgenRules(rulesInput);this.playerMechanics=createMechanicState(playerTeam,this.crossgenRules);this.enemyMechanics=createMechanicState(enemyTeam,this.crossgenRules);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.faintedSpecies={p1:'',p2:''};this.activeFormes={p1:'',p2:''};this.activeMechanics={p1:'',p2:''};this.hpOverrides={p1:{},p2:{}};this.hpMaxOverrides={p1:{},p2:{}};this.hpTimeline=[];this.lastMoveBySide={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
+    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.crossgenRules=normalizeCrossgenRules(rulesInput);this.playerMechanics=createMechanicTracker(this.crossgenRules.maxUses);this.enemyMechanics=createMechanicTracker(this.crossgenRules.maxUses);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.faintedSpecies={p1:'',p2:''};this.activeFormes={p1:'',p2:''};this.activeMechanics={p1:'',p2:''};this.hpOverrides={p1:{},p2:{}};this.hpMaxOverrides={p1:{},p2:{}};this.hpTimeline=[];this.lastMoveBySide={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
   }
   publish(){this.onChange?.(this);}
-  recordMechanic(side,mechanic){
-    const species=this.activeSpecies[side];const team=side==='p1'?this.playerTeam:this.enemyTeam;const tracker=side==='p1'?this.playerMechanics:this.enemyMechanics;
-    const index=team.findIndex(pokemon=>speciesId(pokemon.species)===speciesId(species));if(index>=0){tracker.usedBySlot[String(index+1)]=mechanic;tracker.usedCount+=1;tracker.usesRemaining=Math.max(0,tracker.usesRemaining-1);}
+  recordMechanic(side){
+    recordMechanicUse(side==='p1'?this.playerMechanics:this.enemyMechanics);
   }
   protocolSpecies(side,identValue){
     const raw=String(identValue||'').replace(/^p[12][a-z]?:\s*/, '').split(',')[0];
@@ -225,11 +225,11 @@ class BattleController{
     if(parsed?.[0]==='turn')this.turn=Number(parsed[1])||this.turn;
     if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeSpecies[side]=String(parsed[2]||'').split(',')[0];this.faintedSpecies[side]='';this.activeFormes[side]='';this.activeMechanics[side]='';}
     if(parsed?.[0]==='faint'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.faintedSpecies[side]=this.activeSpecies[side];}
-    if(parsed?.[0]==='-mega'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Mega';this.recordMechanic(side,'mega');}
+    if(parsed?.[0]==='-mega'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Mega';this.recordMechanic(side);}
     if(parsed?.[0]==='detailschange'||parsed?.[0]==='-formechange'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeFormes[side]=String(parsed[2]||'').split(',')[0];}
-    if(parsed?.[0]==='-zpower'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Z 招式';this.recordMechanic(side,'zmove');}
-    if(parsed?.[0]==='-terastallize'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]=`太晶化 · ${parsed[2]||''}`;this.recordMechanic(side,'terastal');}
-    if(parsed?.[0]==='-start'&&/dynamax/i.test(String(parsed[2]||''))){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='极巨化';this.recordMechanic(side,'dynamax');}
+    if(parsed?.[0]==='-zpower'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Z 招式';this.recordMechanic(side);}
+    if(parsed?.[0]==='-terastallize'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]=`太晶化 · ${parsed[2]||''}`;this.recordMechanic(side);}
+    if(parsed?.[0]==='-start'&&/dynamax/i.test(String(parsed[2]||''))){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='极巨化';this.recordMechanic(side);}
     if(parsed?.[0]==='-end'&&/dynamax/i.test(String(parsed[2]||''))){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='';}
     if(parsed?.[0]==='win')this.result={winner:parsed[1],draw:false};
     if(parsed?.[0]==='tie')this.result={winner:'平局',draw:true};
@@ -303,9 +303,9 @@ function renderCommand(controller){
   const available=request.active?.[0]||{};const activeDynamax=Boolean(available.maxMoves&&!available.canDynamax);const activeDynamaxTurns=Number(available.kojiDynamaxTurns||0);
   const moveSuffix=state.pendingMechanic?` ${state.pendingMechanic}`:'';
   const moveButtons=moves.map(move=>{
-    const data=dex.moves.get(move.id);const activeDetails=available.details||active?.details||'';const activeSpeciesName=String(activeDetails).split(',')[0];const activeTeamPokemon=controller.playerTeam.find(p=>p.species===activeSpeciesName||p.name===activeSpeciesName)||controller.playerTeam[0];const activePokemonForLookup={...activeTeamPokemon,selectedMoveSlot:move.slot};const resolved=state.pendingMechanic?lookupMechanicMove({mechanic:state.pendingMechanic,baseMove:move.move,activePokemon:activePokemonForLookup,available}):null;const activeResolved=activeDynamax?lookupMechanicMove({mechanic:available.kojiMaxMode==='gmax'?'gigantamax':'dynamax',baseMove:move.move,activePokemon:activePokemonForLookup,available}):null;const zMove=state.pendingMechanic==='zmove'?available.canZMove?.[move.slot-1]:null;const maxVariant=state.pendingMechanic==='dynamax'?available.maxMoves?.maxMoves?.[move.slot-1]?.move:'';const shownMove=resolved?.id||activeResolved?.id||(state.pendingMechanic==='dynamax'&&maxVariant?maxVariant:move.move);const shownData=dex.moves.get(shownMove);const power=resolved?.power?`威力 ${resolved.power}`:(shownData.basePower?`威力 ${shownData.basePower}`:'变化招式');const incompatibleMechanic=state.pendingMechanic==='zmove'&&state.pendingMechanicSlot!==move.slot;const disabled=(move.disabled||incompatibleMechanic)?`disabled title="${escapeHtml(incompatibleMechanic?'该 Z 招式不对应当前选择':(move.disabledSource||'当前不可用'))}"`:'';
+    const data=dex.moves.get(move.id);const activeDetails=available.details||active?.details||'';const activeSpeciesName=String(activeDetails).split(',')[0];const activeTeamPokemon=controller.playerTeam.find(p=>p.species===activeSpeciesName||p.name===activeSpeciesName)||controller.playerTeam[0];const activePokemonForLookup={...activeTeamPokemon,selectedMoveSlot:move.slot};const resolved=state.pendingMechanic?lookupMechanicMove({mechanic:state.pendingMechanic,baseMove:move.move,activePokemon:activePokemonForLookup,available,slot:move.slot}):null;const activeResolved=activeDynamax?lookupMechanicMove({mechanic:available.kojiMaxMode==='gmax'?'gigantamax':'dynamax',baseMove:move.move,activePokemon:activePokemonForLookup,available,slot:move.slot}):null;const shownMove=resolved?.id||activeResolved?.id||move.move;const shownData=dex.moves.get(shownMove);const shownPower=resolved?.power??activeResolved?.power??shownData.basePower;const power=shownPower?`威力 ${shownPower}`:'变化招式';const shownName=resolved?.displayName||activeResolved?.displayName||moveDisplayName(shownMove);const incompatibleMechanic=state.pendingMechanic==='zmove'&&state.pendingMechanicSlot!==move.slot;const disabled=(move.disabled||incompatibleMechanic)?`disabled title="${escapeHtml(incompatibleMechanic?'该 Z 招式不对应当前选择':(move.disabledSource||'当前不可用'))}"`:'';
     const selected=state.pendingMechanic&&(!state.pendingMechanicSlot||state.pendingMechanicSlot===move.slot)?' selected-move':'';
-    return `<button class="move-choice${selected}" data-command="move ${move.slot}${moveSuffix}" data-label="使用 ${escapeHtml(moveDisplayName(shownMove))}${state.pendingMechanic?` · ${escapeHtml(mechanicLabel(state.pendingMechanic))}`:''}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(moveDisplayName(shownMove))}</b><small>${escapeHtml(shownData.type)} · ${escapeHtml(shownData.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>`;
+    return `<button class="move-choice${selected}" data-command="move ${move.slot}${moveSuffix}" data-label="使用 ${escapeHtml(shownName)}${state.pendingMechanic?` · ${escapeHtml(mechanicLabel(state.pendingMechanic))}`:''}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(shownName)}</b><small>${escapeHtml(shownData.type)} · ${escapeHtml(shownData.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>`;
   }).join('');
   const mechanisms=[];const mechanicDisabled=controller.playerMechanics.usesRemaining<=0;const addMechanic=(id,label,slot=0,unavailable=false)=>mechanisms.push(`<button class="mechanic-chip ${state.pendingMechanic===id?'selected':''}" data-mechanic="${id}" data-slot="${slot}" ${(mechanicDisabled||unavailable)?'disabled':''}>${label}</button>`);
   if(available.canMegaEvo)addMechanic('mega','Mega 进化');
@@ -351,7 +351,7 @@ function teamFromInput(id){
     if(!Array.isArray(pokemon.moves)||pokemon.moves.length<1||pokemon.moves.length>4)throw new Error(`${species} 的 moves 需配置 1 到 4 个招式。`);
     const normalizedMoves=pokemon.moves.map(moveEnglishName);
     normalizedMoves.forEach(move=>{if(!dex.moves.get(move).exists)throw new Error(`${species} 的招式无法识别：${move}`);});
-    const item=itemEnglishName(pokemon.item||'');const itemData=dex.items.get(item);const speciesData=dex.species.get(species);const canGigantamax=Boolean(mechanicMoveMap.gigantamaxBySpecies[mechanicMapId(species)]);return {...pokemon,item,moves:normalizedMoves,teamSlot:index+1,types:speciesData.types,name:String(pokemon.name||pokemonDisplayName(species)),ability:pokemon.ability||speciesData.abilities['0'],megaStone:Boolean(itemData.megaStone),zMove:Boolean(itemData.zMove),canZMove:Boolean(itemData.zMove),canDynamax:pokemon.canDynamax!==false,canTerastallize:Boolean(pokemon.teraType),gigantamax:canGigantamax&&(pokemon.gigantamax??true),nature:pokemon.nature||'Serious',level:Number(pokemon.level)||50};
+    const item=itemEnglishName(pokemon.item||'');const speciesData=dex.species.get(species);return {...pokemon,item,moves:normalizedMoves,teamSlot:index+1,types:speciesData.types,name:String(pokemon.name||pokemonDisplayName(species)),ability:pokemon.ability||speciesData.abilities['0'],gigantamax:Boolean(speciesData.canGigantamax)&&(pokemon.gigantamax??true),nature:pokemon.nature||'Serious',level:Number(pokemon.level)||50};
   });
 }
 function populateRoster(){
