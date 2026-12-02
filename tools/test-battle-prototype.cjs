@@ -123,6 +123,14 @@ async function playMatch(browser) {
   assert.ok(report.actions.some(action => action.command === 'move 1 mega' || action.command === 'move 1'), 'engine action commands should remain English or standard IDs');
   assert.ok(!report.actions.some(action => String(action.command).includes('喷射火焰')), 'Chinese display names must never be sent as engine commands');
   assert.ok(report.rawProtocol.some(line => line.startsWith('|faint|')), 'full match should record faint events');
+  assert.ok(report.hpTimeline.length>0, 'HP timeline should record every damage/heal/faint state');
+  for (const hpEvent of report.hpTimeline) {
+    assert.ok(hpEvent.condition==='0 fnt'||/^\d+\/\d+/.test(hpEvent.condition), `invalid HP condition: ${hpEvent.condition}`);
+    assert.ok(report.rawProtocol.includes(hpEvent.raw), 'HP timeline must reference the original protocol line');
+  }
+  for (const faint of report.hpTimeline.filter(event=>event.kind==='faint')) {
+    assert.equal(faint.condition,'0 fnt','faint must clear HP before forced switch');
+  }
   assert.ok(report.rawProtocol.filter(line => line.startsWith('|switch|')).length > 2, 'battle should record replacement switches');
   assert.ok(report.actions.some(action => action.source === 'pkmn-sim-random-player-ai'), 'enemy actions should come from the engine AI');
   assert.ok(report.xianjiuBattle?.同层战场?.schemaVersion === 1, 'report should expose Xianjiu-compatible battle summary');
