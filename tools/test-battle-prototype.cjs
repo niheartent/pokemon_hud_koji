@@ -43,7 +43,10 @@ async function playMatch(browser) {
   const gmaxButton=page.locator('.mechanic-chip').filter({hasText:'超极巨化'}).first();
   assert.equal(await gmaxButton.count(),1,'eligible Charizard should expose a separate Gigantamax selector');
   await gmaxButton.click();
-  assert.match(await page.locator('.move-choice').first().textContent(),/超极巨地狱灭焰/,'Gigantamax selection should show its mapped G-Max move');
+  const gmaxMoves=await page.locator('.move-choice').allTextContents();
+  assert.match(gmaxMoves[0],/超极巨地狱灭焰/,'Fire move should use Charizard G-Max move');
+  assert.match(gmaxMoves[1],/极巨飞冲/,'Flying move should use regular Max Airstream');
+  assert.match(gmaxMoves[2],/极巨龙骑/,'Dragon move should use regular Max Wyrmwind');
   await gmaxButton.click();
   const logsBeforeMechanic=await page.locator('#battle-log .log-entry').count();
   await megaButton.click();
