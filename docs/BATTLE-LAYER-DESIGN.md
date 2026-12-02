@@ -327,7 +327,50 @@ HUD 入口只负责打开战场和传递摘要，不能把战斗引擎对象、U
 
 在这个 Bridge 真正实现前，战场必须保持独立打开，不得在文档或代码中声称已经完成 HUD 入口接入。
 
-## 8. 会话身份与冲突保护
+## 8. HUD 已暴露的 `__pkmHudApi`
+
+当前 HUD 在宿主窗口暴露：
+
+```js
+window.__pkmHudApi
+```
+
+已核对的只读能力包括：
+
+```js
+__pkmHudApi.version
+__pkmHudApi.capabilities
+__pkmHudApi.getStatData()
+__pkmHudApi.getTeam()
+__pkmHudApi.getBoxes()
+__pkmHudApi.getPokemon(id)
+__pkmHudApi.findPokemonLocations(id)
+__pkmHudApi.getPokemonIdentity(pokemon)
+__pkmHudApi.getStateRevision()
+__pkmHudApi.refreshFromMvuSilent()
+__pkmHudApi.refreshFromMvu()
+__pkmHudApi.refreshView()
+```
+
+这些函数来自 `src/swsh/upstream/pkm-hud.js` 的 `api` 对象，并在 `WIN.__pkmHudApi` 和 iframe 的 `window.__pkmHudApi` 上暴露。
+
+战场适配器的读取优先级：
+
+1. `__pkmHudApi.getStatData()`；
+2. 没有 API 时再调用 `Mvu.getMvuData({type:'message', message_id})`；
+3. 两者都不可用时拒绝“从 HUD 读取队伍”，只允许手动 JSON 队伍输入。
+
+以下 API 不属于战场读取接口：
+
+```js
+__pkmHudApi.setTeamSlot(slot, pokemon)
+__pkmHudApi.persist()
+__pkmHudApi.flushPendingWrites()
+```
+
+它们会修改 HUD 当前队伍或触发 HUD 自己的 MVU 写回。战场不得用它们保存战斗 HP、机制次数、胜负或完整战斗记录。战场结果只能通过第 2 节定义的 `stat_data.战场` 摘要写回器处理。
+
+## 9. 会话身份与冲突保护
 
 会话身份至少由以下字段组成：
 
@@ -350,7 +393,7 @@ HUD 入口只负责打开战场和传递摘要，不能把战斗引擎对象、U
 
 不一致时返回冲突，停止写回，不覆盖新的 MVU 数据。
 
-## 9. 当前实现与未实现清单
+## 10. 当前实现与未实现清单
 
 ### 已实现
 
@@ -373,7 +416,7 @@ HUD 入口只负责打开战场和传递摘要，不能把战斗引擎对象、U
 
 这些功能完成前，不能把离线演示描述成已经接入剑盾 HUD。
 
-## 10. 验证范围
+## 11. 验证范围
 
 本分支战场只运行：
 
