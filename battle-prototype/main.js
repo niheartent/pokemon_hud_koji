@@ -170,12 +170,18 @@ class BattleController{
     const species=this.activeSpecies[side];const team=side==='p1'?this.playerTeam:this.enemyTeam;const tracker=side==='p1'?this.playerMechanics:this.enemyMechanics;
     const index=team.findIndex(pokemon=>speciesId(pokemon.species)===speciesId(species));if(index>=0)tracker.usedBySlot[String(index+1)]=mechanic;
   }
+  protocolSpecies(side,identValue){
+    const raw=String(identValue||'').replace(/^p[12][a-z]?:\s*/, '').split(',')[0];
+    const team=side==='p1'?this.playerTeam:this.enemyTeam;
+    const match=team.find(pokemon=>pokemon.name===raw||pokemonDisplayName(pokemon.species)===raw||speciesId(pokemon.species)===speciesId(raw));
+    return match?.species||this.activeSpecies[side]||raw;
+  }
   recordLine(line){
     if(!line.startsWith('|'))return;
     this.rawLines.push(line);
     const parsed=Protocol.parseBattleLine(line).args;
     const eventSide=String(parsed?.[1]||'').startsWith('p1')?'p1':'p2';
-    const eventSpecies=String(parsed?.[1]||'').replace(/^p[12][a-z]?:\s*/, '').split(',')[0];
+    const eventSpecies=(parsed?.[0]==='switch'||parsed?.[0]==='drag')?String(parsed?.[2]||'').split(',')[0]:this.protocolSpecies(eventSide,parsed?.[1]);
     if(parsed?.[0]==='-damage'||parsed?.[0]==='-heal'){const condition=String(parsed[2]||'');this.hpOverrides[eventSide][speciesId(eventSpecies)]=condition;this.hpTimeline.push({turn:this.turn,side:eventSide,species:eventSpecies,kind:parsed[0].slice(1),condition,raw:line});}
     if(parsed?.[0]==='faint'){this.hpOverrides[eventSide][speciesId(eventSpecies)]='0 fnt';this.hpTimeline.push({turn:this.turn,side:eventSide,species:eventSpecies,kind:'faint',condition:'0 fnt',raw:line});}
     if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const condition=String(parsed[3]||'');if(condition)this.hpOverrides[eventSide][speciesId(eventSpecies)]=condition;}

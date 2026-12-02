@@ -58,6 +58,12 @@ async function playMatch(browser) {
   const megaEntry=firstBattleLog.find(line=>line.includes('Mega 进化'));
   const moveEntry=firstBattleLog.find(line=>line.includes('使用 喷射火焰'));
   assert.ok(megaEntry&&moveEntry&&megaEntry.startsWith('T1')&&moveEntry.startsWith('T1'), 'Mega and the selected move must resolve in the same turn');
+  await page.waitForFunction(() => {
+    const text=document.querySelector('#battle-log')?.textContent||'';
+    return text.includes('喷火龙 受到伤害') && text.includes('水箭龟 受到伤害');
+  }, null, {timeout:5000});
+  assertCardHpMatchesLatestDamage(await page.locator('#battle-log').innerText(), '喷火龙', await page.locator('#player-active .hp-line b').textContent());
+  assertCardHpMatchesLatestDamage(await page.locator('#battle-log').innerText(), '水箭龟', await page.locator('#enemy-active .hp-line b').textContent());
 
   const initialPlayerName = await page.locator('#player-active h3').textContent();
   const switchChip = page.locator('.switch-chip').first();
@@ -76,6 +82,8 @@ async function playMatch(browser) {
   const activeTexts = await activeRosterRows.allTextContents();
   assert.ok(activeTexts.some(text => text.includes(selectedPokemon.name)), `switched-in player should be highlighted: ${activeTexts.join(' | ')}`);
   assert.match(await page.locator('#player-active').textContent(), /携带道具：Pikanium Z/, 'switching Pokemon should update held item display');
+  await page.waitForFunction(() => (document.querySelector('#battle-log')?.textContent||'').includes('皮卡丘 受到伤害'), null, {timeout:5000});
+  assertCardHpMatchesLatestDamage(await page.locator('#battle-log').innerText(), '皮卡丘', await page.locator('#player-active .hp-line b').textContent());
   const zButton=page.locator('.mechanic-chip').filter({hasText:'Z 招式'}).first();
   assert.equal(await zButton.count(),1,'Pikachu should expose its eligible Z move');
   await zButton.click();
@@ -126,6 +134,7 @@ async function playMatch(browser) {
   assert.ok(report.hpTimeline.length>0, 'HP timeline should record every damage/heal/faint state');
   for (const hpEvent of report.hpTimeline) {
     assert.ok(hpEvent.condition==='0 fnt'||/^\d+\/\d+/.test(hpEvent.condition), `invalid HP condition: ${hpEvent.condition}`);
+    assert.match(hpEvent.species,/^[a-z0-9-]+$/i,'HP events should map nickname protocol identifiers to stable English species IDs');
     assert.ok(report.rawProtocol.includes(hpEvent.raw), 'HP timeline must reference the original protocol line');
   }
   for (const faint of report.hpTimeline.filter(event=>event.kind==='faint')) {
@@ -147,6 +156,16 @@ async function playMatch(browser) {
   await verifyMechanic(browser, origin, '极巨化', '极巨化');
   await verifyMechanic(browser, origin, '太晶化', '太晶化');
   return report;
+}
+
+function assertCardHpMatchesLatestDamage(logText,pokemonName,hpText){
+  const entries=String(logText||'').split(/\r?\n/).filter(line=>line.includes(`${pokemonName} 受到伤害，HP `));
+  assert.ok(entries.length,`expected damage log for ${pokemonName}`);
+  const expected=entries.at(-1).match(/HP (\d+)\/(\d+)/);
+  assert.ok(expected,`damage log should contain current/max HP: ${entries.at(-1)}`);
+  const actual=String(hpText||'').match(/(\d+)\s*\/\s*(\d+)/);
+  assert.ok(actual,`combatant card should show current/max HP: ${hpText}`);
+  assert.equal(`${actual[1]}/${actual[2]}`,`${expected[1]}/${expected[2]}`,`${pokemonName} card HP must match the latest damage protocol entry`);
 }
 
 async function verifyMechanic(browser, origin, buttonText, logText) {
