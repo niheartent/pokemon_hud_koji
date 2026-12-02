@@ -1,9 +1,11 @@
+import pokemonNameMap from '../battle-engine/pokemon-name-map.json';
 import moveNameMap from '../battle-engine/move-name-map.json';
 // Compatibility boundary for the current Xianjiu HUD battle renderer.
 // Its stable contract is stat_data.战场.{规则,场景,场上,各方}; the extension
 // namespace 同层战场 stores only a compact session index, never engine internals.
 const STATUS_NAMES={brn:'灼伤',par:'麻痹',psn:'中毒',tox:'剧毒',slp:'睡眠',frz:'冰冻'};
 const human=(value)=>String(value||'').replace(/\s+/g,' ').trim();
+const pokemonDisplayName=(value)=>pokemonNameMap.enToZh[String(value||'').trim().toLowerCase()]||human(value);
 function conditionOf(side,index){return side?.pokemon?.[index]?.condition||'';}
 function activeEntry(team,snapshot){
   const index=(snapshot?.pokemon||[]).findIndex(pokemon=>pokemon.active);
@@ -25,7 +27,7 @@ function teamString(team,plan){
   team.forEach((pokemon,index)=>{
     const typeText=Array.isArray(pokemon.types)&&pokemon.types.length?`（${pokemon.types.join('/')}）`:'';
     const level=Number(pokemon.level)||50;
-    sections.push(`队列 ${index+1}. ${human(pokemon.name||pokemon.species)}${typeText} Lv.${level}`);
+    sections.push(`队列 ${index+1}. ${human(pokemon.name||pokemonDisplayName(pokemon.species))}${typeText} Lv.${level}`);
     sections.push(...pokemonDetail(pokemon,null,false));
   });
   return sections.join('｜');
@@ -37,8 +39,8 @@ export function readLegacyBattleState(statData={}){
 export function battleSummary(controller){
   const winner=controller.result?.winner||'';
   const status=controller.finished?'finished':controller.error?'error':controller.playerRequest?'awaiting-player':'running';
-  const player=controller.playerTeam.map(p=>p.name||p.species).join('、');
-  const enemy=controller.enemyTeam.map(p=>p.name||p.species).join('、');
+  const player=controller.playerTeam.map(p=>p.name||pokemonDisplayName(p.species)).join('、');
+  const enemy=controller.enemyTeam.map(p=>p.name||pokemonDisplayName(p.species)).join('、');
   return {schemaVersion:1,sessionId:controller.sessionId||'',recordId:`turn-${controller.turn}`,turn:controller.turn,status,summary:`玩家：${player}｜对手：${enemy}｜结果：${winner||'进行中'}`,lastTruth:controller.timeline.at(-1)?.text||'',engine:'@pkmn/sim',engineVersion:'0.11.0',policyVersion:controller.policyVersion||'@pkmn/sim RandomPlayerAI 0.11.0'};
 }
 export function toXianjiuBattleData(controller,previous={}){
@@ -49,7 +51,7 @@ export function toXianjiuBattleData(controller,previous={}){
   ]){
     const active=activeEntry(team,snapshot);
     if(active){
-      const pokemon=active.pokemon||{};const key=`${label}·${human(pokemon.name||pokemon.species)}（${marker}）`;
+      const pokemon=active.pokemon||{};const key=`${label}·${human(pokemon.name||pokemonDisplayName(pokemon.species))}（${marker}）`;
       const level=Number(active.battle?.details?.match(/L(\d+)/)?.[1]||pokemon.level)||50;
       field[key]=[`Lv.${level}`,...pokemonDetail(pokemon,active.battle,true)].join('｜');
     }

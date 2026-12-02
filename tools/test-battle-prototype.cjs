@@ -33,7 +33,9 @@ async function playMatch(browser) {
   await page.locator('.move-choice').first().waitFor();
   assert.equal(JSON.parse(await page.locator('#player-team-input').inputValue()).length, 6, 'demo player team should be 6v6');
   assert.equal(JSON.parse(await page.locator('#enemy-team-input').inputValue()).length, 6, 'demo enemy team should be 6v6');
-  assert.match(await page.locator('#player-roster').textContent(), /Charizardite X/, 'player preview should show held items');
+  assert.match(await page.locator('#player-roster').textContent(), /喷火龙/, 'player preview should use Chinese Pokemon names');
+  assert.doesNotMatch(await page.locator('#player-roster').textContent(), /\\bCharizard\\b/, 'player preview name should not expose English species');
+  assert.match(await page.locator('#enemy-roster').textContent(), /水箭龟/, 'enemy preview should use Chinese Pokemon names');
   assert.match(await page.locator('#enemy-roster').textContent(), /Blastoisinite/, 'enemy preview should show held items');
   assert.ok(await page.locator('.mechanic-chip').count(), 'active Pokemon should expose available cross-generation mechanics');
   const megaButton=page.locator('.mechanic-chip').filter({hasText:'Mega 进化'}).first();
@@ -46,10 +48,11 @@ async function playMatch(browser) {
   assert.equal(await megaMoveButton.getAttribute('data-command'),'move 1 mega','selected Mega should be attached to the chosen move');
   await megaMoveButton.click();
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#battle-log li')).some(node => node.textContent.includes('形态变为') || node.textContent.includes('Mega 进化')), null, {timeout:5000});
-  assert.match(await page.locator('#battle-log').textContent(), /形态变为 Charizard-Mega-X|Mega 进化/, `Mega command should reach the engine; error=${await page.locator('.error-copy').textContent().catch(()=> '')}; log=${await page.locator('#battle-log').textContent()}`);
+  assert.match(await page.locator('#battle-log').textContent(), /形态变为 超级喷火龙|Mega 进化/, `Mega command should reach the engine; error=${await page.locator('.error-copy').textContent().catch(()=> '')}; log=${await page.locator('#battle-log').textContent()}`);
   assert.match(await page.locator('#player-active').textContent(), /携带道具：Charizardite X/, 'held item should be visible during battle');
   assert.match(await page.locator('#player-active .combatant-moves').textContent(), /喷射火焰/, 'active moves should display Chinese names');
-  assert.match(await page.locator('#player-active h3').textContent(), /Charizard-Mega-X/, 'Mega form should update the active display');
+  assert.match(await page.locator('#player-active h3').textContent(), /喷火龙/, 'active Pokemon should use Chinese name');
+  assert.doesNotMatch(await page.locator('#player-active h3').textContent(), /Charizard/, 'active Pokemon should not expose English name');
   assert.match(await page.locator('#player-active .combatant-sprite').getAttribute('src'), /charizard-mega-x\.png$/, 'Mega form sprite should update');
   const firstBattleLog=await page.locator('#battle-log .log-entry').allTextContents();
   const megaEntry=firstBattleLog.find(line=>line.includes('Mega 进化'));
@@ -188,8 +191,3 @@ async function verifyMechanic(browser, origin, buttonText, logText) {
   console.error(error);
   process.exitCode = 1;
 });
-
-
-
-
-
