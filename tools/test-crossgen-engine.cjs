@@ -26,12 +26,31 @@ const { chromium } = require('../src/swsh/browser-runtime.cjs');
  const noUses=await run('mega','Charizardite X',0);
  assert.equal(noUses.firstRequest?.canMegaEvo,undefined,'side usage cap must suppress mechanic requests at zero');
  assert.equal(noUses.lines.some(line=>line.includes('|-mega|')),false,'zero-use cap must prevent Mega from resolving');
+
+ async function runDynamaxDuration(){
+  const stream=new BattleStreams.BattleStream({keepAlive:true});const ss=BattleStreams.getPlayerStreams(stream);const requests=[];
+  class DurationPlayer extends BattleStreams.BattlePlayer{constructor(side){super(side);this.actions=0;}receiveRequest(req){if(req.wait)return;if(req.teamPreview){this.choose('default');return;}this.actions++;requests.push({turn:this.actions,active:req.active?.[0]||null});this.choose(this.actions===1?'move 1 dynamax':'move 1');}}
+  class PassivePlayer extends BattleStreams.BattlePlayer{receiveRequest(req){if(req.wait)return;if(req.teamPreview){this.choose('default');return;}this.choose('move 1');}}
+  const p1=new DurationPlayer(ss.p1),p2=new PassivePlayer(ss.p2);void p1.start();void p2.start();
+  const team={name:'Snorlax',species:'Snorlax',moves:['Splash','Splash','Splash','Splash'],ability:'Immunity',level:50};
+  const foe={name:'Blissey',species:'Blissey',moves:['Splash','Splash','Splash','Splash'],ability:'Natural Cure',level:50};
+  await ss.omniscient.write(`>start ${JSON.stringify({formatid:'gen9customgame',seed:[8,7,6,5],kojiRules:{enabledMechanics:['dynamax'],maxUses:1}})}\n>player p1 ${JSON.stringify({name:'p1',team:Teams.pack([team])})}\n>player p2 ${JSON.stringify({name:'p2',team:Teams.pack([foe])})}`);
+  await new Promise(resolve=>setTimeout(resolve,250));return requests;
+ }
+ const durationRequests=await runDynamaxDuration();
+ assert.ok(durationRequests.length>=4,`Dynamax test should reach turn 4; got ${durationRequests.length} requests`);
+ for(const request of durationRequests.slice(1,3)){
+  assert.ok(request.active?.maxMoves?.maxMoves?.length,`Dynamax max moves should stay available during turn ${request.turn}`);
+  assert.equal(request.active?.kojiMaxMode,'normal','Dynamax mode should remain the selected normal mode');
+ }
+ assert.equal(durationRequests[3].active?.maxMoves,undefined,'Max move list should disappear after the three-turn Dynamax expires');
+
  const locked=await run('mega','Charizardite X');
  assert.equal(locked.secondRequest?.canMegaEvo,undefined,'used Pokemon cannot Mega again');
  assert.equal(locked.secondRequest?.canDynamax,undefined,'used Pokemon cannot Dynamax after Mega');
  assert.equal(locked.secondRequest?.canTerastallize,undefined,'used Pokemon cannot Tera after Mega');
  assert.equal(locked.secondRequest?.canZMove,undefined,'used Pokemon cannot Z after Mega');
- console.log(JSON.stringify({passed:true,engine:'koji-crossgen-v1',mechanics:cases.map(x=>x[0]),perPokemonLockVerified:true,stoneGateVerified:true,usageCapVerified:true}));
+ console.log(JSON.stringify({passed:true,engine:'koji-crossgen-v1',mechanics:cases.map(x=>x[0]),perPokemonLockVerified:true,stoneGateVerified:true,usageCapVerified:true,dynamaxThreeTurnDurationVerified:true}));
 })().catch(error=>{console.error(error);process.exitCode=1;});
 
 

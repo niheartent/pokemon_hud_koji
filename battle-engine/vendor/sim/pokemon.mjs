@@ -780,7 +780,8 @@ export class Pokemon {
         const result = { maxMoves: [] };
         let atLeastOne = false;
         const previousMaxMode = this.kojiMaxMode;
-        this.kojiMaxMode = 'normal';
+        const isActiveDynamax = Boolean(this.volatiles['dynamax']);
+        if (!isActiveDynamax) this.kojiMaxMode = 'normal';
         for (const moveSlot of this.moveSlots) {
             const move = this.battle.dex.moves.get(moveSlot.id);
             const maxMove = this.battle.actions.getMaxMove(move, this);
@@ -871,6 +872,10 @@ export class Pokemon {
                 data.canDynamax = true;
             if (data.canDynamax || this.volatiles['dynamax'])
                 data.maxMoves = this.getDynamaxRequest(true);
+            if (this.volatiles['dynamax']) {
+                data.kojiMaxMode = this.kojiMaxMode || 'normal';
+                data.kojiDynamaxTurns = this.volatiles['dynamax'].turns;
+            }
             if (this.canTerastallize && !this.kojiMechanicUsed && this.battle.kojiCanUse(this.side, 'terastal'))
                 data.canTerastallize = this.canTerastallize;
         }
