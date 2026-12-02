@@ -5,6 +5,7 @@ import {createMechanicState, normalizeCrossgenRules} from '../battle-engine/koji
 import moveNameMap from '../battle-engine/move-name-map.json';
 import pokemonNameMap from '../battle-engine/pokemon-name-map.json';
 import itemNameMap from '../battle-engine/item-name-map.json';
+import mechanicMoveMap from '../battle-engine/mechanic-move-map.json';
 
 const POLICY_VERSION='@pkmn/sim RandomPlayerAI 0.11.0';
 const BATTLE_SEED_TEXT='koji-demo-01';
@@ -33,10 +34,33 @@ const spriteUrl=(pokemon)=>`https://raw.githubusercontent.com/xianjiu0926/Pokemo
 const hashSeed=(text)=>{let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}let a=h>>>0;return [a&65535,(a>>>16)&65535,(a*2654435761)>>>16,(a*2246822519)>>>16];};
 const hpInfo=(condition,fallbackMax=1)=>{const match=String(condition||'').match(/(\d+)\/(\d+)/);if(!match)return {current:0,max:Math.max(1,Number(fallbackMax)||1),percent:0,fainted:/fnt/.test(condition||'')};const current=Number(match[1]),max=Math.max(1,Number(match[2]));return {current,max,percent:Math.max(0,Math.min(100,current/max*100)),fainted:/fnt/.test(condition||'')||current===0};};
 const moveEnglishName=(value)=>{const raw=String(value||'').trim();if(dex.moves.get(raw).exists)return dex.moves.get(raw).name;const canonical=moveNameMap.zhAlias[raw]||raw;return moveNameMap.zhToEn[canonical]||raw;};
-const moveDisplayName=(value)=>moveNameMap.enToZh[String(value||'').trim()]||String(value||'');
+const moveDisplayName=(value)=>{const raw=String(value||'').trim();const canonical=dex.moves.get(raw);return moveNameMap.enToZh[canonical.exists?canonical.name:raw]||raw;};
 const pokemonDisplayName=(value)=>pokemonNameMap.enToZh[String(value||'').trim().toLowerCase()]||String(value||'');
 const itemEnglishName=(value)=>{const raw=String(value||'').trim();if(!raw)return '';const canonical=dex.items.get(raw);if(canonical.exists)return canonical.name;const alias=itemNameMap.aliases[raw]||itemNameMap.aliases[raw.toLowerCase()];const english=alias&&itemNameMap.zhToEn[alias];if(english&&dex.items.get(english).exists)return dex.items.get(english).name;throw new Error(`携带道具无法识别：${raw}`);};
 const normalizedItemNames=Object.fromEntries(Object.entries(itemNameMap.enToZh).map(([id,name])=>[id.replace(/[^a-z0-9]/g,''),name]));
+const mechanicMapId=(value)=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function lookupMechanicMove({mechanic,baseMove,activePokemon,available}){
+  const baseId=mechanicMapId(baseMove);const speciesIdValue=mechanicMapId(activePokemon?.species);const itemId=mechanicMapId(activePokemon?.item);
+  if(mechanic==='zmove'){
+    const special=(mechanicMoveMap.specialZByItem[itemId]&&mechanicMoveMap.specialZByItem[itemId].baseMoveId===baseId)?mechanicMoveMap.specialZByItem[itemId]:null;
+    if(special)return {id:special.moveId,name:special.name,power:special.power||null,kind:'special-z'};
+    const requestMove=available?.canZMove?.[Number(activePokemon?.selectedMoveSlot||0)-1];
+    if(!requestMove)return null;
+    const baseData=dex.moves.get(baseMove);
+    if(baseData.category==='Status')return {id:requestMove.move,name:requestMove.move,power:null,kind:'z-status'};
+    const standard=mechanicMoveMap.zMovesByType[baseData.type];
+    return standard?{id:standard.id,name:standard.name,power:baseData.zMove?.basePower||null,kind:'z'}:{id:requestMove.move,name:requestMove.move,power:null,kind:'z'};
+  }
+  if(mechanic==='gigantamax'){
+    const gmax=mechanicMoveMap.gigantamaxBySpecies[speciesIdValue];
+    return gmax?{id:gmax.moveId,name:gmax.name,power:null,kind:'gmax'}:null;
+  }
+  if(mechanic==='dynamax'){
+    const max=mechanicMoveMap.maxMovesByBaseMove[baseId];
+    return max?{id:max.moveId,name:max.name,power:max.power,kind:'max'}:null;
+  }
+  return null;
+}
 const itemDisplayName=(value)=>{const raw=String(value||'').trim();if(!raw)return '';const id=raw.toLowerCase().replace(/[^a-z0-9]/g,'');return normalizedItemNames[id]||normalizedItemNames[`${id}held`]||normalizedItemNames[`${id}bag`]||itemNameMap.aliases[raw]||raw;};
 const displayPokemon=(teamPokemon)=>({name:teamPokemon.name||pokemonDisplayName(teamPokemon.species),species:teamPokemon.species,item:teamPokemon.item||'',ability:teamPokemon.ability||'',moves:[...(teamPokemon.moves||[])],teraType:teamPokemon.teraType||'',icon:teamPokemon.icon||slug(teamPokemon.species)});
 const INTENT_ALIASES={weather:'天气',weatherTeam:'天气',trickRoom:'空间',space:'空间',terrain:'场地',hazard:'撒钉',stall:'受队',offense:'进攻',balance:'平衡',pivot:'轮转'};
@@ -275,7 +299,7 @@ function renderCommand(controller){
   const available=request.active?.[0]||{};
   const moveSuffix=state.pendingMechanic?` ${state.pendingMechanic}`:'';
   const moveButtons=moves.map(move=>{
-    const data=dex.moves.get(move.id);const zMove=state.pendingMechanic==='zmove'?available.canZMove?.[move.slot-1]:null;const gmax=state.pendingMechanic==='gigantamax'?available.maxMoves?.gigantamax:null;const maxVariant=state.pendingMechanic==='dynamax'?available.maxMoves?.maxMoves?.[move.slot-1]?.move:'';const shownMove=zMove?.move||(gmax&&data.category!=='Status'?gmax:state.pendingMechanic==='dynamax'&&maxVariant?maxVariant:move.move);const shownData=dex.moves.get(shownMove);const power=shownData.basePower?`威力 ${shownData.basePower}`:'变化招式';const disabled=move.disabled?`disabled title="${escapeHtml(move.disabledSource||'当前不可用')}"`:'';
+    const data=dex.moves.get(move.id);const activeDetails=available.details||active?.details||'';const activeSpeciesName=String(activeDetails).split(',')[0];const activeTeamPokemon=controller.playerTeam.find(p=>p.species===activeSpeciesName||p.name===activeSpeciesName)||controller.playerTeam[0];const resolved=state.pendingMechanic?lookupMechanicMove({mechanic:state.pendingMechanic,baseMove:move.move,activePokemon:{...activeTeamPokemon,selectedMoveSlot:move.slot},available}):null;const zMove=state.pendingMechanic==='zmove'?available.canZMove?.[move.slot-1]:null;const gmax=state.pendingMechanic==='gigantamax'?available.maxMoves?.gigantamax:null;const maxVariant=state.pendingMechanic==='dynamax'?available.maxMoves?.maxMoves?.[move.slot-1]?.move:'';const shownMove=resolved?.id||zMove?.move||(gmax&&data.category!=='Status'?gmax:state.pendingMechanic==='dynamax'&&maxVariant?maxVariant:move.move);const shownData=dex.moves.get(shownMove);const power=resolved?.power?`威力 ${resolved.power}`:(shownData.basePower?`威力 ${shownData.basePower}`:'变化招式');const disabled=move.disabled?`disabled title="${escapeHtml(move.disabledSource||'当前不可用')}"`:'';
     const selected=state.pendingMechanic&&(!state.pendingMechanicSlot||state.pendingMechanicSlot===move.slot)?' selected-move':'';
     return `<button class="move-choice${selected}" data-command="move ${move.slot}${moveSuffix}" data-label="使用 ${escapeHtml(moveDisplayName(shownMove))}${state.pendingMechanic?` · ${escapeHtml(mechanicLabel(state.pendingMechanic))}`:''}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(moveDisplayName(shownMove))}</b><small>${escapeHtml(shownData.type)} · ${escapeHtml(shownData.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>`;
   }).join('');

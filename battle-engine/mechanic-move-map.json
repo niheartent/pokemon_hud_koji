@@ -1,0 +1,4958 @@
+{
+  "source": "@pkmn/sim bundled Dex",
+  "engineVersion": "0.11.0",
+  "generatedAt": "2026-12-02T14:09:46.657Z",
+  "maxMovesByType": {
+    "Flying": {
+      "id": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲"
+    },
+    "Dark": {
+      "id": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸"
+    },
+    "Fire": {
+      "id": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆"
+    },
+    "Bug": {
+      "id": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊"
+    },
+    "Water": {
+      "id": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流"
+    },
+    "Normal": {
+      "id": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击"
+    },
+    "Ice": {
+      "id": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰"
+    },
+    "Fighting": {
+      "id": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗"
+    },
+    "Electric": {
+      "id": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电"
+    },
+    "Psychic": {
+      "id": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能"
+    },
+    "Poison": {
+      "id": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒"
+    },
+    "Grass": {
+      "id": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原"
+    },
+    "Ghost": {
+      "id": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂"
+    },
+    "Ground": {
+      "id": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地"
+    },
+    "Rock": {
+      "id": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石"
+    },
+    "Fairy": {
+      "id": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精"
+    },
+    "Steel": {
+      "id": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁"
+    },
+    "Dragon": {
+      "id": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑"
+    }
+  },
+  "zMovesByType": {
+    "Bug": {
+      "id": "savagespinout",
+      "name": "Savage Spin-Out",
+      "nameZh": "绝对捕食回旋斩",
+      "itemId": "buginiumz"
+    },
+    "Dark": {
+      "id": "blackholeeclipse",
+      "name": "Black Hole Eclipse",
+      "nameZh": "黑洞吞噬万物灭",
+      "itemId": "darkiniumz"
+    },
+    "Dragon": {
+      "id": "devastatingdrake",
+      "name": "Devastating Drake",
+      "nameZh": "究极巨龙震天地",
+      "itemId": "dragoniumz"
+    },
+    "Electric": {
+      "id": "gigavolthavoc",
+      "name": "Gigavolt Havoc",
+      "nameZh": "终极伏特狂雷闪",
+      "itemId": "electriumz"
+    },
+    "Fairy": {
+      "id": "twinkletackle",
+      "name": "Twinkle Tackle",
+      "nameZh": "可爱星星飞天撞",
+      "itemId": "fairiumz"
+    },
+    "Fighting": {
+      "id": "alloutpummeling",
+      "name": "All-Out Pummeling",
+      "nameZh": "全力无双激烈拳",
+      "itemId": "fightiniumz"
+    },
+    "Fire": {
+      "id": "infernooverdrive",
+      "name": "Inferno Overdrive",
+      "nameZh": "超强极限爆焰弹",
+      "itemId": "firiumz"
+    },
+    "Flying": {
+      "id": "supersonicskystrike",
+      "name": "Supersonic Skystrike",
+      "nameZh": "极速俯冲轰烈撞",
+      "itemId": "flyiniumz"
+    },
+    "Ghost": {
+      "id": "neverendingnightmare",
+      "name": "Never-Ending Nightmare",
+      "nameZh": "无尽暗夜之诱惑",
+      "itemId": "ghostiumz"
+    },
+    "Grass": {
+      "id": "bloomdoom",
+      "name": "Bloom Doom",
+      "nameZh": "绚烂缤纷花怒放",
+      "itemId": "grassiumz"
+    },
+    "Ground": {
+      "id": "tectonicrage",
+      "name": "Tectonic Rage",
+      "nameZh": "地隆啸天大终结",
+      "itemId": "groundiumz"
+    },
+    "Ice": {
+      "id": "subzeroslammer",
+      "name": "Subzero Slammer",
+      "nameZh": "激狂大地万里冰",
+      "itemId": "iciumz"
+    },
+    "Normal": {
+      "id": "breakneckblitz",
+      "name": "Breakneck Blitz",
+      "nameZh": "究极无敌大冲撞",
+      "itemId": "normaliumz"
+    },
+    "Poison": {
+      "id": "aciddownpour",
+      "name": "Acid Downpour",
+      "nameZh": "强酸剧毒灭绝雨",
+      "itemId": "poisoniumz"
+    },
+    "Psychic": {
+      "id": "shatteredpsyche",
+      "name": "Shattered Psyche",
+      "nameZh": "至高精神破坏波",
+      "itemId": "psychiumz"
+    },
+    "Rock": {
+      "id": "continentalcrush",
+      "name": "Continental Crush",
+      "nameZh": "毁天灭地巨岩坠",
+      "itemId": "rockiumz"
+    },
+    "Steel": {
+      "id": "corkscrewcrash",
+      "name": "Corkscrew Crash",
+      "nameZh": "超绝螺旋连击",
+      "itemId": "steeliumz"
+    },
+    "Water": {
+      "id": "hydrovortex",
+      "name": "Hydro Vortex",
+      "nameZh": "超级水流大漩涡",
+      "itemId": "wateriumz"
+    }
+  },
+  "maxMovesByBaseMove": {
+    "10000000voltthunderbolt": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 1
+    },
+    "absorb": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 90
+    },
+    "accelerock": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 90
+    },
+    "acid": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 70
+    },
+    "aciddownpour": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 1
+    },
+    "acidspray": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 70
+    },
+    "acrobatics": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 110
+    },
+    "aerialace": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 110
+    },
+    "aeroblast": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 130
+    },
+    "aircutter": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 110
+    },
+    "airslash": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 130
+    },
+    "alloutpummeling": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 1
+    },
+    "alluringvoice": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 130
+    },
+    "anchorshot": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "ancientpower": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 110
+    },
+    "appleacid": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "aquacutter": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 120
+    },
+    "aquajet": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 90
+    },
+    "aquastep": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "aquatail": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "armorcannon": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 140
+    },
+    "armthrust": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 70
+    },
+    "assurance": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 110
+    },
+    "astonish": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 90
+    },
+    "astralbarrage": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 140
+    },
+    "attackorder": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 130
+    },
+    "aurasphere": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "aurawheel": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 140
+    },
+    "aurorabeam": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 120
+    },
+    "avalanche": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 110
+    },
+    "axekick": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 95
+    },
+    "baddybad": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "barbbarrage": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 80
+    },
+    "barrage": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "beakblast": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 130
+    },
+    "beatup": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 100
+    },
+    "behemothbash": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "behemothblade": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "belch": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 95
+    },
+    "bide": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "bind": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "bite": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 110
+    },
+    "bitterblade": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "bittermalice": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 130
+    },
+    "blackholeeclipse": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 1
+    },
+    "blastburn": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 150
+    },
+    "blazekick": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "blazingtorque": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "bleakwindstorm": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 130
+    },
+    "blizzard": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 140
+    },
+    "bloodmoon": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "bloomdoom": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 1
+    },
+    "blueflare": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 140
+    },
+    "bodypress": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "bodyslam": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "boltbeak": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "boltstrike": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 140
+    },
+    "boneclub": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 120
+    },
+    "bonemerang": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "bonerush": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "boomburst": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "bounce": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 130
+    },
+    "bouncybubble": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 110
+    },
+    "branchpoke": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 90
+    },
+    "bravebird": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 140
+    },
+    "breakingswipe": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 110
+    },
+    "breakneckblitz": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 1
+    },
+    "brickbreak": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "brine": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 120
+    },
+    "brutalswing": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 110
+    },
+    "bubble": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 90
+    },
+    "bubblebeam": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 120
+    },
+    "bugbite": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 110
+    },
+    "bugbuzz": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 130
+    },
+    "bulldoze": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 110
+    },
+    "bulletpunch": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 90
+    },
+    "bulletseed": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "burningjealousy": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 120
+    },
+    "burnup": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 140
+    },
+    "buzzybuzz": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 110
+    },
+    "catastropika": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 1
+    },
+    "ceaselessedge": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 120
+    },
+    "chargebeam": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 100
+    },
+    "chatter": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 120
+    },
+    "chillingwater": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 100
+    },
+    "chipaway": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "chloroblast": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 150
+    },
+    "circlethrow": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 80
+    },
+    "clamp": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 90
+    },
+    "clangingscales": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 140
+    },
+    "clangoroussoulblaze": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 1
+    },
+    "clearsmog": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 75
+    },
+    "closecombat": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 95
+    },
+    "collisioncourse": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "combattorque": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "cometpunch": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "comeuppance": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 100
+    },
+    "confusion": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 100
+    },
+    "constrict": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "continentalcrush": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 1
+    },
+    "coreenforcer": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "corkscrewcrash": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 1
+    },
+    "counter": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 75
+    },
+    "covet": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 110
+    },
+    "crabhammer": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "crosschop": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "crosspoison": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 85
+    },
+    "crunch": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "crushclaw": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "crushgrip": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "cut": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "darkestlariat": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "darkpulse": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "dazzlinggleam": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 130
+    },
+    "devastatingdrake": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 1
+    },
+    "diamondstorm": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 130
+    },
+    "dig": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "direclaw": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 90
+    },
+    "disarmingvoice": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 90
+    },
+    "discharge": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "dive": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "dizzypunch": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "doomdesire": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 140
+    },
+    "doubleedge": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "doublehit": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "doubleironbash": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 140
+    },
+    "doublekick": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 80
+    },
+    "doubleshock": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 140
+    },
+    "doubleslap": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "dracometeor": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 140
+    },
+    "dragonascent": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 140
+    },
+    "dragonbreath": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 110
+    },
+    "dragonclaw": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "dragondarts": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "dragonenergy": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 150
+    },
+    "dragonhammer": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "dragonpulse": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "dragonrage": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 100
+    },
+    "dragonrush": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "dragontail": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 110
+    },
+    "drainingkiss": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 100
+    },
+    "drainpunch": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "dreameater": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "drillpeck": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 130
+    },
+    "drillrun": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "drumbeating": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "dualchop": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "dualwingbeat": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 130
+    },
+    "dynamaxcannon": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "dynamicpunch": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "earthpower": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "earthquake": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "echoedvoice": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "eeriespell": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "eggbomb": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "electroball": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "electrodrift": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "electroshot": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 140
+    },
+    "electroweb": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 110
+    },
+    "ember": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 90
+    },
+    "endeavor": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "energyball": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "eruption": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 150
+    },
+    "esperwing": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "eternabeam": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 150
+    },
+    "expandingforce": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "explosion": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 150
+    },
+    "extrasensory": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "extremespeed": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "facade": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "fairywind": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 90
+    },
+    "fakeout": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "falsesurrender": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "falseswipe": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "feint": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "feintattack": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 110
+    },
+    "fellstinger": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 100
+    },
+    "ficklebeam": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "fierydance": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "fierywrath": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "finalgambit": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 100
+    },
+    "fireblast": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 140
+    },
+    "firefang": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 120
+    },
+    "firelash": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "firepledge": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "firepunch": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "firespin": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 90
+    },
+    "firstimpression": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 130
+    },
+    "fishiousrend": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "fissure": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "flail": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "flameburst": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 120
+    },
+    "flamecharge": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 100
+    },
+    "flamethrower": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "flamewheel": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 110
+    },
+    "flareblitz": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 140
+    },
+    "flashcannon": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "fleurcannon": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 140
+    },
+    "fling": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 100
+    },
+    "flipturn": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 110
+    },
+    "floatyfall": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 130
+    },
+    "flowertrick": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 120
+    },
+    "fly": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 130
+    },
+    "flyingpress": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "focusblast": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 95
+    },
+    "focuspunch": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 100
+    },
+    "forcepalm": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 80
+    },
+    "foulplay": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "freezedry": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 120
+    },
+    "freezeshock": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 140
+    },
+    "freezingglare": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "freezyfrost": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 130
+    },
+    "frenzyplant": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 150
+    },
+    "frostbreath": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 110
+    },
+    "frustration": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "furyattack": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "furycutter": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 90
+    },
+    "furyswipes": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "fusionbolt": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "fusionflare": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "futuresight": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 140
+    },
+    "geargrind": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "genesissupernova": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 1
+    },
+    "gigadrain": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "gigaimpact": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 150
+    },
+    "gigatonhammer": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 150
+    },
+    "gigavolthavoc": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 1
+    },
+    "glaciallance": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 140
+    },
+    "glaciate": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 120
+    },
+    "glaiverush": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 140
+    },
+    "glitzyglow": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "gmaxbefuddle": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 1
+    },
+    "gmaxcannonade": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 1
+    },
+    "gmaxcentiferno": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 1
+    },
+    "gmaxchistrike": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 1
+    },
+    "gmaxcuddle": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 1
+    },
+    "gmaxdepletion": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 1
+    },
+    "gmaxdrumsolo": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 1
+    },
+    "gmaxfinale": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 1
+    },
+    "gmaxfireball": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 1
+    },
+    "gmaxfoamburst": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 1
+    },
+    "gmaxgoldrush": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 1
+    },
+    "gmaxgravitas": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 1
+    },
+    "gmaxhydrosnipe": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 1
+    },
+    "gmaxmalodor": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 1
+    },
+    "gmaxmeltdown": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 1
+    },
+    "gmaxoneblow": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 1
+    },
+    "gmaxrapidflow": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 1
+    },
+    "gmaxreplenish": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 1
+    },
+    "gmaxresonance": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 1
+    },
+    "gmaxsandblast": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 1
+    },
+    "gmaxsmite": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 1
+    },
+    "gmaxsnooze": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 1
+    },
+    "gmaxsteelsurge": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 1
+    },
+    "gmaxstonesurge": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 1
+    },
+    "gmaxstunshock": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 1
+    },
+    "gmaxsweetness": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 1
+    },
+    "gmaxtartness": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 1
+    },
+    "gmaxterror": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 1
+    },
+    "gmaxvinelash": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 1
+    },
+    "gmaxvolcalith": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 1
+    },
+    "gmaxvoltcrash": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 1
+    },
+    "gmaxwildfire": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 1
+    },
+    "gmaxwindrage": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 1
+    },
+    "grassknot": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "grasspledge": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "grassyglide": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 110
+    },
+    "gravapple": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "guardianofalola": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 1
+    },
+    "guillotine": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "gunkshot": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 95
+    },
+    "gust": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 90
+    },
+    "gyroball": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "hammerarm": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "hardpress": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 100
+    },
+    "headbutt": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "headcharge": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "headlongrush": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 140
+    },
+    "headsmash": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 150
+    },
+    "heartstamp": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 110
+    },
+    "heatcrash": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "heatwave": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "heavyslam": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "hex": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 120
+    },
+    "hiddenpower": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 110
+    },
+    "highhorsepower": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "highjumpkick": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 95
+    },
+    "holdback": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "hornattack": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "horndrill": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "hornleech": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "hurricane": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 140
+    },
+    "hydrocannon": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 150
+    },
+    "hydropump": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 140
+    },
+    "hydrosteam": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "hydrovortex": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 1
+    },
+    "hyperbeam": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 150
+    },
+    "hyperdrill": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "hyperfang": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "hyperspacefury": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "hyperspacehole": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "hypervoice": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "iceball": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 90
+    },
+    "icebeam": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 130
+    },
+    "iceburn": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 140
+    },
+    "icefang": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 120
+    },
+    "icehammer": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 130
+    },
+    "icepunch": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 130
+    },
+    "iceshard": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 90
+    },
+    "icespinner": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 130
+    },
+    "iciclecrash": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 130
+    },
+    "iciclespear": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 130
+    },
+    "icywind": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 110
+    },
+    "incinerate": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 110
+    },
+    "infernalparade": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 110
+    },
+    "inferno": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "infernooverdrive": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 1
+    },
+    "infestation": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 90
+    },
+    "ironhead": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "irontail": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "ivycudgel": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "jawlock": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "jetpunch": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 110
+    },
+    "judgment": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "jumpkick": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "karatechop": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 75
+    },
+    "knockoff": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 120
+    },
+    "kowtowcleave": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "landswrath": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "lashout": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "lastresort": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "lastrespects": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 100
+    },
+    "lavaplume": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "leafage": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 90
+    },
+    "leafblade": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "leafstorm": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 140
+    },
+    "leaftornado": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 120
+    },
+    "leechlife": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 130
+    },
+    "letssnuggleforever": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 1
+    },
+    "lick": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 90
+    },
+    "lightofruin": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 140
+    },
+    "lightthatburnsthesky": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 1
+    },
+    "liquidation": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "lowkick": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 100
+    },
+    "lowsweep": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 85
+    },
+    "luminacrash": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "lunge": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 130
+    },
+    "lusterpurge": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "machpunch": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 70
+    },
+    "magicalleaf": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 110
+    },
+    "magicaltorque": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 130
+    },
+    "magmastorm": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "magnetbomb": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 110
+    },
+    "magnitude": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 140
+    },
+    "makeitrain": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 140
+    },
+    "maliciousmoonsault": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 1
+    },
+    "malignantchain": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 90
+    },
+    "matchagotcha": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "maxairstream": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 1
+    },
+    "maxdarkness": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 1
+    },
+    "maxflare": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 1
+    },
+    "maxflutterby": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 1
+    },
+    "maxgeyser": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 1
+    },
+    "maxhailstorm": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 1
+    },
+    "maxknuckle": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 1
+    },
+    "maxlightning": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 1
+    },
+    "maxmindstorm": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 1
+    },
+    "maxooze": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 1
+    },
+    "maxovergrowth": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 1
+    },
+    "maxphantasm": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 1
+    },
+    "maxquake": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 1
+    },
+    "maxrockfall": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 1
+    },
+    "maxstarfall": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 1
+    },
+    "maxsteelspike": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 1
+    },
+    "maxstrike": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 1
+    },
+    "maxwyrmwind": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 1
+    },
+    "megadrain": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 90
+    },
+    "megahorn": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 140
+    },
+    "megakick": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "megapunch": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "menacingmoonrazemaelstrom": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 1
+    },
+    "metalburst": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 100
+    },
+    "metalclaw": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 100
+    },
+    "meteorassault": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 100
+    },
+    "meteorbeam": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 140
+    },
+    "meteormash": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "mightycleave": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 130
+    },
+    "mindblown": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 150
+    },
+    "mirrorcoat": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 100
+    },
+    "mirrorshot": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 120
+    },
+    "mistball": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "mistyexplosion": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 130
+    },
+    "moonblast": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 130
+    },
+    "moongeistbeam": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 130
+    },
+    "mortalspin": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 70
+    },
+    "mountaingale": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 130
+    },
+    "mudbomb": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 120
+    },
+    "muddywater": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "mudshot": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 110
+    },
+    "mudslap": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 90
+    },
+    "multiattack": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 95
+    },
+    "mysticalfire": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "mysticalpower": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 120
+    },
+    "naturalgift": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "naturesmadness": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 100
+    },
+    "needlearm": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 110
+    },
+    "neverendingnightmare": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 1
+    },
+    "nightdaze": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "nightshade": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 100
+    },
+    "nightslash": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 120
+    },
+    "nihillight": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "noxioustorque": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 90
+    },
+    "nuzzle": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 90
+    },
+    "oblivionwing": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 130
+    },
+    "oceanicoperetta": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 1
+    },
+    "octazooka": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 120
+    },
+    "ominouswind": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 110
+    },
+    "orderup": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "originpulse": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 140
+    },
+    "outrage": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 140
+    },
+    "overdrive": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "overheat": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 140
+    },
+    "paraboliccharge": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 120
+    },
+    "payback": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 100
+    },
+    "payday": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "peck": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 90
+    },
+    "petalblizzard": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "petaldance": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 140
+    },
+    "phantomforce": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 130
+    },
+    "photongeyser": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "pikapapow": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 100
+    },
+    "pinmissile": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 130
+    },
+    "plasmafists": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "playrough": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 130
+    },
+    "pluck": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 110
+    },
+    "poisonfang": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 75
+    },
+    "poisonjab": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 90
+    },
+    "poisonsting": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 70
+    },
+    "poisontail": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 75
+    },
+    "pollenpuff": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 130
+    },
+    "poltergeist": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 140
+    },
+    "populationbomb": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "pounce": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 100
+    },
+    "pound": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "powdersnow": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 90
+    },
+    "powergem": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 130
+    },
+    "powertrip": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "poweruppunch": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 70
+    },
+    "powerwhip": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 140
+    },
+    "precipiceblades": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 140
+    },
+    "present": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "prismaticlaser": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 150
+    },
+    "psybeam": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 120
+    },
+    "psyblade": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "psychic": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "psychicfangs": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "psychicnoise": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "psychoboost": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 140
+    },
+    "psychocut": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 120
+    },
+    "psyshieldbash": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 120
+    },
+    "psyshock": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "psystrike": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "psywave": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 100
+    },
+    "pulverizingpancake": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 1
+    },
+    "punishment": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "pursuit": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 90
+    },
+    "pyroball": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 140
+    },
+    "quickattack": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "rage": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "ragefist": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 100
+    },
+    "ragingbull": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "ragingfury": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 140
+    },
+    "rapidspin": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "razorleaf": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 110
+    },
+    "razorshell": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "razorwind": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "relicsong": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "retaliate": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "return": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "revelationdance": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "revenge": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 80
+    },
+    "reversal": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 100
+    },
+    "risingvoltage": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 140
+    },
+    "roaroftime": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 150
+    },
+    "rockblast": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 130
+    },
+    "rockclimb": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "rockslide": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 130
+    },
+    "rocksmash": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 70
+    },
+    "rockthrow": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 100
+    },
+    "rocktomb": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 110
+    },
+    "rockwrecker": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 150
+    },
+    "rollingkick": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 80
+    },
+    "rollout": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 90
+    },
+    "round": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 110
+    },
+    "ruination": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 100
+    },
+    "sacredfire": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "sacredsword": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "saltcure": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 90
+    },
+    "sandsearstorm": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "sandtomb": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 90
+    },
+    "sappyseed": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "savagespinout": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 1
+    },
+    "scald": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "scaleshot": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "scorchingsands": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 120
+    },
+    "scratch": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "searingshot": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "searingsunrazesmash": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 1
+    },
+    "secretpower": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "secretsword": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "seedbomb": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 130
+    },
+    "seedflare": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 140
+    },
+    "seismictoss": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 75
+    },
+    "selfdestruct": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 150
+    },
+    "shadowball": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 130
+    },
+    "shadowbone": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 130
+    },
+    "shadowclaw": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 120
+    },
+    "shadowforce": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 140
+    },
+    "shadowpunch": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 110
+    },
+    "shadowsneak": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 90
+    },
+    "shatteredpsyche": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 1
+    },
+    "sheercold": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 130
+    },
+    "shellsidearm": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 90
+    },
+    "shelltrap": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 150
+    },
+    "shockwave": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 110
+    },
+    "signalbeam": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 130
+    },
+    "silverwind": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 110
+    },
+    "sinisterarrowraid": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 1
+    },
+    "sizzlyslide": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 110
+    },
+    "skittersmack": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 120
+    },
+    "skullbash": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "skyattack": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 140
+    },
+    "skydrop": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 110
+    },
+    "skyuppercut": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "slam": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "slash": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "sludge": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 85
+    },
+    "sludgebomb": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 90
+    },
+    "sludgewave": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 90
+    },
+    "smackdown": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 100
+    },
+    "smartstrike": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 120
+    },
+    "smellingsalts": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "smog": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 70
+    },
+    "snaptrap": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 90
+    },
+    "snarl": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 110
+    },
+    "snipeshot": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "snore": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "solarbeam": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 140
+    },
+    "solarblade": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 140
+    },
+    "sonicboom": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "soulstealing7starstrike": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 1
+    },
+    "spacialrend": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 130
+    },
+    "spark": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 120
+    },
+    "sparklingaria": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "sparklyswirl": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 140
+    },
+    "spectralthief": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 130
+    },
+    "spikecannon": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "spinout": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "spiritbreak": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 130
+    },
+    "spiritshackle": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 130
+    },
+    "spitup": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "splinteredstormshards": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 1
+    },
+    "splishysplash": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "springtidestorm": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 130
+    },
+    "steameruption": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 140
+    },
+    "steamroller": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 120
+    },
+    "steelbeam": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 140
+    },
+    "steelroller": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 140
+    },
+    "steelwing": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 120
+    },
+    "stokedsparksurfer": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 1
+    },
+    "stomp": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 120
+    },
+    "stompingtantrum": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "stoneaxe": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 120
+    },
+    "stoneedge": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 130
+    },
+    "storedpower": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "stormthrow": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 80
+    },
+    "strangesteam": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 130
+    },
+    "strength": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "strugglebug": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 100
+    },
+    "submission": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "subzeroslammer": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 1
+    },
+    "suckerpunch": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 120
+    },
+    "sunsteelstrike": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 130
+    },
+    "supercellslam": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "superfang": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "superpower": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 95
+    },
+    "supersonicskystrike": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 1
+    },
+    "surf": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "surgingstrikes": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "swift": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 110
+    },
+    "synchronoise": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 140
+    },
+    "syrupbomb": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 110
+    },
+    "tachyoncutter": {
+      "moveId": "maxsteelspike",
+      "name": "Max Steelspike",
+      "nameZh": "极巨钢铁",
+      "power": 140
+    },
+    "tackle": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "tailslap": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "takedown": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "technoblast": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "tectonicrage": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 1
+    },
+    "temperflare": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "terablast": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "terastarstorm": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "terrainpulse": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "thief": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 110
+    },
+    "thousandarrows": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "thousandwaves": {
+      "moveId": "maxquake",
+      "name": "Max Quake",
+      "nameZh": "极巨大地",
+      "power": 130
+    },
+    "thrash": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "throatchop": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "thunder": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 140
+    },
+    "thunderbolt": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "thundercage": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "thunderclap": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 120
+    },
+    "thunderfang": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 120
+    },
+    "thunderouskick": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "thunderpunch": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "thundershock": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 90
+    },
+    "torchsong": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    },
+    "trailblaze": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 100
+    },
+    "triattack": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "triplearrows": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 90
+    },
+    "tripleaxel": {
+      "moveId": "maxhailstorm",
+      "name": "Max Hailstorm",
+      "nameZh": "极巨寒冰",
+      "power": 140
+    },
+    "tripledive": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 90
+    },
+    "triplekick": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 80
+    },
+    "tropkick": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 120
+    },
+    "trumpcard": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "twinbeam": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 90
+    },
+    "twineedle": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 100
+    },
+    "twinkletackle": {
+      "moveId": "maxstarfall",
+      "name": "Max Starfall",
+      "nameZh": "极巨妖精",
+      "power": 1
+    },
+    "twister": {
+      "moveId": "maxwyrmwind",
+      "name": "Max Wyrmwind",
+      "nameZh": "极巨龙骑",
+      "power": 90
+    },
+    "upperhand": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 85
+    },
+    "uproar": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "uturn": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 120
+    },
+    "vacuumwave": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 70
+    },
+    "vcreate": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 150
+    },
+    "veeveevolley": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 100
+    },
+    "venoshock": {
+      "moveId": "maxooze",
+      "name": "Max Ooze",
+      "nameZh": "极巨酸毒",
+      "power": 85
+    },
+    "vinewhip": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 100
+    },
+    "visegrip": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 110
+    },
+    "vitalthrow": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 85
+    },
+    "voltswitch": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 120
+    },
+    "volttackle": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 140
+    },
+    "wakeupslap": {
+      "moveId": "maxknuckle",
+      "name": "Max Knuckle",
+      "nameZh": "极巨拳斗",
+      "power": 85
+    },
+    "waterfall": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "watergun": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 90
+    },
+    "waterpledge": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 130
+    },
+    "waterpulse": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 110
+    },
+    "watershuriken": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 90
+    },
+    "waterspout": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 150
+    },
+    "wavecrash": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 140
+    },
+    "weatherball": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 130
+    },
+    "whirlpool": {
+      "moveId": "maxgeyser",
+      "name": "Max Geyser",
+      "nameZh": "极巨水流",
+      "power": 90
+    },
+    "wickedblow": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "wickedtorque": {
+      "moveId": "maxdarkness",
+      "name": "Max Darkness",
+      "nameZh": "极巨恶霸",
+      "power": 130
+    },
+    "wildboltstorm": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "wildcharge": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "wingattack": {
+      "moveId": "maxairstream",
+      "name": "Max Airstream",
+      "nameZh": "极巨飞冲",
+      "power": 110
+    },
+    "woodhammer": {
+      "moveId": "maxovergrowth",
+      "name": "Max Overgrowth",
+      "nameZh": "极巨草原",
+      "power": 140
+    },
+    "wrap": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 90
+    },
+    "wringout": {
+      "moveId": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击",
+      "power": 140
+    },
+    "xscissor": {
+      "moveId": "maxflutterby",
+      "name": "Max Flutterby",
+      "nameZh": "极巨虫蛊",
+      "power": 130
+    },
+    "zapcannon": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 140
+    },
+    "zenheadbutt": {
+      "moveId": "maxmindstorm",
+      "name": "Max Mindstorm",
+      "nameZh": "极巨超能",
+      "power": 130
+    },
+    "zingzap": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "zippyzap": {
+      "moveId": "maxlightning",
+      "name": "Max Lightning",
+      "nameZh": "极巨闪电",
+      "power": 130
+    },
+    "paleowave": {
+      "moveId": "maxrockfall",
+      "name": "Max Rockfall",
+      "nameZh": "极巨岩石",
+      "power": 130
+    },
+    "shadowstrike": {
+      "moveId": "maxphantasm",
+      "name": "Max Phantasm",
+      "nameZh": "极巨幽魂",
+      "power": 130
+    },
+    "polarflare": {
+      "moveId": "maxflare",
+      "name": "Max Flare",
+      "nameZh": "极巨火爆",
+      "power": 130
+    }
+  },
+  "specialZByItem": {
+    "aloraichiumz": {
+      "itemId": "aloraichiumz",
+      "itemName": "Aloraichium Z",
+      "baseMoveId": "thunderbolt",
+      "baseMoveName": "Thunderbolt",
+      "baseMoveNameZh": "十万伏特",
+      "moveId": "stokedsparksurfer",
+      "name": "Stoked Sparksurfer",
+      "nameZh": "驾雷驭电戏冲浪",
+      "power": 175,
+      "category": "Special",
+      "itemUsers": [
+        "Raichu-Alola"
+      ]
+    },
+    "decidiumz": {
+      "itemId": "decidiumz",
+      "itemName": "Decidium Z",
+      "baseMoveId": "spiritshackle",
+      "baseMoveName": "Spirit Shackle",
+      "baseMoveNameZh": "缝影",
+      "moveId": "sinisterarrowraid",
+      "name": "Sinister Arrow Raid",
+      "nameZh": "遮天蔽日暗影箭",
+      "power": 180,
+      "category": "Physical",
+      "itemUsers": [
+        "Decidueye"
+      ]
+    },
+    "eeviumz": {
+      "itemId": "eeviumz",
+      "itemName": "Eevium Z",
+      "baseMoveId": "lastresort",
+      "baseMoveName": "Last Resort",
+      "baseMoveNameZh": "珍藏",
+      "moveId": "extremeevoboost",
+      "name": "Extreme Evoboost",
+      "nameZh": "九彩升华齐聚顶",
+      "power": null,
+      "category": "Status",
+      "itemUsers": [
+        "Eevee"
+      ]
+    },
+    "inciniumz": {
+      "itemId": "inciniumz",
+      "itemName": "Incinium Z",
+      "baseMoveId": "darkestlariat",
+      "baseMoveName": "Darkest Lariat",
+      "baseMoveNameZh": "ＤＤ金勾臂",
+      "moveId": "maliciousmoonsault",
+      "name": "Malicious Moonsault",
+      "nameZh": "极恶飞跃粉碎击",
+      "power": 180,
+      "category": "Physical",
+      "itemUsers": [
+        "Incineroar"
+      ]
+    },
+    "kommoniumz": {
+      "itemId": "kommoniumz",
+      "itemName": "Kommonium Z",
+      "baseMoveId": "clangingscales",
+      "baseMoveName": "Clanging Scales",
+      "baseMoveNameZh": "鳞片噪音",
+      "moveId": "clangoroussoulblaze",
+      "name": "Clangorous Soulblaze",
+      "nameZh": "炽魂热舞烈音爆",
+      "power": 185,
+      "category": "Special",
+      "itemUsers": [
+        "Kommo-o",
+        "Kommo-o-Totem"
+      ]
+    },
+    "lunaliumz": {
+      "itemId": "lunaliumz",
+      "itemName": "Lunalium Z",
+      "baseMoveId": "moongeistbeam",
+      "baseMoveName": "Moongeist Beam",
+      "baseMoveNameZh": "暗影之光",
+      "moveId": "menacingmoonrazemaelstrom",
+      "name": "Menacing Moonraze Maelstrom",
+      "nameZh": "月华飞溅落灵霄",
+      "power": 200,
+      "category": "Special",
+      "itemUsers": [
+        "Lunala",
+        "Necrozma-Dawn-Wings"
+      ]
+    },
+    "lycaniumz": {
+      "itemId": "lycaniumz",
+      "itemName": "Lycanium Z",
+      "baseMoveId": "stoneedge",
+      "baseMoveName": "Stone Edge",
+      "baseMoveNameZh": "尖石攻击",
+      "moveId": "splinteredstormshards",
+      "name": "Splintered Stormshards",
+      "nameZh": "狼啸石牙飓风暴",
+      "power": 190,
+      "category": "Physical",
+      "itemUsers": [
+        "Lycanroc",
+        "Lycanroc-Midnight",
+        "Lycanroc-Dusk"
+      ]
+    },
+    "marshadiumz": {
+      "itemId": "marshadiumz",
+      "itemName": "Marshadium Z",
+      "baseMoveId": "spectralthief",
+      "baseMoveName": "Spectral Thief",
+      "baseMoveNameZh": "暗影偷盗",
+      "moveId": "soulstealing7starstrike",
+      "name": "Soul-Stealing 7-Star Strike",
+      "nameZh": "七星夺魂腿",
+      "power": 195,
+      "category": "Physical",
+      "itemUsers": [
+        "Marshadow"
+      ]
+    },
+    "mewniumz": {
+      "itemId": "mewniumz",
+      "itemName": "Mewnium Z",
+      "baseMoveId": "psychic",
+      "baseMoveName": "Psychic",
+      "baseMoveNameZh": "精神强念",
+      "moveId": "genesissupernova",
+      "name": "Genesis Supernova",
+      "nameZh": "起源超新星大爆炸",
+      "power": 185,
+      "category": "Special",
+      "itemUsers": [
+        "Mew"
+      ]
+    },
+    "mimikiumz": {
+      "itemId": "mimikiumz",
+      "itemName": "Mimikium Z",
+      "baseMoveId": "playrough",
+      "baseMoveName": "Play Rough",
+      "baseMoveNameZh": "嬉闹",
+      "moveId": "letssnuggleforever",
+      "name": "Let's Snuggle Forever",
+      "nameZh": "亲密无间大乱揍",
+      "power": 190,
+      "category": "Physical",
+      "itemUsers": [
+        "Mimikyu",
+        "Mimikyu-Busted",
+        "Mimikyu-Totem",
+        "Mimikyu-Busted-Totem"
+      ]
+    },
+    "pikaniumz": {
+      "itemId": "pikaniumz",
+      "itemName": "Pikanium Z",
+      "baseMoveId": "volttackle",
+      "baseMoveName": "Volt Tackle",
+      "baseMoveNameZh": "伏特攻击",
+      "moveId": "catastropika",
+      "name": "Catastropika",
+      "nameZh": "皮卡皮卡必杀击",
+      "power": 210,
+      "category": "Physical",
+      "itemUsers": [
+        "Pikachu"
+      ]
+    },
+    "pikashuniumz": {
+      "itemId": "pikashuniumz",
+      "itemName": "Pikashunium Z",
+      "baseMoveId": "thunderbolt",
+      "baseMoveName": "Thunderbolt",
+      "baseMoveNameZh": "十万伏特",
+      "moveId": "10000000voltthunderbolt",
+      "name": "10,000,000 Volt Thunderbolt",
+      "nameZh": "千万伏特",
+      "power": 195,
+      "category": "Special",
+      "itemUsers": [
+        "Pikachu-Original",
+        "Pikachu-Hoenn",
+        "Pikachu-Sinnoh",
+        "Pikachu-Unova",
+        "Pikachu-Kalos",
+        "Pikachu-Alola",
+        "Pikachu-Partner"
+      ]
+    },
+    "primariumz": {
+      "itemId": "primariumz",
+      "itemName": "Primarium Z",
+      "baseMoveId": "sparklingaria",
+      "baseMoveName": "Sparkling Aria",
+      "baseMoveNameZh": "泡影的咏叹调",
+      "moveId": "oceanicoperetta",
+      "name": "Oceanic Operetta",
+      "nameZh": "海神庄严交响乐",
+      "power": 195,
+      "category": "Special",
+      "itemUsers": [
+        "Primarina"
+      ]
+    },
+    "snorliumz": {
+      "itemId": "snorliumz",
+      "itemName": "Snorlium Z",
+      "baseMoveId": "gigaimpact",
+      "baseMoveName": "Giga Impact",
+      "baseMoveNameZh": "终极冲击",
+      "moveId": "pulverizingpancake",
+      "name": "Pulverizing Pancake",
+      "nameZh": "认真起来大爆击",
+      "power": 210,
+      "category": "Physical",
+      "itemUsers": [
+        "Snorlax"
+      ]
+    },
+    "solganiumz": {
+      "itemId": "solganiumz",
+      "itemName": "Solganium Z",
+      "baseMoveId": "sunsteelstrike",
+      "baseMoveName": "Sunsteel Strike",
+      "baseMoveNameZh": "流星闪冲",
+      "moveId": "searingsunrazesmash",
+      "name": "Searing Sunraze Smash",
+      "nameZh": "日光回旋下苍穹",
+      "power": 200,
+      "category": "Physical",
+      "itemUsers": [
+        "Solgaleo",
+        "Necrozma-Dusk-Mane"
+      ]
+    },
+    "tapuniumz": {
+      "itemId": "tapuniumz",
+      "itemName": "Tapunium Z",
+      "baseMoveId": "naturesmadness",
+      "baseMoveName": "Nature's Madness",
+      "baseMoveNameZh": "自然之怒",
+      "moveId": "guardianofalola",
+      "name": "Guardian of Alola",
+      "nameZh": "巨人卫士・阿罗拉",
+      "power": null,
+      "category": "Special",
+      "itemUsers": [
+        "Tapu Koko",
+        "Tapu Lele",
+        "Tapu Bulu",
+        "Tapu Fini"
+      ]
+    },
+    "ultranecroziumz": {
+      "itemId": "ultranecroziumz",
+      "itemName": "Ultranecrozium Z",
+      "baseMoveId": "photongeyser",
+      "baseMoveName": "Photon Geyser",
+      "baseMoveNameZh": "光子喷涌",
+      "moveId": "lightthatburnsthesky",
+      "name": "Light That Burns the Sky",
+      "nameZh": "焚天灭世炽光爆",
+      "power": 200,
+      "category": "Special",
+      "itemUsers": [
+        "Necrozma-Ultra"
+      ]
+    }
+  },
+  "specialZByBaseMove": {
+    "thunderbolt": [
+      {
+        "itemId": "aloraichiumz",
+        "name": "Stoked Sparksurfer",
+        "nameZh": "驾雷驭电戏冲浪",
+        "moveId": "stokedsparksurfer",
+        "power": 175,
+        "itemUsers": [
+          "Raichu-Alola"
+        ]
+      },
+      {
+        "itemId": "pikashuniumz",
+        "name": "10,000,000 Volt Thunderbolt",
+        "nameZh": "千万伏特",
+        "moveId": "10000000voltthunderbolt",
+        "power": 195,
+        "itemUsers": [
+          "Pikachu-Original",
+          "Pikachu-Hoenn",
+          "Pikachu-Sinnoh",
+          "Pikachu-Unova",
+          "Pikachu-Kalos",
+          "Pikachu-Alola",
+          "Pikachu-Partner"
+        ]
+      }
+    ],
+    "spiritshackle": [
+      {
+        "itemId": "decidiumz",
+        "name": "Sinister Arrow Raid",
+        "nameZh": "遮天蔽日暗影箭",
+        "moveId": "sinisterarrowraid",
+        "power": 180,
+        "itemUsers": [
+          "Decidueye"
+        ]
+      }
+    ],
+    "lastresort": [
+      {
+        "itemId": "eeviumz",
+        "name": "Extreme Evoboost",
+        "nameZh": "九彩升华齐聚顶",
+        "moveId": "extremeevoboost",
+        "power": null,
+        "itemUsers": [
+          "Eevee"
+        ]
+      }
+    ],
+    "darkestlariat": [
+      {
+        "itemId": "inciniumz",
+        "name": "Malicious Moonsault",
+        "nameZh": "极恶飞跃粉碎击",
+        "moveId": "maliciousmoonsault",
+        "power": 180,
+        "itemUsers": [
+          "Incineroar"
+        ]
+      }
+    ],
+    "clangingscales": [
+      {
+        "itemId": "kommoniumz",
+        "name": "Clangorous Soulblaze",
+        "nameZh": "炽魂热舞烈音爆",
+        "moveId": "clangoroussoulblaze",
+        "power": 185,
+        "itemUsers": [
+          "Kommo-o",
+          "Kommo-o-Totem"
+        ]
+      }
+    ],
+    "moongeistbeam": [
+      {
+        "itemId": "lunaliumz",
+        "name": "Menacing Moonraze Maelstrom",
+        "nameZh": "月华飞溅落灵霄",
+        "moveId": "menacingmoonrazemaelstrom",
+        "power": 200,
+        "itemUsers": [
+          "Lunala",
+          "Necrozma-Dawn-Wings"
+        ]
+      }
+    ],
+    "stoneedge": [
+      {
+        "itemId": "lycaniumz",
+        "name": "Splintered Stormshards",
+        "nameZh": "狼啸石牙飓风暴",
+        "moveId": "splinteredstormshards",
+        "power": 190,
+        "itemUsers": [
+          "Lycanroc",
+          "Lycanroc-Midnight",
+          "Lycanroc-Dusk"
+        ]
+      }
+    ],
+    "spectralthief": [
+      {
+        "itemId": "marshadiumz",
+        "name": "Soul-Stealing 7-Star Strike",
+        "nameZh": "七星夺魂腿",
+        "moveId": "soulstealing7starstrike",
+        "power": 195,
+        "itemUsers": [
+          "Marshadow"
+        ]
+      }
+    ],
+    "psychic": [
+      {
+        "itemId": "mewniumz",
+        "name": "Genesis Supernova",
+        "nameZh": "起源超新星大爆炸",
+        "moveId": "genesissupernova",
+        "power": 185,
+        "itemUsers": [
+          "Mew"
+        ]
+      }
+    ],
+    "playrough": [
+      {
+        "itemId": "mimikiumz",
+        "name": "Let's Snuggle Forever",
+        "nameZh": "亲密无间大乱揍",
+        "moveId": "letssnuggleforever",
+        "power": 190,
+        "itemUsers": [
+          "Mimikyu",
+          "Mimikyu-Busted",
+          "Mimikyu-Totem",
+          "Mimikyu-Busted-Totem"
+        ]
+      }
+    ],
+    "volttackle": [
+      {
+        "itemId": "pikaniumz",
+        "name": "Catastropika",
+        "nameZh": "皮卡皮卡必杀击",
+        "moveId": "catastropika",
+        "power": 210,
+        "itemUsers": [
+          "Pikachu"
+        ]
+      }
+    ],
+    "sparklingaria": [
+      {
+        "itemId": "primariumz",
+        "name": "Oceanic Operetta",
+        "nameZh": "海神庄严交响乐",
+        "moveId": "oceanicoperetta",
+        "power": 195,
+        "itemUsers": [
+          "Primarina"
+        ]
+      }
+    ],
+    "gigaimpact": [
+      {
+        "itemId": "snorliumz",
+        "name": "Pulverizing Pancake",
+        "nameZh": "认真起来大爆击",
+        "moveId": "pulverizingpancake",
+        "power": 210,
+        "itemUsers": [
+          "Snorlax"
+        ]
+      }
+    ],
+    "sunsteelstrike": [
+      {
+        "itemId": "solganiumz",
+        "name": "Searing Sunraze Smash",
+        "nameZh": "日光回旋下苍穹",
+        "moveId": "searingsunrazesmash",
+        "power": 200,
+        "itemUsers": [
+          "Solgaleo",
+          "Necrozma-Dusk-Mane"
+        ]
+      }
+    ],
+    "naturesmadness": [
+      {
+        "itemId": "tapuniumz",
+        "name": "Guardian of Alola",
+        "nameZh": "巨人卫士・阿罗拉",
+        "moveId": "guardianofalola",
+        "power": null,
+        "itemUsers": [
+          "Tapu Koko",
+          "Tapu Lele",
+          "Tapu Bulu",
+          "Tapu Fini"
+        ]
+      }
+    ],
+    "photongeyser": [
+      {
+        "itemId": "ultranecroziumz",
+        "name": "Light That Burns the Sky",
+        "nameZh": "焚天灭世炽光爆",
+        "moveId": "lightthatburnsthesky",
+        "power": 200,
+        "itemUsers": [
+          "Necrozma-Ultra"
+        ]
+      }
+    ]
+  },
+  "gigantamaxBySpecies": {
+    "venusaur": {
+      "species": "Venusaur",
+      "speciesZh": "妙蛙花",
+      "moveId": "gmaxvinelash",
+      "name": "G-Max Vine Lash",
+      "nameZh": "超极巨灰飞鞭灭",
+      "type": "Grass"
+    },
+    "charizard": {
+      "species": "Charizard",
+      "speciesZh": "喷火龙",
+      "moveId": "gmaxwildfire",
+      "name": "G-Max Wildfire",
+      "nameZh": "超极巨地狱灭焰",
+      "type": "Fire"
+    },
+    "blastoise": {
+      "species": "Blastoise",
+      "speciesZh": "水箭龟",
+      "moveId": "gmaxcannonade",
+      "name": "G-Max Cannonade",
+      "nameZh": "超极巨水炮轰灭",
+      "type": "Water"
+    },
+    "butterfree": {
+      "species": "Butterfree",
+      "speciesZh": "巴大蝶",
+      "moveId": "gmaxbefuddle",
+      "name": "G-Max Befuddle",
+      "nameZh": "超极巨蝶影蛊惑",
+      "type": "Bug"
+    },
+    "pikachu": {
+      "species": "Pikachu",
+      "speciesZh": "皮卡丘",
+      "moveId": "gmaxvoltcrash",
+      "name": "G-Max Volt Crash",
+      "nameZh": "超极巨万雷轰顶",
+      "type": "Electric"
+    },
+    "meowth": {
+      "species": "Meowth",
+      "speciesZh": "喵喵",
+      "moveId": "gmaxgoldrush",
+      "name": "G-Max Gold Rush",
+      "nameZh": "超极巨特大金币",
+      "type": "Normal"
+    },
+    "machamp": {
+      "species": "Machamp",
+      "speciesZh": "怪力",
+      "moveId": "gmaxchistrike",
+      "name": "G-Max Chi Strike",
+      "nameZh": "超极巨会心一击",
+      "type": "Fighting"
+    },
+    "gengar": {
+      "species": "Gengar",
+      "speciesZh": "耿鬼",
+      "moveId": "gmaxterror",
+      "name": "G-Max Terror",
+      "nameZh": "超极巨幻影幽魂",
+      "type": "Ghost"
+    },
+    "kingler": {
+      "species": "Kingler",
+      "speciesZh": "巨钳蟹",
+      "moveId": "gmaxfoamburst",
+      "name": "G-Max Foam Burst",
+      "nameZh": "超极巨激漩泡涡",
+      "type": "Water"
+    },
+    "lapras": {
+      "species": "Lapras",
+      "speciesZh": "拉普拉斯",
+      "moveId": "gmaxresonance",
+      "name": "G-Max Resonance",
+      "nameZh": "超极巨极光旋律",
+      "type": "Ice"
+    },
+    "eevee": {
+      "species": "Eevee",
+      "speciesZh": "伊布",
+      "moveId": "gmaxcuddle",
+      "name": "G-Max Cuddle",
+      "nameZh": "超极巨热情拥抱",
+      "type": "Normal"
+    },
+    "snorlax": {
+      "species": "Snorlax",
+      "speciesZh": "卡比兽",
+      "moveId": "gmaxreplenish",
+      "name": "G-Max Replenish",
+      "nameZh": "超极巨资源再生",
+      "type": "Normal"
+    },
+    "garbodor": {
+      "species": "Garbodor",
+      "speciesZh": "灰尘山",
+      "moveId": "gmaxmalodor",
+      "name": "G-Max Malodor",
+      "nameZh": "超极巨臭气冲天",
+      "type": "Poison"
+    },
+    "melmetal": {
+      "species": "Melmetal",
+      "speciesZh": "美录梅塔",
+      "moveId": "gmaxmeltdown",
+      "name": "G-Max Meltdown",
+      "nameZh": "超极巨液金熔击",
+      "type": "Steel"
+    },
+    "rillaboom": {
+      "species": "Rillaboom",
+      "speciesZh": "轰擂金刚猩",
+      "moveId": "gmaxdrumsolo",
+      "name": "G-Max Drum Solo",
+      "nameZh": "超极巨狂擂乱打",
+      "type": "Grass"
+    },
+    "cinderace": {
+      "species": "Cinderace",
+      "speciesZh": "闪焰王牌",
+      "moveId": "gmaxfireball",
+      "name": "G-Max Fireball",
+      "nameZh": "超极巨破阵火球",
+      "type": "Fire"
+    },
+    "inteleon": {
+      "species": "Inteleon",
+      "speciesZh": "千面避役",
+      "moveId": "gmaxhydrosnipe",
+      "name": "G-Max Hydrosnipe",
+      "nameZh": "超极巨狙击神射",
+      "type": "Water"
+    },
+    "corviknight": {
+      "species": "Corviknight",
+      "speciesZh": "钢铠鸦",
+      "moveId": "gmaxwindrage",
+      "name": "G-Max Wind Rage",
+      "nameZh": "超极巨旋风袭卷",
+      "type": "Flying"
+    },
+    "orbeetle": {
+      "species": "Orbeetle",
+      "speciesZh": "以欧路普",
+      "moveId": "gmaxgravitas",
+      "name": "G-Max Gravitas",
+      "nameZh": "超极巨天道七星",
+      "type": "Psychic"
+    },
+    "drednaw": {
+      "species": "Drednaw",
+      "speciesZh": "暴噬龟",
+      "moveId": "gmaxstonesurge",
+      "name": "G-Max Stonesurge",
+      "nameZh": "超极巨岩阵以待",
+      "type": "Water"
+    },
+    "coalossal": {
+      "species": "Coalossal",
+      "speciesZh": "巨炭山",
+      "moveId": "gmaxvolcalith",
+      "name": "G-Max Volcalith",
+      "nameZh": "超极巨炎石喷发",
+      "type": "Rock"
+    },
+    "flapple": {
+      "species": "Flapple",
+      "speciesZh": "苹裹龙",
+      "moveId": "gmaxtartness",
+      "name": "G-Max Tartness",
+      "nameZh": "超极巨酸不溜丢",
+      "type": "Grass"
+    },
+    "appletun": {
+      "species": "Appletun",
+      "speciesZh": "丰蜜龙",
+      "moveId": "gmaxsweetness",
+      "name": "G-Max Sweetness",
+      "nameZh": "超极巨琼浆玉液",
+      "type": "Grass"
+    },
+    "sandaconda": {
+      "species": "Sandaconda",
+      "speciesZh": "沙螺蟒",
+      "moveId": "gmaxsandblast",
+      "name": "G-Max Sandblast",
+      "nameZh": "超极巨沙尘漫天",
+      "type": "Ground"
+    },
+    "toxtricity": {
+      "species": "Toxtricity",
+      "speciesZh": "颤弦蝾螈(高调)",
+      "moveId": "gmaxstunshock",
+      "name": "G-Max Stun Shock",
+      "nameZh": "超极巨异毒电场",
+      "type": "Electric"
+    },
+    "centiskorch": {
+      "species": "Centiskorch",
+      "speciesZh": "焚焰蚣",
+      "moveId": "gmaxcentiferno",
+      "name": "G-Max Centiferno",
+      "nameZh": "超极巨百火焚野",
+      "type": "Fire"
+    },
+    "hatterene": {
+      "species": "Hatterene",
+      "speciesZh": "布莉姆温",
+      "moveId": "gmaxsmite",
+      "name": "G-Max Smite",
+      "nameZh": "超极巨天谴雷诛",
+      "type": "Fairy"
+    },
+    "grimmsnarl": {
+      "species": "Grimmsnarl",
+      "speciesZh": "长毛巨魔",
+      "moveId": "gmaxsnooze",
+      "name": "G-Max Snooze",
+      "nameZh": "超极巨睡魔降临",
+      "type": "Dark"
+    },
+    "alcremie": {
+      "species": "Alcremie",
+      "speciesZh": "霜奶仙",
+      "moveId": "gmaxfinale",
+      "name": "G-Max Finale",
+      "nameZh": "超极巨幸福圆满",
+      "type": "Fairy"
+    },
+    "copperajah": {
+      "species": "Copperajah",
+      "speciesZh": "大王铜象",
+      "moveId": "gmaxsteelsurge",
+      "name": "G-Max Steelsurge",
+      "nameZh": "超极巨钢铁阵法",
+      "type": "Steel"
+    },
+    "duraludon": {
+      "species": "Duraludon",
+      "speciesZh": "铝钢龙",
+      "moveId": "gmaxdepletion",
+      "name": "G-Max Depletion",
+      "nameZh": "超极巨劣化衰变",
+      "type": "Dragon"
+    },
+    "urshifu": {
+      "species": "Urshifu",
+      "speciesZh": "武道熊师(一击流)",
+      "moveId": "gmaxrapidflow",
+      "name": "G-Max Rapid Flow",
+      "nameZh": "超极巨流水连击",
+      "type": "Water"
+    }
+  }
+}

@@ -24,7 +24,8 @@
     "battle:test": "npm run battle:rules:test && npm run battle:map:test && npm run battle:engine:test && node tools/test-battle-prototype.cjs",
     "battle:rules:test": "node tools/test-crossgen-rules.cjs",
     "battle:engine:test": "node tools/test-crossgen-engine.cjs",
-    "battle:map:test": "node tools/test-move-name-map.cjs"
+    "battle:map:test": "node tools/test-move-name-map.cjs",
+    "battle:maps": "node tools/generate-mechanic-maps.cjs"
   },
   "dependencies": {
     "@pkmn/protocol": "0.7.4",
