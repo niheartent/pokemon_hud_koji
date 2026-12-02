@@ -54,7 +54,7 @@ versions/      按版本保存的发布脚本
 docs/          发布说明、代码边界与验证记录
 ```
 
-[发布流程](docs/PUBLISHING.md) · [代码边界](docs/ARCHITECTURE.md) · [同层战场需求与边界](docs/BATTLE-REQUIREMENTS.md) · [同层战场设计](docs/BATTLE-LAYER-DESIGN.md) · [第三方来源](THIRD_PARTY.md)
+[发布流程](docs/PUBLISHING.md) · [代码边界](docs/ARCHITECTURE.md) · [同层战场设计](docs/BATTLE-LAYER-DESIGN.md) · [第三方来源](THIRD_PARTY.md)
 
 ## 维护入口
 
@@ -66,4 +66,4 @@ docs/          发布说明、代码边界与验证记录
 
 核心业务来自 [弦九 pkm-hud](https://github.com/xianjiu0926/pkm-hud)，精灵与道具图像继续使用核心已有在线数据源。本仓库管理美化与适配代码，不包含用户真实聊天存档。
 
-上游核心适配与手动兼容检查见 [UPSTREAM-COMPATIBILITY.md](docs/UPSTREAM-COMPATIBILITY.md)。当前 `main` 的剑盾和黑白2均内置核心 v5.9.2。剑盾 v6.0.30 适配保存在独立发布分支，见 [同层战场需求与边界](docs/BATTLE-REQUIREMENTS.md) · [同层战场设计](docs/BATTLE-LAYER-DESIGN.md) 的版本边界说明。
+上游核心适配与手动兼容检查见 [UPSTREAM-COMPATIBILITY.md](docs/UPSTREAM-COMPATIBILITY.md)。当前 `main` 的剑盾和黑白2均内置核心 v5.9.2。剑盾 v6.0.30 适配保存在独立发布分支，见 [同层战场设计](docs/BATTLE-LAYER-DESIGN.md) 的版本边界说明。
