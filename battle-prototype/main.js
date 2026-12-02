@@ -24,13 +24,13 @@ const sampleEnemyTeam=[
   {name:'班基拉斯',species:'Tyranitar',item:'Tyranitarite',ability:'Sand Stream',moves:['Stone Edge','Crunch','Earthquake','Dragon Dance'],nature:'Adamant',evs:{atk:252,hp:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},level:50,gender:'M',teraType:'Rock'},
   {name:'巨金怪',species:'Metagross',item:'Metagrossite',ability:'Clear Body',moves:['Meteor Mash','Zen Headbutt','Earthquake','Bullet Punch'],nature:'Adamant',evs:{atk:252,hp:252},ivs:{hp:31,atk:31,def:31,spa:31,spd:31,spe:31},level:50,gender:'',teraType:'Steel'},
 ];
-const state={controller:null,playerTeam:samplePlayerTeam,enemyTeam:sampleEnemyTeam,playerRequest:null,playerSnapshot:null,enemySnapshot:null,turn:0,finished:false,logs:[],records:[],actions:[],activeSpecies:{p1:'',p2:''},activeFormes:{p1:'',p2:''},activeMechanics:{p1:'',p2:''},faintedSpecies:{p1:'',p2:''},hpOverrides:{p1:{},p2:{}},pendingMechanic:'',pendingMechanicSlot:0,result:null,scenario:'',playerPlanOverride:null,enemyPlanOverride:null};
+const state={controller:null,playerTeam:samplePlayerTeam,enemyTeam:sampleEnemyTeam,playerRequest:null,playerSnapshot:null,enemySnapshot:null,turn:0,finished:false,logs:[],records:[],actions:[],activeSpecies:{p1:'',p2:''},activeFormes:{p1:'',p2:''},activeMechanics:{p1:'',p2:''},faintedSpecies:{p1:'',p2:''},hpOverrides:{p1:{},p2:{}},hpMaxOverrides:{p1:{},p2:{}},pendingMechanic:'',pendingMechanicSlot:0,result:null,scenario:'',playerPlanOverride:null,enemyPlanOverride:null};
 const el=(id)=>document.getElementById(id);
 const escapeHtml=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const slug=(value)=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const spriteUrl=(pokemon)=>`https://raw.githubusercontent.com/xianjiu0926/Pokemon/main/pokemon-sprites/static/showdown/normal/${slug(pokemon.species)}.png`;
 const hashSeed=(text)=>{let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}let a=h>>>0;return [a&65535,(a>>>16)&65535,(a*2654435761)>>>16,(a*2246822519)>>>16];};
-const hpInfo=(condition)=>{const match=String(condition||'').match(/(\d+)\/(\d+)/);if(!match)return {current:0,max:1,percent:0,fainted:/fnt/.test(condition||'')};const current=Number(match[1]),max=Math.max(1,Number(match[2]));return {current,max,percent:Math.max(0,Math.min(100,current/max*100)),fainted:/fnt/.test(condition||'')||current===0};};
+const hpInfo=(condition,fallbackMax=1)=>{const match=String(condition||'').match(/(\d+)\/(\d+)/);if(!match)return {current:0,max:Math.max(1,Number(fallbackMax)||1),percent:0,fainted:/fnt/.test(condition||'')};const current=Number(match[1]),max=Math.max(1,Number(match[2]));return {current,max,percent:Math.max(0,Math.min(100,current/max*100)),fainted:/fnt/.test(condition||'')||current===0};};
 const moveEnglishName=(value)=>{const raw=String(value||'').trim();if(dex.moves.get(raw).exists)return dex.moves.get(raw).name;const canonical=moveNameMap.zhAlias[raw]||raw;return moveNameMap.zhToEn[canonical]||raw;};
 const moveDisplayName=(value)=>moveNameMap.enToZh[String(value||'').trim()]||String(value||'');
 const pokemonDisplayName=(value)=>pokemonNameMap.enToZh[String(value||'').trim().toLowerCase()]||String(value||'');
@@ -69,7 +69,7 @@ function renderRosterHtml(team,snapshot,side){
     const actual=snapshot?.pokemon?.[index];
     const actualSpecies=actual?.details?.split(',')[0]||'';
     const condition=state.hpOverrides[side][speciesId(actualSpecies)]||actual?.condition;
-    const hp=hpInfo(state.faintedSpecies[side]&&speciesId(state.faintedSpecies[side])===speciesId(actualSpecies)?'0 fnt':condition);
+    const hp=hpInfo(state.faintedSpecies[side]&&speciesId(state.faintedSpecies[side])===speciesId(actualSpecies)?'0 fnt':condition,state.hpMaxOverrides[side][speciesId(actualSpecies)]||1);
     const isActive=activeTeamIndex>=0?index===activeTeamIndex:Boolean(actual?.active);
     return `<div class="roster-row ${isActive?'is-active':''} ${hp.fainted?'is-fainted':''}"><span class="roster-slot">${String(index+1).padStart(2,'0')}</span><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span class="roster-name" title="${escapeHtml(pokemon.item?`携带：${pokemon.item}`:'未携带道具')}">${escapeHtml(pokemon.name||pokemonDisplayName(pokemon.species))}${pokemon.item?`<small class="roster-item"> · ${escapeHtml(pokemon.item)}</small>`:''}</span><span class="roster-hp">${actual?`${hp.current}/${hp.max}`:'—'}</span></div>`;
   }).join('');
@@ -84,7 +84,7 @@ function renderCombatant(target,team,snapshot,side){
   const species=state.activeFormes[side]||baseSpecies;
   const activeCondition=state.hpOverrides[side][speciesId(baseSpecies)]||active?.condition;
   const isFainted=state.faintedSpecies[side]&&speciesId(state.faintedSpecies[side])===speciesId(baseSpecies);
-  const hp=hpInfo(isFainted?'0 fnt':activeCondition);const tone=hp.percent>50?'healthy':hp.percent>20?'warning':'danger';
+  const hp=hpInfo(isFainted?'0 fnt':activeCondition,state.hpMaxOverrides[side][speciesId(baseSpecies)]||1);const tone=hp.percent>50?'healthy':hp.percent>20?'warning':'danger';
   const item=selected?.item||'无';const moves=(selected?.moves||[]).map(move=>`<span>${escapeHtml(moveDisplayName(move))}</span>`).join('');
   const forme=speciesId(species)!==speciesId(baseSpecies)?`<span class="forme-pill">${escapeHtml(pokemonDisplayName(species))}</span>`:'';
   const mechanic=state.activeMechanics[side]?`<span class="mechanic-active">${escapeHtml(state.activeMechanics[side])}</span>`:'';
@@ -121,8 +121,12 @@ function eventText(line){
   if(kind==='-resisted')return `${ident(args[0])} 抵抗了攻击`;
   if(kind==='-immune')return `${ident(args[0])} 免疫了攻击`;
   if(kind==='-crit')return `${ident(args[0])} 被击中要害`;
-  if(kind==='-status')return `${ident(args[0])} 陷入${args[1]}状态`;
+  if(kind==='-status'){const statusNames={brn:'灼伤',par:'麻痹',psn:'中毒',tox:'剧毒',slp:'睡眠',frz:'冰冻'};return `${ident(args[0])} 陷入${statusNames[args[1]]||args[1]}状态`;}
   if(kind==='-curestatus')return `${ident(args[0])} 的状态恢复了`;
+  if(kind==='-miss')return `${ident(args[0])} 未命中${args[1]?` → ${ident(args[1])}`:''}`;
+  if(kind==='-fail')return `${ident(args[0])} 的附加效果失败`;
+  if(kind==='-block')return `${ident(args[0])} 的附加效果被阻挡`;
+  if(kind==='-activate')return `${ident(args[0])} 的附加效果生效`;
   if(kind==='faint')return `${ident(args[0])} 倒下了`;
   if(kind==='-weather')return `天气变化：${args[0]}`;
   if(kind==='-fieldstart')return `场地效果：${args[0]}`;
@@ -163,7 +167,7 @@ class EngineEnemyAI extends RandomPlayerAI{
 
 class BattleController{
   constructor({playerTeam,enemyTeam,playerPlan,enemyPlan,scenario,rulesInput,seedText,onChange}){
-    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.crossgenRules=normalizeCrossgenRules(rulesInput);this.playerMechanics=createMechanicState(playerTeam,this.crossgenRules);this.enemyMechanics=createMechanicState(enemyTeam,this.crossgenRules);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.faintedSpecies={p1:'',p2:''};this.activeFormes={p1:'',p2:''};this.activeMechanics={p1:'',p2:''};this.hpOverrides={p1:{},p2:{}};this.hpTimeline=[];this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
+    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.crossgenRules=normalizeCrossgenRules(rulesInput);this.playerMechanics=createMechanicState(playerTeam,this.crossgenRules);this.enemyMechanics=createMechanicState(enemyTeam,this.crossgenRules);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.faintedSpecies={p1:'',p2:''};this.activeFormes={p1:'',p2:''};this.activeMechanics={p1:'',p2:''};this.hpOverrides={p1:{},p2:{}};this.hpMaxOverrides={p1:{},p2:{}};this.hpTimeline=[];this.lastMoveBySide={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
   }
   publish(){this.onChange?.(this);}
   recordMechanic(side,mechanic){
@@ -182,9 +186,10 @@ class BattleController{
     const parsed=Protocol.parseBattleLine(line).args;
     const eventSide=String(parsed?.[1]||'').startsWith('p1')?'p1':'p2';
     const eventSpecies=(parsed?.[0]==='switch'||parsed?.[0]==='drag')?String(parsed?.[2]||'').split(',')[0]:this.protocolSpecies(eventSide,parsed?.[1]);
-    if(parsed?.[0]==='-damage'||parsed?.[0]==='-heal'){const condition=String(parsed[2]||'');this.hpOverrides[eventSide][speciesId(eventSpecies)]=condition;this.hpTimeline.push({turn:this.turn,side:eventSide,species:eventSpecies,kind:parsed[0].slice(1),condition,raw:line});}
+    if(parsed?.[0]==='move'){this.lastMoveBySide[eventSide]=moveDisplayName(parsed[2]||'');}
+    if(parsed?.[0]==='-damage'||parsed?.[0]==='-heal'){const condition=String(parsed[2]||'');const hpMatch=condition.match(/(\d+)\/(\d+)/);if(hpMatch)this.hpMaxOverrides[eventSide][speciesId(eventSpecies)]=Number(hpMatch[2]);this.hpOverrides[eventSide][speciesId(eventSpecies)]=condition;this.hpTimeline.push({turn:this.turn,side:eventSide,species:eventSpecies,kind:parsed[0].slice(1),condition,raw:line});}
     if(parsed?.[0]==='faint'){this.hpOverrides[eventSide][speciesId(eventSpecies)]='0 fnt';this.hpTimeline.push({turn:this.turn,side:eventSide,species:eventSpecies,kind:'faint',condition:'0 fnt',raw:line});}
-    if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const condition=String(parsed[3]||'');if(condition)this.hpOverrides[eventSide][speciesId(eventSpecies)]=condition;}
+    if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const condition=String(parsed[3]||'');const hpMatch=condition.match(/(\d+)\/(\d+)/);if(hpMatch)this.hpMaxOverrides[eventSide][speciesId(eventSpecies)]=Number(hpMatch[2]);if(condition)this.hpOverrides[eventSide][speciesId(eventSpecies)]=condition;}
     if(parsed?.[0]==='turn')this.turn=Number(parsed[1])||this.turn;
     if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeSpecies[side]=String(parsed[2]||'').split(',')[0];this.faintedSpecies[side]='';this.activeFormes[side]='';this.activeMechanics[side]='';}
     if(parsed?.[0]==='faint'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.faintedSpecies[side]=this.activeSpecies[side];}
@@ -196,7 +201,10 @@ class BattleController{
     if(parsed?.[0]==='-end'&&/dynamax/i.test(String(parsed[2]||''))){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='';}
     if(parsed?.[0]==='win')this.result={winner:parsed[1],draw:false};
     if(parsed?.[0]==='tie')this.result={winner:'平局',draw:true};
-    const result=eventText(line);if(result)this.timeline.push({turn:this.turn,text:result,raw:line});
+    let result=eventText(line);
+    if(parsed?.[0]==='-status'){const targetSide=eventSide;const sourceSide=targetSide==='p1'?'p2':'p1';const move=this.lastMoveBySide[sourceSide];const statusNames={brn:'灼伤',par:'麻痹',psn:'中毒',tox:'剧毒',slp:'睡眠',frz:'冰冻'};result=`${move?move+' 判定成功：':''}${pokemonDisplayName(eventSpecies)}陷入${statusNames[parsed[2]]||parsed[2]}状态`;}
+    if(parsed?.[0]==='-fail'||parsed?.[0]==='-miss'||parsed?.[0]==='-block'){const move=this.lastMoveBySide[eventSide];if(move)result=`${move}${parsed[0]==='-miss'?' 未命中':parsed[0]==='-block'?' 附加效果被阻挡':' 附加效果失败'}`;}
+    if(result)this.timeline.push({turn:this.turn,text:result,raw:line});
     if(this.result){this.finished=true;this.playerRequest=null;this.publish();}
   }
   async start(){
@@ -286,7 +294,7 @@ function renderLog(){
   list.innerHTML=state.logs.slice(-80).map(entry=>`<li class="log-entry"><span class="log-turn">${entry.turn?`T${entry.turn}`:'SYS'}</span><span>${escapeHtml(entry.text)}</span></li>`).join('');list.scrollTop=list.scrollHeight;
 }
 function render(controller){
-  state.playerRequest=controller.playerRequest;state.playerSnapshot=controller.playerSnapshot;state.enemySnapshot=controller.enemySnapshot;state.turn=controller.turn;state.finished=controller.finished;state.logs=controller.timeline;state.actions=controller.actions;state.activeSpecies=controller.activeSpecies;state.faintedSpecies=controller.faintedSpecies;state.hpOverrides=controller.hpOverrides;state.activeFormes=controller.activeFormes;state.activeMechanics=controller.activeMechanics;state.result=controller.result;
+  state.playerRequest=controller.playerRequest;state.playerSnapshot=controller.playerSnapshot;state.enemySnapshot=controller.enemySnapshot;state.turn=controller.turn;state.finished=controller.finished;state.logs=controller.timeline;state.actions=controller.actions;state.activeSpecies=controller.activeSpecies;state.faintedSpecies=controller.faintedSpecies;state.hpOverrides=controller.hpOverrides;state.hpMaxOverrides=controller.hpMaxOverrides;state.activeFormes=controller.activeFormes;state.activeMechanics=controller.activeMechanics;state.result=controller.result;
   updateViews();renderCommand(controller);renderLog();
   if(controller.finished)showResult(controller);
 }
@@ -326,7 +334,7 @@ function startBattle(){
   }catch(error){window.alert(error.message);}
 }
 async function copyText(text){try{await navigator.clipboard.writeText(text);return true;}catch{const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();return ok;}}
-function reset(){if(state.controller?.stream)void state.controller.stream.writeEnd();state.controller=null;state.playerRequest=null;state.playerSnapshot=null;state.enemySnapshot=null;state.turn=0;state.finished=false;state.logs=[];state.actions=[];state.activeSpecies={p1:'',p2:''};state.faintedSpecies={p1:'',p2:''};state.hpOverrides={p1:{},p2:{}};state.activeFormes={p1:'',p2:''};state.activeMechanics={p1:'',p2:''};state.pendingMechanic='';state.pendingMechanicSlot=0;state.result=null;el('setup-panel').classList.remove('hidden');el('battle-panel').classList.add('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='离线原型 · 未连接酒馆';el('turn-label').textContent='等待开战';el('battle-log').innerHTML='<li class="log-empty">战斗开始后，双方行动和引擎结算将记录在这里。</li>';}
+function reset(){if(state.controller?.stream)void state.controller.stream.writeEnd();state.controller=null;state.playerRequest=null;state.playerSnapshot=null;state.enemySnapshot=null;state.turn=0;state.finished=false;state.logs=[];state.actions=[];state.activeSpecies={p1:'',p2:''};state.faintedSpecies={p1:'',p2:''};state.hpOverrides={p1:{},p2:{}};state.hpMaxOverrides={p1:{},p2:{}};state.activeFormes={p1:'',p2:''};state.activeMechanics={p1:'',p2:''};state.pendingMechanic='';state.pendingMechanicSlot=0;state.result=null;el('setup-panel').classList.remove('hidden');el('battle-panel').classList.add('hidden');el('result-panel').classList.add('hidden');el('engine-status').textContent='离线原型 · 未连接酒馆';el('turn-label').textContent='等待开战';el('battle-log').innerHTML='<li class="log-empty">战斗开始后，双方行动和引擎结算将记录在这里。</li>';}
 
 populateRoster();
 el('start-battle').addEventListener('click',startBattle);
