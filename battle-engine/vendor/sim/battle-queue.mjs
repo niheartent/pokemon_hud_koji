@@ -116,6 +116,7 @@ export class BattleQueue {
                     const mechanicActions = this.resolveAction({
                         choice: 'runDynamax',
                         pokemon: action.pokemon,
+                        maxMoveType: action.maxMoveType,
                     });
                     for (const mechanicAction of mechanicActions) mechanicAction.kojiFollowup = action;
                     actions.unshift(...mechanicActions);

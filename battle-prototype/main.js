@@ -4,6 +4,7 @@ import {toXianjiuBattleData} from './host-adapter.js';
 import {createMechanicState, normalizeCrossgenRules} from '../battle-engine/koji-crossgen-rules.mjs';
 import moveNameMap from '../battle-engine/move-name-map.json';
 import pokemonNameMap from '../battle-engine/pokemon-name-map.json';
+import itemNameMap from '../battle-engine/item-name-map.json';
 
 const POLICY_VERSION='@pkmn/sim RandomPlayerAI 0.11.0';
 const BATTLE_SEED_TEXT='koji-demo-01';
@@ -34,6 +35,9 @@ const hpInfo=(condition,fallbackMax=1)=>{const match=String(condition||'').match
 const moveEnglishName=(value)=>{const raw=String(value||'').trim();if(dex.moves.get(raw).exists)return dex.moves.get(raw).name;const canonical=moveNameMap.zhAlias[raw]||raw;return moveNameMap.zhToEn[canonical]||raw;};
 const moveDisplayName=(value)=>moveNameMap.enToZh[String(value||'').trim()]||String(value||'');
 const pokemonDisplayName=(value)=>pokemonNameMap.enToZh[String(value||'').trim().toLowerCase()]||String(value||'');
+const itemEnglishName=(value)=>{const raw=String(value||'').trim();if(!raw)return '';const canonical=dex.items.get(raw);if(canonical.exists)return canonical.name;const alias=itemNameMap.aliases[raw]||itemNameMap.aliases[raw.toLowerCase()];const english=alias&&itemNameMap.zhToEn[alias];if(english&&dex.items.get(english).exists)return dex.items.get(english).name;throw new Error(`携带道具无法识别：${raw}`);};
+const normalizedItemNames=Object.fromEntries(Object.entries(itemNameMap.enToZh).map(([id,name])=>[id.replace(/[^a-z0-9]/g,''),name]));
+const itemDisplayName=(value)=>{const raw=String(value||'').trim();if(!raw)return '';const id=raw.toLowerCase().replace(/[^a-z0-9]/g,'');return normalizedItemNames[id]||normalizedItemNames[`${id}held`]||normalizedItemNames[`${id}bag`]||itemNameMap.aliases[raw]||raw;};
 const displayPokemon=(teamPokemon)=>({name:teamPokemon.name||pokemonDisplayName(teamPokemon.species),species:teamPokemon.species,item:teamPokemon.item||'',ability:teamPokemon.ability||'',moves:[...(teamPokemon.moves||[])],teraType:teamPokemon.teraType||'',icon:teamPokemon.icon||slug(teamPokemon.species)});
 const INTENT_ALIASES={weather:'天气',weatherTeam:'天气',trickRoom:'空间',space:'空间',terrain:'场地',hazard:'撒钉',stall:'受队',offense:'进攻',balance:'平衡',pivot:'轮转'};
 function normalizeIntent(value){
@@ -71,7 +75,7 @@ function renderRosterHtml(team,snapshot,side){
     const condition=state.hpOverrides[side][speciesId(actualSpecies)]||actual?.condition;
     const hp=hpInfo(state.faintedSpecies[side]&&speciesId(state.faintedSpecies[side])===speciesId(actualSpecies)?'0 fnt':condition,state.hpMaxOverrides[side][speciesId(actualSpecies)]||1);
     const isActive=activeTeamIndex>=0?index===activeTeamIndex:Boolean(actual?.active);
-    return `<div class="roster-row ${isActive?'is-active':''} ${hp.fainted?'is-fainted':''}"><span class="roster-slot">${String(index+1).padStart(2,'0')}</span><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span class="roster-name" title="${escapeHtml(pokemon.item?`携带：${pokemon.item}`:'未携带道具')}">${escapeHtml(pokemon.name||pokemonDisplayName(pokemon.species))}${pokemon.item?`<small class="roster-item"> · ${escapeHtml(pokemon.item)}</small>`:''}</span><span class="roster-hp">${actual?`${hp.current}/${hp.max}`:'—'}</span></div>`;
+    return `<div class="roster-row ${isActive?'is-active':''} ${hp.fainted?'is-fainted':''}"><span class="roster-slot">${String(index+1).padStart(2,'0')}</span><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span class="roster-name" title="${escapeHtml(pokemon.item?`携带：${itemDisplayName(pokemon.item)}`:'未携带道具')}">${escapeHtml(pokemon.name||pokemonDisplayName(pokemon.species))}${pokemon.item?`<small class="roster-item"> · ${escapeHtml(itemDisplayName(pokemon.item))}</small>`:''}</span><span class="roster-hp">${actual?`${hp.current}/${hp.max}`:'—'}</span></div>`;
   }).join('');
   return rows;
 }
@@ -85,7 +89,7 @@ function renderCombatant(target,team,snapshot,side){
   const activeCondition=state.hpOverrides[side][speciesId(baseSpecies)]||active?.condition;
   const isFainted=state.faintedSpecies[side]&&speciesId(state.faintedSpecies[side])===speciesId(baseSpecies);
   const hp=hpInfo(isFainted?'0 fnt':activeCondition,state.hpMaxOverrides[side][speciesId(baseSpecies)]||1);const tone=hp.percent>50?'healthy':hp.percent>20?'warning':'danger';
-  const item=selected?.item||'无';const moves=(selected?.moves||[]).map(move=>`<span>${escapeHtml(moveDisplayName(move))}</span>`).join('');
+  const item=itemDisplayName(selected?.item||'无');const moves=(selected?.moves||[]).map(move=>`<span>${escapeHtml(moveDisplayName(move))}</span>`).join('');
   const forme=speciesId(species)!==speciesId(baseSpecies)?`<span class="forme-pill">${escapeHtml(pokemonDisplayName(species))}</span>`:'';
   const mechanic=state.activeMechanics[side]?`<span class="mechanic-active">${escapeHtml(state.activeMechanics[side])}</span>`:'';
   el(target).innerHTML=`<div class="combatant-copy"><div class="combatant-owner">${side==='p1'?'玩家':'引擎 AI'} · ${escapeHtml(side==='p1'?'P1':'P2')}</div><h3>${escapeHtml(selected?.name||pokemonDisplayName(active?.ident?.replace(/^p[12][a-z]?:\s*/, '').split(',')[0]||species)||'宝可梦')} ${forme} ${mechanic}</h3><div class="combatant-meta">Lv.${escapeHtml(active?.details?.match(/L(\d+)/)?.[1]||selected?.level||50)} ${statusPill(active?.condition)}</div><div class="held-item">携带道具：<b>${escapeHtml(item)}</b></div><div class="hp-line"><div class="hp-track"><span class="${tone}" style="width:${hp.percent}%"></span></div><b>${hp.current} / ${hp.max}</b></div><div class="combatant-moves">${moves}</div></div><img class="combatant-sprite" src="${spriteUrl({species})}" alt="${escapeHtml(selected?.name||pokemonDisplayName(species)||'') }" onerror="this.style.visibility='hidden'">`;
@@ -172,7 +176,7 @@ class BattleController{
   publish(){this.onChange?.(this);}
   recordMechanic(side,mechanic){
     const species=this.activeSpecies[side];const team=side==='p1'?this.playerTeam:this.enemyTeam;const tracker=side==='p1'?this.playerMechanics:this.enemyMechanics;
-    const index=team.findIndex(pokemon=>speciesId(pokemon.species)===speciesId(species));if(index>=0)tracker.usedBySlot[String(index+1)]=mechanic;
+    const index=team.findIndex(pokemon=>speciesId(pokemon.species)===speciesId(species));if(index>=0){tracker.usedBySlot[String(index+1)]=mechanic;tracker.usedCount+=1;tracker.usesRemaining=Math.max(0,tracker.usesRemaining-1);}
   }
   protocolSpecies(side,identValue){
     const raw=String(identValue||'').replace(/^p[12][a-z]?:\s*/, '').split(',')[0];
@@ -218,7 +222,7 @@ class BattleController{
       void this.player.start();void this.enemy.start();
       this.protocolLoop=(async()=>{for await(const chunk of streams.omniscient){for(const line of chunk.split('\n'))this.recordLine(line);this.syncSnapshots();this.publish();}})();
       const p1=Teams.pack(this.playerTeam),p2=Teams.pack(this.enemyTeam);
-      await streams.omniscient.write(`>start ${JSON.stringify({formatid:'gen9customgame',seed:this.seed})}\n>player p1 ${JSON.stringify({name:'玩家',team:p1})}\n>player p2 ${JSON.stringify({name:'引擎 AI',team:p2})}`);
+      await streams.omniscient.write(`>start ${JSON.stringify({formatid:'gen9customgame',seed:this.seed,kojiRules:this.crossgenRules})}\n>player p1 ${JSON.stringify({name:'玩家',team:p1})}\n>player p2 ${JSON.stringify({name:'引擎 AI',team:p2})}`);
       await new Promise(resolve=>setTimeout(resolve,0));
       this.syncSnapshots();this.publish();
     }catch(error){this.error=error?.message||String(error);this.publish();}
@@ -259,7 +263,7 @@ function finalReport(controller){
     result:controller.result,truth:buildTruth(controller),finishedAt:new Date().toISOString(),
   };
 }
-function mechanicLabel(id){return ({mega:'Mega进化',megax:'Mega X',megay:'Mega Y',zmove:'Z招式',dynamax:'极巨化',terastallize:'太晶化'})[id]||id;}
+function mechanicLabel(id){return ({mega:'Mega进化',megax:'Mega X',megay:'Mega Y',zmove:'Z招式',dynamax:'极巨化',gigantamax:'超极巨化',terastallize:'太晶化'})[id]||id;}
 function renderCommand(controller){
   const body=el('command-body'),request=controller.playerRequest;
   if(controller.finished){el('command-title').textContent='战斗已结束';el('command-state').textContent='FINAL';body.innerHTML='<p class="waiting-copy">战斗记录已冻结。你可以检查最终记录，再复制给 AI 润色。</p>';return;}
@@ -271,21 +275,22 @@ function renderCommand(controller){
   const available=request.active?.[0]||{};
   const moveSuffix=state.pendingMechanic?` ${state.pendingMechanic}`:'';
   const moveButtons=moves.map(move=>{
-    const data=dex.moves.get(move.id);const power=data.basePower?`威力 ${data.basePower}`:'变化招式';const disabled=move.disabled?`disabled title="${escapeHtml(move.disabledSource||'当前不可用')}"`:'';
+    const data=dex.moves.get(move.id);const zMove=state.pendingMechanic==='zmove'?available.canZMove?.[move.slot-1]:null;const gmax=state.pendingMechanic==='gigantamax'?available.maxMoves?.gigantamax:null;const maxVariant=state.pendingMechanic==='dynamax'?available.maxMoves?.maxMoves?.[move.slot-1]?.move:'';const shownMove=zMove?.move||(gmax&&data.category!=='Status'?gmax:state.pendingMechanic==='dynamax'&&maxVariant?maxVariant:move.move);const shownData=dex.moves.get(shownMove);const power=shownData.basePower?`威力 ${shownData.basePower}`:'变化招式';const disabled=move.disabled?`disabled title="${escapeHtml(move.disabledSource||'当前不可用')}"`:'';
     const selected=state.pendingMechanic&&(!state.pendingMechanicSlot||state.pendingMechanicSlot===move.slot)?' selected-move':'';
-    return `<button class="move-choice${selected}" data-command="move ${move.slot}${moveSuffix}" data-label="使用 ${escapeHtml(moveDisplayName(move.move))}${state.pendingMechanic?` · ${escapeHtml(mechanicLabel(state.pendingMechanic))}`:''}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(moveDisplayName(move.move))}</b><small>${escapeHtml(data.type)} · ${escapeHtml(data.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>`;
+    return `<button class="move-choice${selected}" data-command="move ${move.slot}${moveSuffix}" data-label="使用 ${escapeHtml(moveDisplayName(shownMove))}${state.pendingMechanic?` · ${escapeHtml(mechanicLabel(state.pendingMechanic))}`:''}" ${disabled}><span class="move-number">${String(move.slot).padStart(2,'0')}</span><span class="move-copy"><b>${escapeHtml(moveDisplayName(shownMove))}</b><small>${escapeHtml(shownData.type)} · ${escapeHtml(shownData.category)} · ${power}</small></span><span class="move-pp">${move.pp}/${move.maxpp} PP</span></button>`;
   }).join('');
-  const mechanisms=[];const addMechanic=(id,label,slot=0)=>mechanisms.push(`<button class="mechanic-chip ${state.pendingMechanic===id?'selected':''}" data-mechanic="${id}" data-slot="${slot}">${label}</button>`);
+  const mechanisms=[];const mechanicDisabled=controller.playerMechanics.usesRemaining<=0;const addMechanic=(id,label,slot=0)=>mechanisms.push(`<button class="mechanic-chip ${state.pendingMechanic===id?'selected':''}" data-mechanic="${id}" data-slot="${slot}" ${mechanicDisabled?'disabled':''}>${label}</button>`);
   if(available.canMegaEvo)addMechanic('mega','Mega 进化');
   if(available.canMegaEvoX)addMechanic('megax','Mega X');
   if(available.canMegaEvoY)addMechanic('megay','Mega Y');
-  if(available.canDynamax)addMechanic('dynamax','极巨化');
+  if(available.canDynamax){addMechanic('dynamax','极巨化');if(available.maxMoves?.gigantamax)addMechanic('gigantamax','超极巨化');}
   if(available.canTerastallize)addMechanic('terastallize',`太晶化 · ${escapeHtml(available.canTerastallize)}`);
+  for(const [id,label] of [['mega','Mega 进化'],['zmove','Z 招式'],['dynamax','极巨化'],['terastallize','太晶化']]){if(!mechanisms.some(html=>html.includes(`data-mechanic="${id}"`)))addMechanic(id,label,0,true);}
   (available.canZMove||[]).forEach((zMove,index)=>{if(zMove&&!moves[index]?.disabled)addMechanic('zmove',`Z 招式 · ${escapeHtml(moveDisplayName(moves[index].move))}`,index+1);});
-  const mechanicPanel=mechanisms.length?`<div class="mechanic-row"><span>${state.pendingMechanic?`已选择：${escapeHtml(mechanicLabel(state.pendingMechanic))}，请点击招式`:'机制（选择后再点招式）'}</span>${mechanisms.join('')}</div>`:'';
+  const mechanicPanel=mechanisms.length?`<div class="mechanic-row"><span>剩余机制次数：${controller.playerMechanics.usesRemaining} · ${state.pendingMechanic?`已选择：${escapeHtml(mechanicLabel(state.pendingMechanic))}，请点击招式`:'机制（选择后再点招式）'}</span>${mechanisms.join('')}</div>`:'';
   const switches=controller.legalSwitches();const switchButtons=active?.trapped?'':switches.map(pokemon=>`<button class="switch-chip" data-command="switch ${pokemon.slot}">换上 ${escapeHtml(pokemon.name||pokemonDisplayName(pokemon.details.split(',')[0]))}</button>`).join('');
   body.innerHTML=`${mechanicPanel}<div class="move-grid">${moveButtons}</div>${switchButtons?`<div class="switch-row"><span>切换</span>${switchButtons}</div>`:''}`;
-  body.querySelectorAll('.mechanic-chip').forEach(button=>button.addEventListener('click',()=>{state.pendingMechanic=button.dataset.mechanic;state.pendingMechanicSlot=Number(button.dataset.slot)||0;render(controller);}));
+  body.querySelectorAll('.mechanic-chip').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.mechanic,slot=Number(button.dataset.slot)||0;if(state.pendingMechanic===id&&state.pendingMechanicSlot===slot){state.pendingMechanic='';state.pendingMechanicSlot=0;}else{state.pendingMechanic=id;state.pendingMechanicSlot=slot;}render(controller);}));
   body.querySelectorAll('.move-choice,.switch-chip').forEach(button=>button.addEventListener('click',()=>{state.pendingMechanic='';state.pendingMechanicSlot=0;controller.choosePlayer(button.dataset.command,button.dataset.label||button.textContent.trim());}));
 }
 function renderLog(){
@@ -315,14 +320,14 @@ function teamFromInput(id){
     if(!Array.isArray(pokemon.moves)||pokemon.moves.length<1||pokemon.moves.length>4)throw new Error(`${species} 的 moves 需配置 1 到 4 个招式。`);
     const normalizedMoves=pokemon.moves.map(moveEnglishName);
     normalizedMoves.forEach(move=>{if(!dex.moves.get(move).exists)throw new Error(`${species} 的招式无法识别：${move}`);});
-    return {...pokemon,moves:normalizedMoves,teamSlot:index+1,types:dex.species.get(species).types,name:String(pokemon.name||pokemonDisplayName(species)),item:pokemon.item||'',ability:pokemon.ability||dex.species.get(species).abilities['0'],nature:pokemon.nature||'Serious',level:Number(pokemon.level)||50};
+    const item=itemEnglishName(pokemon.item||'');const itemData=dex.items.get(item);return {...pokemon,item,moves:normalizedMoves,teamSlot:index+1,types:dex.species.get(species).types,name:String(pokemon.name||pokemonDisplayName(species)),ability:pokemon.ability||dex.species.get(species).abilities['0'],megaStone:Boolean(itemData.megaStone),zMove:Boolean(itemData.zMove),canZMove:Boolean(itemData.zMove),canDynamax:pokemon.canDynamax!==false,canTerastallize:Boolean(pokemon.teraType),nature:pokemon.nature||'Serious',level:Number(pokemon.level)||50};
   });
 }
 function populateRoster(){
   el('player-team-input').value=JSON.stringify(state.playerTeam,null,2);
   el('enemy-team-input').value=JSON.stringify(state.enemyTeam,null,2);
-  el('player-roster').innerHTML=state.playerTeam.map(pokemon=>`<div class="mini-pokemon"><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span>${escapeHtml(pokemon.name||pokemonDisplayName(pokemon.species))}</span><small>${escapeHtml(dex.species.get(pokemon.species).types.join(' / '))}${pokemon.item?` · 携带 ${escapeHtml(pokemon.item)}`:''}</small></div>`).join('');
-  el('enemy-roster').innerHTML=state.enemyTeam.map(pokemon=>`<div class="mini-pokemon"><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span>${escapeHtml(pokemon.name||pokemonDisplayName(pokemon.species))}</span><small>${escapeHtml(dex.species.get(pokemon.species).types.join(' / '))}${pokemon.item?` · 携带 ${escapeHtml(pokemon.item)}`:''}</small></div>`).join('');
+  el('player-roster').innerHTML=state.playerTeam.map(pokemon=>`<div class="mini-pokemon"><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span>${escapeHtml(pokemon.name||pokemonDisplayName(pokemon.species))}</span><small>${escapeHtml(dex.species.get(pokemon.species).types.join(' / '))}${pokemon.item?` · 携带 ${escapeHtml(itemDisplayName(pokemon.item))}`:''}</small></div>`).join('');
+  el('enemy-roster').innerHTML=state.enemyTeam.map(pokemon=>`<div class="mini-pokemon"><img src="${spriteUrl(pokemon)}" alt="" onerror="this.style.visibility='hidden'"><span>${escapeHtml(pokemon.name||pokemonDisplayName(pokemon.species))}</span><small>${escapeHtml(dex.species.get(pokemon.species).types.join(' / '))}${pokemon.item?` · 携带 ${escapeHtml(itemDisplayName(pokemon.item))}`:''}</small></div>`).join('');
 }
 function startBattle(){
   try{

@@ -36,7 +36,7 @@ async function playMatch(browser) {
   assert.match(await page.locator('#player-roster').textContent(), /喷火龙/, 'player preview should use Chinese Pokemon names');
   assert.doesNotMatch(await page.locator('#player-roster').textContent(), /\\bCharizard\\b/, 'player preview name should not expose English species');
   assert.match(await page.locator('#enemy-roster').textContent(), /水箭龟/, 'enemy preview should use Chinese Pokemon names');
-  assert.match(await page.locator('#enemy-roster').textContent(), /Blastoisinite/, 'enemy preview should show held items');
+  assert.match(await page.locator('#enemy-roster').textContent(), /水箭龟进化石/, 'enemy preview should show held items');
   assert.ok(await page.locator('.mechanic-chip').count(), 'active Pokemon should expose available cross-generation mechanics');
   const megaButton=page.locator('.mechanic-chip').filter({hasText:'Mega 进化'}).first();
   assert.equal(await megaButton.count(),1,'demo lead should expose Mega selector');
@@ -49,7 +49,7 @@ async function playMatch(browser) {
   await megaMoveButton.click();
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#battle-log li')).some(node => node.textContent.includes('形态变为') || node.textContent.includes('Mega 进化')), null, {timeout:5000});
   assert.match(await page.locator('#battle-log').textContent(), /形态变为 超级喷火龙|Mega 进化/, `Mega command should reach the engine; error=${await page.locator('.error-copy').textContent().catch(()=> '')}; log=${await page.locator('#battle-log').textContent()}`);
-  assert.match(await page.locator('#player-active').textContent(), /携带道具：Charizardite X/, 'held item should be visible during battle');
+  assert.match(await page.locator('#player-active').textContent(), /携带道具：喷火龙进化石Ｘ/, 'held item should be visible during battle');
   assert.match(await page.locator('#player-active .combatant-moves').textContent(), /喷射火焰/, 'active moves should display Chinese names');
   assert.match(await page.locator('#player-active h3').textContent(), /喷火龙/, 'active Pokemon should use Chinese name');
   assert.doesNotMatch(await page.locator('#player-active h3').textContent(), /Charizard/, 'active Pokemon should not expose English name');
@@ -81,13 +81,13 @@ async function playMatch(browser) {
   assert.equal(await activeRosterRows.count(), 2, 'one active roster row per side should be highlighted');
   const activeTexts = await activeRosterRows.allTextContents();
   assert.ok(activeTexts.some(text => text.includes(selectedPokemon.name)), `switched-in player should be highlighted: ${activeTexts.join(' | ')}`);
-  assert.match(await page.locator('#player-active').textContent(), /携带道具：Pikanium Z/, 'switching Pokemon should update held item display');
+  assert.match(await page.locator('#player-active').textContent(), /携带道具：皮卡丘Ｚ/, 'switching Pokemon should update held item display');
   await page.waitForFunction(() => (document.querySelector('#battle-log')?.textContent||'').includes('皮卡丘 受到伤害'), null, {timeout:5000});
   assertCardHpMatchesLatestDamage(await page.locator('#battle-log').innerText(), '皮卡丘', await page.locator('#player-active .hp-line b').textContent());
   const zButton=page.locator('.mechanic-chip').filter({hasText:'Z 招式'}).first();
   assert.equal(await zButton.count(),1,'Pikachu should expose its eligible Z move');
   await zButton.click();
-  const zMove=page.locator('.move-choice').filter({hasText:'伏特攻击'}).first();
+  const zMove=page.locator('.move-choice').filter({hasText:'皮卡皮卡必杀击'}).first();
   assert.equal(await zMove.getAttribute('data-command'),'move 1 zmove','selected Z should be attached to the chosen move');
   await zMove.click();
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#battle-log li')).some(node => node.textContent.includes('发动 Z 招式')), null, {timeout:5000});
@@ -218,3 +218,4 @@ async function verifyMechanic(browser, origin, buttonText, logText) {
   console.error(error);
   process.exitCode = 1;
 });
+

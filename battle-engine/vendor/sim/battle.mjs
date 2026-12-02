@@ -76,6 +76,7 @@ export class Battle {
             options.forceRandomChance : null;
         this.deserialized = !!options.deserialized;
         this.strictChoices = !!options.strictChoices;
+        this.kojiRules = options.kojiRules || null;
         this.formatData = this.initEffectState({ id: format.id });
         this.gameType = (format.gameType || 'singles');
         this.field = new Field(this);
@@ -2426,6 +2427,13 @@ export class Battle {
         }
         return false;
     }
+    kojiMechanicEnabled(id) { return !this.kojiRules || (this.kojiRules.enabledMechanics || []).includes(id); }
+    kojiCanUse(side, id) { return this.kojiMechanicEnabled(id) && (!side.kojiMechanicUses || side.kojiMechanicUses.remaining > 0); }
+    kojiConsume(side, id) {
+        if (!this.kojiCanUse(side, id)) return false;
+        if (side.kojiMechanicUses) { side.kojiMechanicUses.remaining = Math.max(0, side.kojiMechanicUses.remaining - 1); side.kojiMechanicUses.used += 1; }
+        return true;
+    }
     checkWin(faintData) {
         if (this.sides.every(side => !side.pokemonLeft)) {
             this.win(faintData && this.gen > 4 ? faintData.target.side : null);
@@ -2541,18 +2549,23 @@ export class Battle {
                 });
                 break;
             case 'megaEvo':
+                if (!this.kojiConsume(action.pokemon.side, 'mega')) return false;
                 this.actions.runMegaEvo(action.pokemon);
                 this.runKojiMechanicFollowup(action);
                 break;
             case 'megaEvoX':
+                if (!this.kojiConsume(action.pokemon.side, 'mega')) return false;
                 this.actions.runMegaEvoX?.(action.pokemon);
                 this.runKojiMechanicFollowup(action);
                 break;
             case 'megaEvoY':
+                if (!this.kojiConsume(action.pokemon.side, 'mega')) return false;
                 this.actions.runMegaEvoY?.(action.pokemon);
                 this.runKojiMechanicFollowup(action);
                 break;
             case 'runDynamax':
+                action.pokemon.kojiMaxMode = action.maxMoveType === 'gmax' ? 'gmax' : 'normal';
+                if (!this.kojiConsume(action.pokemon.side, 'dynamax')) return false;
                 action.pokemon.addVolatile('dynamax');
                 action.pokemon.kojiMechanicUsed = 'dynamax';
                 action.pokemon.side.dynamaxUsed = true;
@@ -2561,6 +2574,7 @@ export class Battle {
                 this.runKojiMechanicFollowup(action);
                 break;
             case 'terastallize':
+                if (!this.kojiConsume(action.pokemon.side, 'terastal')) return false;
                 this.actions.terastallize(action.pokemon);
                 this.runKojiMechanicFollowup(action);
                 break;

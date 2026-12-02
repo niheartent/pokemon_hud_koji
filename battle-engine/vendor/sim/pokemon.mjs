@@ -779,6 +779,8 @@ export class Pokemon {
         }
         const result = { maxMoves: [] };
         let atLeastOne = false;
+        const previousMaxMode = this.kojiMaxMode;
+        this.kojiMaxMode = 'normal';
         for (const moveSlot of this.moveSlots) {
             const move = this.battle.dex.moves.get(moveSlot.id);
             const maxMove = this.battle.actions.getMaxMove(move, this);
@@ -792,6 +794,7 @@ export class Pokemon {
                 }
             }
         }
+        this.kojiMaxMode = previousMaxMode;
         if (!atLeastOne)
             return;
         if (this.canGigantamax && this.gigantamax)
@@ -853,22 +856,22 @@ export class Pokemon {
             }
         }
         if (!lockedMove) {
-            if (this.canMegaEvo && !this.kojiMechanicUsed)
+            if (this.canMegaEvo && !this.kojiMechanicUsed && this.battle.kojiCanUse(this.side, 'mega'))
                 data.canMegaEvo = true;
-            if (this.canMegaEvoX && !this.kojiMechanicUsed)
+            if (this.canMegaEvoX && !this.kojiMechanicUsed && this.battle.kojiCanUse(this.side, 'mega'))
                 data.canMegaEvoX = true;
-            if (this.canMegaEvoY && !this.kojiMechanicUsed)
+            if (this.canMegaEvoY && !this.kojiMechanicUsed && this.battle.kojiCanUse(this.side, 'mega'))
                 data.canMegaEvoY = true;
             if (this.canUltraBurst && !this.kojiMechanicUsed)
                 data.canUltraBurst = true;
-            const canZMove = this.battle.actions.canZMove(this);
+            const canZMove = this.battle.kojiCanUse(this.side, 'zmove') ? this.battle.actions.canZMove(this) : undefined;
             if (canZMove)
                 data.canZMove = canZMove;
-            if (this.getDynamaxRequest())
+            if (this.battle.kojiCanUse(this.side, 'dynamax') && this.getDynamaxRequest())
                 data.canDynamax = true;
             if (data.canDynamax || this.volatiles['dynamax'])
                 data.maxMoves = this.getDynamaxRequest(true);
-            if (this.canTerastallize && !this.kojiMechanicUsed)
+            if (this.canTerastallize && !this.kojiMechanicUsed && this.battle.kojiCanUse(this.side, 'terastal'))
                 data.canTerastallize = this.canTerastallize;
         }
         return data;

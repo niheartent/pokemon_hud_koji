@@ -336,6 +336,7 @@ export class BattleActions {
         // TODO: implement properly
         const noLock = externalMove && !pokemon.volatiles['lockedmove'];
         if (zMove) {
+            if (!this.battle.kojiConsume(pokemon.side, 'zmove')) return false;
             if (pokemon.illusion) {
                 this.battle.singleEvent('End', this.dex.abilities.get('Illusion'), pokemon.abilityState, pokemon);
             }
@@ -1515,7 +1516,7 @@ export class BattleActions {
             move = this.dex.moves.get(move);
         if (move.name === 'Struggle')
             return move;
-        if (pokemon.gigantamax && pokemon.canGigantamax && move.category !== 'Status') {
+        if (pokemon.kojiMaxMode !== 'normal' && pokemon.gigantamax && pokemon.canGigantamax && move.category !== 'Status') {
             const gMaxMove = this.dex.moves.get(pokemon.canGigantamax);
             if (gMaxMove.exists && gMaxMove.type === move.type)
                 return gMaxMove;
@@ -1531,7 +1532,7 @@ export class BattleActions {
             return this.dex.getActiveMove(move);
         let maxMove = this.dex.getActiveMove(this.MAX_MOVES[move.category === 'Status' ? move.category : move.type]);
         if (move.category !== 'Status') {
-            if (pokemon.gigantamax && pokemon.canGigantamax) {
+            if (pokemon.kojiMaxMode !== 'normal' && pokemon.gigantamax && pokemon.canGigantamax) {
                 const gMaxMove = this.dex.getActiveMove(pokemon.canGigantamax);
                 if (gMaxMove.exists && gMaxMove.type === move.type)
                     maxMove = gMaxMove;
@@ -1864,13 +1865,6 @@ export class BattleActions {
         const species = pokemon.baseSpecies;
         const altForme = species.otherFormes && this.dex.species.get(species.otherFormes[0]);
         const item = pokemon.getItem();
-        // Mega Rayquaza
-        if ((this.battle.gen <= 7 || this.battle.ruleTable.has('+tag:past') ||
-            this.battle.ruleTable.has('+tag:future')) &&
-            altForme?.isMega && altForme?.requiredMove &&
-            pokemon.baseMoves.includes(toID(altForme.requiredMove)) && !item.zMove) {
-            return altForme.name;
-        }
         if (!item.megaStone)
             return null;
         // TODO confirm with generation shift

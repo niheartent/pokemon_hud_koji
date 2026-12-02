@@ -77,6 +77,8 @@ export class Side {
         this.faintedThisTurn = null;
         this.totalFainted = 0;
         this.zMoveUsed = false;
+        const mechanicLimit = Number.isInteger(battle.kojiRules?.maxUses) ? Math.max(0, battle.kojiRules.maxUses) : Infinity;
+        this.kojiMechanicUses = {remaining: mechanicLimit, used: 0};
         this.dynamaxUsed = this.battle.gen !== 8;
         this.sideConditions = {};
         this.slotConditions = [];
@@ -398,13 +400,13 @@ export class Side {
                 targetType = move.target || 'normal';
                 break;
             }
-            if (!targetType && ['', 'dynamax'].includes(event) && request.maxMoves) {
+            if (!targetType && ['', 'dynamax', 'gigantamax'].includes(event) && request.maxMoves) {
                 for (const [i, moveRequest] of request.maxMoves.maxMoves.entries()) {
                     if (moveid === moveRequest.move) {
                         moveid = request.moves[i].id;
                         moveSlot = i;
                         targetType = moveRequest.target;
-                        event = 'dynamax';
+                        event = event === 'gigantamax' ? 'gigantamax' : 'dynamax';
                         break;
                     }
                 }
@@ -444,6 +446,9 @@ export class Side {
         const move = this.battle.dex.moves.get(moveid);
         // Z-move
         const zMove = event === 'zmove' ? this.battle.actions.getZMove(move, pokemon) : undefined;
+        if (event === 'zmove' && !this.battle.kojiCanUse(this, 'zmove')) {
+            return this.emitChoiceError(`Can't move: Z 招式次数已用尽或本场未开放`);
+        }
         if (event === 'zmove' && !zMove) {
             return this.emitChoiceError(`Can't move: ${pokemon.name} can't use ${move.name} as a Z-move`);
         }
@@ -451,7 +456,10 @@ export class Side {
             targetType = this.battle.dex.moves.get(zMove).target;
         // Dynamax
         // Is dynamaxed or will dynamax this turn.
-        const maxMove = (event === 'dynamax' || pokemon.volatiles['dynamax']) ?
+        const gigantamax = (event === 'gigantamax');
+        let dynamax = (event === 'dynamax' || gigantamax);
+        pokemon.kojiMaxMode = gigantamax ? 'gmax' : (event === 'dynamax' ? 'normal' : (pokemon.kojiMaxMode || 'normal'));
+        const maxMove = (dynamax || pokemon.volatiles['dynamax']) ?
             this.battle.actions.getMaxMove(move, pokemon) : undefined;
         if (event === 'dynamax' && !maxMove) {
             return this.emitChoiceError(`Can't move: ${pokemon.name} can't use ${move.name} as a Max Move`);
@@ -583,6 +591,9 @@ export class Side {
         const mega = (event === 'mega');
         const megax = (event === 'megax');
         const megay = (event === 'megay');
+        if (mega && !this.battle.kojiCanUse(this, 'mega')) {
+            return this.emitChoiceError(`Can't move: Mega 机制次数已用尽或本场未开放`);
+        }
         if (mega && !pokemon.canMegaEvo) {
             return this.emitChoiceError(`Can't move: ${pokemon.name} can't mega evolve`);
         }
@@ -602,13 +613,18 @@ export class Side {
         if (ultra && this.choice.ultra && !mixandmega) {
             return this.emitChoiceError(`Can't move: You can only ultra burst once per battle`);
         }
-        let dynamax = (event === 'dynamax');
         const canDynamax = this.activeRequest?.active[this.active.indexOf(pokemon)].canDynamax;
+        if (dynamax && !this.battle.kojiCanUse(this, 'dynamax')) {
+            return this.emitChoiceError(`Can't move: 极巨化机制次数已用尽或本场未开放`);
+        }
         if (dynamax && (pokemon.kojiMechanicUsed || !canDynamax)) {
             if (pokemon.volatiles['dynamax']) dynamax = false;
             else return this.emitChoiceError(`Can't move: ${pokemon.name} cannot Dynamax now.`);
         }
         const terastallize = (event === 'terastallize');
+        if (terastallize && !this.battle.kojiCanUse(this, 'terastal')) {
+            return this.emitChoiceError(`Can't move: 太晶化机制次数已用尽或本场未开放`);
+        }
         if (terastallize && !pokemon.canTerastallize) {
             // Make this work properly
             return this.emitChoiceError(`Can't move: ${pokemon.name} can't Terastallize.`);
@@ -630,6 +646,7 @@ export class Side {
             megay,
             zmove: zMove,
             maxMove: maxMove ? maxMove.id : undefined,
+            maxMoveType: gigantamax ? 'gmax' : 'normal',
             terastallize: terastallize ? pokemon.teraType : undefined,
         });
         if (pokemon.maybeDisabled && (this.battle.gameType === 'singles' || (this.battle.gen <= 3 && !this.battle.actions.targetTypeChoices(targetType)))) {
@@ -1054,7 +1071,7 @@ export class Side {
                         else if (data.endsWith(' gigantamax')) {
                             if (event)
                                 return error();
-                            event = 'dynamax';
+                            event = 'gigantamax';
                             data = data.slice(0, -11);
                         }
                         else if (data.endsWith(' max')) {
