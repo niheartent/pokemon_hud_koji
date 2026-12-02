@@ -40,6 +40,11 @@ async function playMatch(browser) {
   assert.ok(await page.locator('.mechanic-chip').count(), 'active Pokemon should expose available cross-generation mechanics');
   const megaButton=page.locator('.mechanic-chip').filter({hasText:'Mega 进化'}).first();
   assert.equal(await megaButton.count(),1,'demo lead should expose Mega selector');
+  const gmaxButton=page.locator('.mechanic-chip').filter({hasText:'超极巨化'}).first();
+  assert.equal(await gmaxButton.count(),1,'eligible Charizard should expose a separate Gigantamax selector');
+  await gmaxButton.click();
+  assert.match(await page.locator('.move-choice').first().textContent(),/超极巨地狱灭焰/,'Gigantamax selection should show its mapped G-Max move');
+  await gmaxButton.click();
   const logsBeforeMechanic=await page.locator('#battle-log .log-entry').count();
   await megaButton.click();
   assert.equal(await page.locator('.mechanic-chip.selected').count(),1,'Mega should be staged');
@@ -88,6 +93,8 @@ async function playMatch(browser) {
   assert.equal(await zButton.count(),1,'Pikachu should expose its eligible Z move');
   await zButton.click();
   const zMove=page.locator('.move-choice').filter({hasText:'皮卡皮卡必杀击'}).first();
+  assert.equal(await zMove.count(),1,'selecting Z should replace the base move with its special Z move');
+  assert.match(await zMove.textContent(),/威力 210/,'special Z move should display its mapped Z power');
   assert.equal(await zMove.getAttribute('data-command'),'move 1 zmove','selected Z should be attached to the chosen move');
   await zMove.click();
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#battle-log li')).some(node => node.textContent.includes('发动 Z 招式')), null, {timeout:5000});

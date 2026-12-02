@@ -1,7 +1,7 @@
 {
   "source": "@pkmn/sim bundled Dex",
   "engineVersion": "0.11.0",
-  "generatedAt": "2026-12-02T14:09:46.657Z",
+  "generatedAt": "2026-12-02T14:27:43.195Z",
   "maxMovesByType": {
     "Flying": {
       "id": "maxairstream",
@@ -28,10 +28,10 @@
       "name": "Max Geyser",
       "nameZh": "极巨水流"
     },
-    "Normal": {
-      "id": "maxstrike",
-      "name": "Max Strike",
-      "nameZh": "极巨攻击"
+    "Status": {
+      "id": "maxguard",
+      "name": "Max Guard",
+      "nameZh": "极巨防壁"
     },
     "Ice": {
       "id": "maxhailstorm",
@@ -87,6 +87,11 @@
       "id": "maxsteelspike",
       "name": "Max Steelspike",
       "nameZh": "极巨钢铁"
+    },
+    "Normal": {
+      "id": "maxstrike",
+      "name": "Max Strike",
+      "nameZh": "极巨攻击"
     },
     "Dragon": {
       "id": "maxwyrmwind",

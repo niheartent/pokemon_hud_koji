@@ -8,9 +8,9 @@ const { chromium } = require('../src/swsh/browser-runtime.cjs');
  }
  async function run(mechanic,item='',maxUses=4){
   const stream=new BattleStreams.BattleStream({keepAlive:true});const ss=BattleStreams.getPlayerStreams(stream);let lines=[];let firstRequest;let secondRequest;
-  const team={name:'Charizard',species:'Charizard',item,ability:'Blaze',moves:['Flamethrower','Protect','Roost','Air Slash'],teraType:'Fire',level:50};
+  const team={name:'Charizard',species:'Charizard',item,ability:'Blaze',moves:['Flamethrower','Protect','Roost','Air Slash'],teraType:'Fire',gigantamax:mechanic==='gigantamax',level:50};
   const foe={name:'Blastoise',species:'Blastoise',item:'',ability:'Torrent',moves:['Protect','Surf','Ice Beam','Tackle'],level:50};
-  const command=(request,n)=>{if(n!==1)return 'move 1';const active=request.active?.[0]||{};const event=mechanic==='mega'?'mega':mechanic==='zmove'?'zmove':mechanic==='dynamax'?'dynamax':mechanic==='terastal'?'terastallize':'';const allowed=event==='mega'?active.canMegaEvo:event==='zmove'?active.canZMove:event==='dynamax'?active.canDynamax:event==='terastallize'?active.canTerastallize:false;return allowed?`move 1 ${event}`:'move 1';};
+  const command=(request,n)=>{if(n!==1)return 'move 1';const active=request.active?.[0]||{};const event=mechanic==='mega'?'mega':mechanic==='zmove'?'zmove':mechanic==='dynamax'?'dynamax':mechanic==='gigantamax'?'gigantamax':mechanic==='terastal'?'terastallize':'';const allowed=event==='mega'?active.canMegaEvo:event==='zmove'?active.canZMove:event==='dynamax'?active.canDynamax:event==='gigantamax'?active.maxMoves?.gigantamax:event==='terastallize'?active.canTerastallize:false;return allowed?`move 1 ${event}`:'move 1';};
   const p1=new Player(ss.p1,command,(req,n)=>{if(n===2)secondRequest=req.active?.[0]||null;});
   const p2=new Player(ss.p2,()=>`move 1`);
   void p1.start();void p2.start();
@@ -19,7 +19,7 @@ const { chromium } = require('../src/swsh/browser-runtime.cjs');
   await new Promise(resolve=>setTimeout(resolve,260));
   return {lines,firstRequest:p1.firstRequest,secondRequest};
  }
- const cases=[['mega','Charizardite X','|-mega|'],['zmove','Firium Z','|-zpower|'],['dynamax','','|-start|p1a: Charizard|Dynamax'],['terastal','','|-terastallize|']];
+ const cases=[['mega','Charizardite X','|-mega|'],['zmove','Firium Z','|-zpower|'],['dynamax','','|-start|p1a: Charizard|Dynamax'],['gigantamax','','|-start|p1a: Charizard|Dynamax'],['terastal','','|-terastallize|']];
  for(const [mechanic,item,event] of cases){const result=await run(mechanic,item);assert.ok(result.lines.some(line=>line.includes(event)),`${mechanic} should execute in crossgen engine`);}
  const unavailableStone=await run('mega','');
  assert.equal(unavailableStone.firstRequest?.canMegaEvo,undefined,'Mega must require a valid Mega Stone');

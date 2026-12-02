@@ -7,7 +7,7 @@ const itemNames = JSON.parse(fs.readFileSync(path.join(__dirname, '../battle-eng
 const pokemonNames = JSON.parse(fs.readFileSync(path.join(__dirname, '../battle-engine/pokemon-name-map.json'), 'utf8')).enToZh;
 const norm = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const maxByType = {};
-for (const move of Dex.moves.all()) if (move.isMax === true) maxByType[move.type] = {id:move.id,name:move.name,nameZh:moveNames[move.name] || move.name};
+for (const move of Dex.moves.all()) if (move.isMax === true) maxByType[move.category === 'Status' ? 'Status' : move.type] = {id:move.id,name:move.name,nameZh:moveNames[move.name] || move.name};
 const zByType = {};
 for (const item of Dex.items.all()) {
   if (item.zMove !== true || !item.zMoveType) continue;
@@ -41,4 +41,5 @@ const data = {source:'@pkmn/sim bundled Dex',engineVersion:'0.11.0',generatedAt:
 fs.writeFileSync(path.join(__dirname, '../battle-engine/mechanic-move-map.json'), JSON.stringify(data,null,2)+'\n');
 console.log(JSON.stringify({maxTypes:Object.keys(maxByType).length,zTypes:Object.keys(zByType).length,baseMoves:Object.keys(maxMovesByBaseMove).length,specialZ:Object.keys(specialZByItem).length,gmaxSpecies:Object.keys(gmaxBySpecies).length}));
 })().catch(error=>{console.error(error);process.exit(1)});
+
 
