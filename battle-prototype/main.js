@@ -200,11 +200,11 @@ class EngineEnemyAI extends RandomPlayerAI{
 
 class BattleController{
   constructor({playerTeam,enemyTeam,playerPlan,enemyPlan,scenario,rulesInput,seedText,onChange}){
-    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.crossgenRules=normalizeCrossgenRules(rulesInput);this.playerMechanics=createMechanicTracker(this.crossgenRules.maxUses);this.enemyMechanics=createMechanicTracker(this.crossgenRules.maxUses);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.faintedSpecies={p1:'',p2:''};this.activeFormes={p1:'',p2:''};this.activeMechanics={p1:'',p2:''};this.hpOverrides={p1:{},p2:{}};this.hpMaxOverrides={p1:{},p2:{}};this.hpTimeline=[];this.lastMoveBySide={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
+    this.playerTeam=playerTeam;this.enemyTeam=enemyTeam;this.sessionId=`battle-${Date.now().toString(36)}`;this.policyVersion=POLICY_VERSION;this.playerPlan=teamPlan(playerTeam,playerPlan);this.enemyPlan=teamPlan(enemyTeam,enemyPlan);this.scenario=scenario||'';this.crossgenRules=normalizeCrossgenRules(rulesInput);this.playerMechanics=createMechanicTracker(this.crossgenRules.maxUses,this.crossgenRules.enabledMechanics);this.enemyMechanics=createMechanicTracker(this.crossgenRules.maxUses,this.crossgenRules.enabledMechanics);this.seedText=seedText;this.seed=hashSeed(seedText);this.onChange=onChange;this.turn=0;this.playerRequest=null;this.playerSnapshot=null;this.enemySnapshot=null;this.actions=[];this.rawLines=[];this.timeline=[];this.activeSpecies={p1:'',p2:''};this.faintedSpecies={p1:'',p2:''};this.activeFormes={p1:'',p2:''};this.activeMechanics={p1:'',p2:''};this.hpOverrides={p1:{},p2:{}};this.hpMaxOverrides={p1:{},p2:{}};this.hpTimeline=[];this.lastMoveBySide={p1:'',p2:''};this.result=null;this.finished=false;this.error='';this.stream=null;this.player=null;this.enemy=null;this.protocolLoop=null;this.starting=false;
   }
   publish(){this.onChange?.(this);}
-  recordMechanic(side){
-    recordMechanicUse(side==='p1'?this.playerMechanics:this.enemyMechanics);
+  recordMechanic(side,mechanic){
+    recordMechanicUse(side==='p1'?this.playerMechanics:this.enemyMechanics,mechanic);
   }
   protocolSpecies(side,identValue){
     const raw=String(identValue||'').replace(/^p[12][a-z]?:\s*/, '').split(',')[0];
@@ -225,11 +225,11 @@ class BattleController{
     if(parsed?.[0]==='turn')this.turn=Number(parsed[1])||this.turn;
     if(parsed?.[0]==='switch'||parsed?.[0]==='drag'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeSpecies[side]=String(parsed[2]||'').split(',')[0];this.faintedSpecies[side]='';this.activeFormes[side]='';this.activeMechanics[side]='';}
     if(parsed?.[0]==='faint'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.faintedSpecies[side]=this.activeSpecies[side];}
-    if(parsed?.[0]==='-mega'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Mega';this.recordMechanic(side);}
+    if(parsed?.[0]==='-mega'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Mega';this.recordMechanic(side,'mega');}
     if(parsed?.[0]==='detailschange'||parsed?.[0]==='-formechange'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeFormes[side]=String(parsed[2]||'').split(',')[0];}
-    if(parsed?.[0]==='-zpower'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Z 招式';this.recordMechanic(side);}
-    if(parsed?.[0]==='-terastallize'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]=`太晶化 · ${parsed[2]||''}`;this.recordMechanic(side);}
-    if(parsed?.[0]==='-start'&&/dynamax/i.test(String(parsed[2]||''))){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='极巨化';this.recordMechanic(side);}
+    if(parsed?.[0]==='-zpower'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='Z 招式';this.recordMechanic(side,'zmove');}
+    if(parsed?.[0]==='-terastallize'){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]=`太晶化 · ${parsed[2]||''}`;this.recordMechanic(side,'terastal');}
+    if(parsed?.[0]==='-start'&&/dynamax/i.test(String(parsed[2]||''))){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]=String(parsed[3]||'').toLowerCase()==='gmax'?'超极巨化':'极巨化';this.recordMechanic(side,'dynamax');}
     if(parsed?.[0]==='-end'&&/dynamax/i.test(String(parsed[2]||''))){const side=String(parsed[1]||'').startsWith('p1')?'p1':'p2';this.activeMechanics[side]='';}
     if(parsed?.[0]==='win')this.result={winner:parsed[1],draw:false};
     if(parsed?.[0]==='tie')this.result={winner:'平局',draw:true};

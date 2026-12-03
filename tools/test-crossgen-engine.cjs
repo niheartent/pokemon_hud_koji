@@ -58,13 +58,29 @@ const { chromium } = require('../src/swsh/browser-runtime.cjs');
  }
  const megaXErrors=await runUnauthorizedMegaX();
  assert.ok(megaXErrors.some(error=>/Mega 机制次数已用尽或本场未开放/.test(error)),'Mega X must obey the same category gate as Mega');
+ async function runCategoryReuse(){
+  const stream=new BattleStreams.BattleStream({keepAlive:true});const ss=BattleStreams.getPlayerStreams(stream);const requests=[];const errors=[];
+  class PlayerReuse extends BattleStreams.BattlePlayer{receiveRequest(req){if(req.wait)return;if(req.teamPreview){this.choose('default');return;}requests.push(req);if(requests.length===1)this.choose('move 1 mega');else if(requests.length===2)this.choose('switch 2');else this.choose('move 1 mega');}receiveError(error){errors.push(error.message);}}
+  class Passive extends BattleStreams.BattlePlayer{receiveRequest(req){if(req.wait)return;if(req.teamPreview){this.choose('default');return;}this.choose('move 1');}}
+  const p1=new PlayerReuse(ss.p1),p2=new Passive(ss.p2);void p1.start();void p2.start();
+  const lead={name:'Charizard',species:'Charizard',item:'Charizardite X',moves:['Flamethrower','Protect'],ability:'Blaze',level:50};
+  const second={name:'Venusaur',species:'Venusaur',item:'Venusaurite',moves:['Giga Drain','Protect'],ability:'Overgrow',level:50};
+  const foe={name:'Blastoise',species:'Blastoise',moves:['Protect','Surf'],ability:'Torrent',level:50};
+  await ss.omniscient.write(`>start ${JSON.stringify({formatid:'gen9customgame',seed:[3,3,3,3],kojiRules:{enabledMechanics:['mega','dynamax'],maxUses:2}})}\n>player p1 ${JSON.stringify({name:'p1',team:Teams.pack([lead,second])})}\n>player p2 ${JSON.stringify({name:'p2',team:Teams.pack([foe])})}`);
+  await new Promise(resolve=>setTimeout(resolve,220));return {requests,errors};
+ }
+ const reuse=await runCategoryReuse();
+ assert.ok(reuse.requests.length>=3,'category reuse test should reach the second active Pokemon');
+ assert.equal(reuse.requests[2].active?.[0]?.canMegaEvo,undefined,'Mega category must be unavailable after another Pokemon used Mega');
+ assert.ok(reuse.errors.some(error=>/Mega 机制次数已用尽或本场未开放|cannot mega evolve/i.test(error)),'second Mega command must be rejected by the engine');
+
 
  const locked=await run('mega','Charizardite X');
  assert.equal(locked.secondRequest?.canMegaEvo,undefined,'used Pokemon cannot Mega again');
  assert.equal(locked.secondRequest?.canDynamax,undefined,'used Pokemon cannot Dynamax after Mega');
  assert.equal(locked.secondRequest?.canTerastallize,undefined,'used Pokemon cannot Tera after Mega');
  assert.equal(locked.secondRequest?.canZMove,undefined,'used Pokemon cannot Z after Mega');
- console.log(JSON.stringify({passed:true,engine:'koji-crossgen-v1',mechanics:cases.map(x=>x[0]),perPokemonLockVerified:true,stoneGateVerified:true,usageCapVerified:true,dynamaxAndGigantamaxThreeTurnDurationVerified:true,megaXGateVerified:true}));
+ console.log(JSON.stringify({passed:true,engine:'koji-crossgen-v1',mechanics:cases.map(x=>x[0]),perPokemonLockVerified:true,stoneGateVerified:true,usageCapVerified:true,dynamaxAndGigantamaxThreeTurnDurationVerified:true,megaXGateVerified:true,mechanicCategoryOnceVerified:true}));
 })().catch(error=>{console.error(error);process.exitCode=1;});
 
 

@@ -2428,10 +2428,14 @@ export class Battle {
         return false;
     }
     kojiMechanicEnabled(id) { return !this.kojiRules || (this.kojiRules.enabledMechanics || []).includes(id); }
-    kojiCanUse(side, id) { return this.kojiMechanicEnabled(id) && (!side.kojiMechanicUses || side.kojiMechanicUses.remaining > 0); }
+    kojiCanUse(side, id) {
+        const state = side?.kojiMechanicUses;
+        return this.kojiMechanicEnabled(id) && (!state || (state.remaining > 0 && !state.usedMechanics?.[id]));
+    }
     kojiConsume(side, id) {
         if (!this.kojiCanUse(side, id)) return false;
-        if (side.kojiMechanicUses) { side.kojiMechanicUses.remaining = Math.max(0, side.kojiMechanicUses.remaining - 1); side.kojiMechanicUses.used += 1; }
+        const state = side?.kojiMechanicUses;
+        if (state) { state.remaining = Math.max(0, state.remaining - 1); state.used += 1; state.usedMechanics[id] = true; }
         return true;
     }
     checkWin(faintData) {

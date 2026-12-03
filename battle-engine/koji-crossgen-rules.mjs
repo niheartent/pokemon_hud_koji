@@ -23,13 +23,14 @@ export function normalizeCrossgenRules(input = {}) {
 }
 
 // UI projection only. The simulator owns eligibility, per-Pokemon locks, and actual use validation.
-export function createMechanicTracker(maxUses) {
-  return {maxUses, usedCount: 0, usesRemaining: maxUses};
+export function createMechanicTracker(maxUses, enabledMechanics = CROSSGEN_MECHANICS) {
+  return {maxUses, usedCount: 0, usesRemaining: maxUses, usedMechanics: Object.fromEntries(enabledMechanics.map(id => [id, false]))};
 }
 
-export function recordMechanicUse(tracker) {
-  if (!tracker || tracker.usesRemaining <= 0) return false;
+export function recordMechanicUse(tracker, mechanic) {
+  if (!tracker || !mechanic || tracker.usesRemaining <= 0 || tracker.usedMechanics?.[mechanic]) return false;
   tracker.usedCount += 1;
   tracker.usesRemaining -= 1;
+  if (tracker.usedMechanics) tracker.usedMechanics[mechanic] = true;
   return true;
 }

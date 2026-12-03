@@ -78,7 +78,7 @@ export class Side {
         this.totalFainted = 0;
         this.zMoveUsed = false;
         const mechanicLimit = Number.isInteger(battle.kojiRules?.maxUses) ? Math.max(0, battle.kojiRules.maxUses) : Infinity;
-        this.kojiMechanicUses = {remaining: mechanicLimit, used: 0};
+        this.kojiMechanicUses = {remaining: mechanicLimit, used: 0, usedMechanics: Object.create(null)};
         this.dynamaxUsed = this.battle.gen !== 8;
         this.sideConditions = {};
         this.slotConditions = [];
