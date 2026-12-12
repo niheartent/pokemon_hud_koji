@@ -16,7 +16,7 @@ replace("var PK_RUNTIME_DB='pk_hud_runtime_v1';","var PK_RUNTIME_DB='pk_hud_koji
 replaceFunction('trainerHTML','function trainerHTML(){return bw2TrainerHTML();}');
 replaceFunction('menuHTML','function menuHTML(){return bw2MenuHTML();}');
 const originalMenu=original.match(/var MENU=\[[\s\S]*?\];/)[0];
-const consoleMenu=[['settings','设置','⚙️'],['badge','徽章盒','🏅'],['pokedex','图鉴','📖'],['breeding','繁育','🥚'],['bag','背包','🎒'],['box','盒子','📦'],['map','地图','🗺️'],['typechart','克制表','⚡']].map(([key,label,emoji])=>({key,label,emoji,img:''}));
+const consoleMenu=[['settings','设置','⚙️'],['badge','徽章盒','🏅'],['pokedex','图鉴','📖'],['breeding','繁育','🥚'],['bag','背包','🎒'],['box','盒子','📦'],['map','地图','🗺️'],['typechart','克制表','⚡'],['milestone','履历','📜']].map(([key,label,emoji])=>({key,label,emoji,img:''}));
 replace(originalMenu,'var MENU='+JSON.stringify(consoleMenu)+';');
 replaceFunction('pageOverlayPopout','function pageOverlayPopout(on){return bw2PagePopout(on);}');
 replaceFunction('hudSyncModalIsolation',functions.hudSyncModalIsolation.replace('function hudSyncModalIsolation()','function bw2NativeModalIsolation()')+'\nfunction hudSyncModalIsolation(){return bw2PageIsolation();}');

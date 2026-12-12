@@ -1,0 +1,30 @@
+{
+  "coreLine": "6.1.11",
+  "sourceCommit": "4d74c898d13300e45739e009fe8d4352506821f0",
+  "dataRevision": "r20261211a",
+  "functions": [
+    "evoNameHTML",
+    "evoFormHTML",
+    "evoFormName",
+    "evoChainRender",
+    "ptDirNames",
+    "ptStatsOf",
+    "pkmPartnerParse",
+    "pkmPartnerBlockHTML",
+    "pkmPartnerOpen",
+    "pkmIsPartnerName",
+    "pkmObjOfCard",
+    "evoRowHTML",
+    "partnerRowHTML",
+    "tripStripHTML",
+    "unitStripHTML",
+    "companionRowsHTML",
+    "milestoneHTML",
+    "btSpeedHTML",
+    "btSideHTML"
+  ],
+  "variables": [
+    "PKM_BT_SPEEDS",
+    "PKM_PT_KEYS"
+  ]
+}

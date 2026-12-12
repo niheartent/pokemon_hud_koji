@@ -18,12 +18,12 @@ function bw2TrainerHTML(){if(typeof kojiReferenceReady==='function')kojiReferenc
   for(var i=0;i<num(tr.活力上限,3);i++)hearts+='<span class="heart'+(i<num(tr.活力,3)?'':' empty')+'">♥</span>';
   var badges=document.createElement('div');badges.innerHTML=badgeRowHTML();badges.firstElementChild.className='bw2-profile-field bw2-profile-badges';
   function field(label,value,block){return '<div class="bw2-profile-field'+(block?' is-block':'')+'"><span class="k">'+label+'</span><span class="v">'+esc(value)+'</span></div>';}
-  return '<section class="bw2-profile'+(bw2TrainerExpanded?' is-open':'')+'"><div class="bw2-profile-summary"><div class="bw2-profile-heading"><span class="bw2-profile-label">TRAINER</span><strong>'+esc(tr.名字||'???')+'</strong><span>'+hearts+'</span>'+refreshBtnHTML()+'<b>¥'+num(tr.金钱,0).toLocaleString()+'</b></div><div class="bw2-profile-environment"><span>'+esc(ev.当前地点||'地点未知')+'</span><span>'+esc(ev.日期||'')+' '+esc(ev.时间||'')+'</span></div>'+badges.innerHTML+'<button class="bw2-profile-toggle" data-bw2-trainer aria-expanded="'+bw2TrainerExpanded+'"><span class="bw2-profile-toggle-label">'+(bw2TrainerExpanded?'− 收起资料':'＋ 训练家资料')+'</span><small>身份 · 声望 · 气场 · 可命令等级</small></button></div><div class="bw2-profile-body"'+(bw2TrainerExpanded?'':' hidden')+'>'+field('身份',tr.身份||'-')+field('声望',tr.声望||'-')+auraRowHTML().replace('info-row block','bw2-profile-field is-block')+field('可命令等级','Lv.'+num(tr.可命令等级,0))+'</div></section>';
+  return '<section class="bw2-profile'+(bw2TrainerExpanded?' is-open':'')+'"><div class="bw2-profile-summary"><div class="bw2-profile-heading"><span class="bw2-profile-label">TRAINER</span><strong>'+esc(tr.名字||'???')+'</strong><span>'+hearts+'</span>'+refreshBtnHTML()+'<b>¥'+num(tr.金钱,0).toLocaleString()+'</b></div><div class="bw2-profile-environment"><span>'+esc(ev.当前地点||'地点未知')+'</span><span>'+esc(ev.日期||'')+' '+esc(ev.时间||'')+'</span></div>'+badges.innerHTML+'<button class="bw2-profile-toggle" data-bw2-trainer aria-expanded="'+bw2TrainerExpanded+'"><span class="bw2-profile-toggle-label">'+(bw2TrainerExpanded?'− 收起资料':'＋ 训练家资料')+'</span><small>身份 · 出身 · 服装 · 声望 · 气场</small></button></div><div class="bw2-profile-body"'+(bw2TrainerExpanded?'':' hidden')+'>'+field('身份',tr.身份||'-')+(tr.出身&&!/^(无|-)$/i.test(String(tr.出身).trim())?field('出身',tr.出身):'')+(tr.服装&&!/^(无|-)$/i.test(String(tr.服装).trim())?field('服装',tr.服装):'')+field('声望',tr.声望||'-')+auraRowHTML().replace('info-row block','bw2-profile-field is-block')+field('可命令等级','Lv.'+num(tr.可命令等级,0))+'</div></section>';
 }
 
 /* VIEW: preserve every original menu route; reuse the embedded SVG icon set. */
 function bw2MenuHTML(keys){
-  var colors={bag:'#32b7ed',box:'#ffa83d',rel:'#e9c945',rivals:'#b287df',breeding:'#9ebc62',pokedex:'#ef526c',typechart:'#dfb457',badge:'#edbd48',map:'#46beb8',settings:'#55d288'};
+  var colors={bag:'#32b7ed',box:'#ffa83d',rel:'#e9c945',rivals:'#b287df',breeding:'#9ebc62',pokedex:'#ef526c',typechart:'#dfb457',badge:'#edbd48',map:'#46beb8',milestone:'#d9b978',settings:'#55d288'};
   var entries=keys?keys.map(function(key){return MENU.find(function(m){return m.key===key;});}).filter(Boolean):MENU;
   return '<section class="bw2-menu-screen"><div class="bw2-menu-grid">'+entries.map(function(m){return '<button type="button" class="menu-item bw2-menu-button" data-page="'+esc(m.key)+'" style="--bw2-accent:'+colors[m.key]+'"><span class="bw2-menu-icon">'+swshIcon(m.key,38)+'</span><span class="menu-label">'+esc(m.label)+'</span></button>';}).join('')+'</div></section>';
 }
@@ -55,7 +55,7 @@ function bw2DetailHTML(c){
   // Intimacy is the seventh row of the same grid, sharing the IV alignment.
   var dataTop='<div class="bw2-stats-table" aria-label="个体值与亲密度">'+statRows+'<div class="bw2-stat-row bw2-detail-intimacy"><span class="bw2-stat-label">• 亲密度</span><span class="bw2-field-value">'+esc(intimacy)+'</span></div></div>';
   var experience='<div class="bw2-detail-experience"><svg class="bw2-exp-frame" viewBox="47 0 267 22" preserveAspectRatio="none" aria-hidden="true">'+infoStrip(0,22,'bw2-experience-strip',xp.max>0?Math.max(0,Math.min(1,xp.cur/xp.max)):0,'bw2-exp-'+(++bw2DetailSeq))+'</svg><span class="bw2-exp-label">经验</span><span class="bw2-exp-progress bw2-field-value" role="progressbar" aria-label="经验"'+(xp.max>0?' aria-valuemin="0" aria-valuemax="'+xp.max+'" aria-valuenow="'+Math.max(0,Math.min(xp.cur,xp.max))+'"':'')+'><span class="bw2-exp-numbers" aria-label="经验 / 还需经验"><b class="bw2-exp-current">'+(xp.max>0?esc(xp.cur):esc(c.exp||'—'))+'</b><span class="bw2-exp-slash"> / </span><b class="bw2-exp-remaining">'+(remaining===null?'—':esc(remaining))+'</b></span></span></div>';
-  var partnerBlock=typeof kojiPartnerAction==='function'?kojiPartnerAction(c):'';
+  var partnerBlock=(typeof kojiPartnerDetailHTML==='function'?kojiPartnerDetailHTML(c):'')+(typeof kojiEvolutionControlHTML==='function'?kojiEvolutionControlHTML(c):'')+(typeof kojiPartnerAction==='function'?kojiPartnerAction(c):'');
   var battleTop=dataTop+partnerBlock+'<section class="bw2-detail-strips">'+experience+'<button type="button" class="bw2-trait-heading"'+(c.ability?' data-ability="'+esc(c.ability)+'"':' disabled')+'><svg class="bw2-trait-frame" viewBox="47 0 267 22" preserveAspectRatio="none" aria-hidden="true">'+infoStrip(0,22,'bw2-trait-strip')+'</svg><span class="bw2-trait-label">特性</span><span class="bw2-trait-name">'+traitName+'</span></button><button type="button" class="bw2-trait-heading"'+(c.nature?' data-nature="'+esc(c.nature)+'"':' disabled')+'><svg class="bw2-trait-frame" viewBox="47 0 267 22" preserveAspectRatio="none" aria-hidden="true">'+infoStrip(0,22,'bw2-trait-strip')+'</svg><span class="bw2-trait-label">性格</span><span class="bw2-trait-name">'+natureName+'</span></button></section>';
   var moveNodes=holder.querySelectorAll('.dt-move-cell');
   // The card has move categories, not PP; keep the original category data.
@@ -120,10 +120,10 @@ function bw2PanelSignature(key){
   if(key==='trainer')return JSON.stringify([stat_data.训练家,stat_data.环境,pickRegion(parseBadges()),typeof inBattle==='function'&&inBattle(),typeof BADGE_MAP==='undefined'?null:BADGE_MAP]);
   if(key==='party')return JSON.stringify([stat_data.队伍,stat_data.战场&&stat_data.战场.场上,pkmSource,diyStorageRawSeen]);
   if(key==='1')return bw2PanelSignature('trainer')+'|'+bw2PanelSignature('party');
-  if(key==='2')return JSON.stringify([stat_data.环境&&stat_data.环境.赛程,stat_data.任务,stat_data.世界事件]);
-  if(key==='3')return JSON.stringify(stat_data.战场||{});
+  if(key==='2')return JSON.stringify([stat_data.环境&&stat_data.环境.赛程,stat_data.环境&&stat_data.环境.行程,stat_data.环境&&stat_data.环境.单元剧,stat_data.任务,stat_data.世界事件]);
+  if(key==='3')return JSON.stringify([stat_data.战场||{},stat_data.环境&&stat_data.环境.战斗推进]);
   if(key==='controls-1')return JSON.stringify([stat_data.附近宝可梦,pkmSource,diyStorageRawSeen,typeof NEARBY_SPECIAL==='undefined'?null:NEARBY_SPECIAL]);
-  if(key==='controls-2')return JSON.stringify([stat_data.劲敌,stat_data.人际关系]);
+  if(key==='controls-2')return JSON.stringify([stat_data.同行,stat_data.劲敌,stat_data.人际关系]);
   if(key==='controls-3')return JSON.stringify([hudPendingActions,hudCmdOpen]);
   return key;
 }

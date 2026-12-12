@@ -5,15 +5,16 @@ const {chromium,launchOptions}=require('../src/swsh/browser-runtime.cjs');
 const root=path.join(__dirname,'..'),upstream=process.env.UPSTREAM_CANDIDATE?fs.readFileSync(path.resolve(process.env.UPSTREAM_CANDIDATE),'utf8'):require('../src/shared/upstream-core.cjs')();
 function composeOld(old,raw){const acorn=require('acorn'),vm=require('vm');let pkg;function walk(n){if(!n||!n.type)return;if(n.type==='VariableDeclarator'&&n.id.name==='PK_BEAUTY_PACKAGE')pkg=JSON.parse(old.slice(n.init.start,n.init.end));for(const v of Object.values(n))if(Array.isArray(v))v.forEach(walk);else if(v&&v.type)walk(v);}walk(acorn.parse(old,{ecmaVersion:'latest'}));const scope={PK_BEAUTY_PACKAGE:pkg};vm.createContext(scope);vm.runInContext(pkg.runtime,scope);return scope.pkBeautyBuildRemote(raw);}
 (async()=>{const browser=await chromium.launch({headless:true,...launchOptions}),results=[];try{
-for(const [channel,from] of [['swsh','1.6.11'],['swsh','1.6.12'],['swsh','1.6.13'],['swsh','1.6.14'],['bw2','0.4.12'],['bw2','0.4.13'],['bw2','0.4.14'],['bw2','0.4.15'],['swsh','1.6.15'],['bw2','0.4.16']]){
+for(const [channel,from] of [['swsh','1.6.11'],['swsh','1.6.12'],['swsh','1.6.13'],['swsh','1.6.14'],['bw2','0.4.12'],['bw2','0.4.13'],['bw2','0.4.14'],['bw2','0.4.15'],['swsh','1.6.15'],['bw2','0.4.16'],['swsh','1.7.6'],['bw2','0.4.32']]){
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'updates',channel+'.json'))),release=fs.readFileSync(path.join(root,'versions',channel,manifest.ui,'hud.js'),'utf8');
  const old=fs.readFileSync(path.join(root,'versions',channel,from,'hud.js'),'utf8');
  const folder=channel==='swsh'?path.join(root,'src/swsh/HUD美化版-交付'):path.join(root,'src/bw2/黑白2双版本-v'+manifest.ui+'/完整版');
  let templatePath=path.join(folder,channel==='swsh'?'剑盾版预览.html':'预览与测试.html');
  if(channel==='bw2'&&!fs.existsSync(templatePath))templatePath=path.join(root,'src/bw2/黑白2双版本-v'+require('../src/bw2/package.json').version+'/完整版/预览与测试.html');
  const template=fs.readFileSync(templatePath,'utf8');
+ const latestCore=(upstream.match(/var PK_VER='([^']+)'/)||[])[1];assert(latestCore,'upstream snapshot has version');const nextCore=latestCore.replace(/(\d+)$/,(_,n)=>String(Number(n)+1));
  for(const core of [manifest.core,'5.3.2']){
-  const candidate=upstream.replace(/var PK_VER='[^']+';/,"var PK_VER='"+core+"';"),installed=process.env.UPSTREAM_CANDIDATE?composeOld(old,candidate):old.replace(/var PK_VER='[^']+';/,"var PK_VER='"+core+"';");
+  const candidate=upstream.replace(/var PK_VER='[^']+';/,"var PK_VER='"+nextCore+"';"),installed=process.env.UPSTREAM_CANDIDATE?composeOld(old,candidate):old.replace(/var PK_VER='[^']+';/,"var PK_VER='"+core+"';");
   const marker=installed.lastIndexOf('try{ensureHud();}catch(e){}');assert(marker>0);
   const bridge="window.__LIVE_WRITE_TEST={host:WIN,open:openPage,check:pkCheckUpdate,install:pkDoUpdate,write:function(s){return pkUpdateScript(s);},record:function(){return pkSlotRead('active');},snapshot:function(){return kojiPrepared;},tauri:function(){PK_IS_TAURI=true;}};";
   const script=installed.slice(0,marker)+bridge+installed.slice(marker),start=template.lastIndexOf('<script>'),end=template.lastIndexOf('</script>');

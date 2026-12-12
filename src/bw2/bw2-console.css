@@ -438,3 +438,29 @@ button:hover:not(:disabled)>.bw2-button-rim polygon{fill:#3b5664;stroke:#c9e6fb}
 .bw2-host .bw2-console .bag-cat-icon{display:block;width:20px;max-width:100%;height:20px;object-fit:contain}
 .bw2-host .bw2-console .bag-list>.item-entry{grid-template-columns:28px minmax(0,1fr) 36px auto}
 .bw2-host .bw2-console .koji-bag-toolbar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:6px}
+
+/* BW2 6.1.11 MVU additions stay within the two-screen console palette. */
+.bw2-host .koji-trip-strip{margin:4px 0 6px;padding:5px 9px;border:1px solid #78909c66;background:#263746;color:#d8e3e8;font-size:10px}
+.bw2-host .koji-trip-progress{height:4px;margin-top:4px;overflow:hidden;background:#526879;border-radius:2px}
+.bw2-host .koji-trip-progress i{display:block;height:100%;background:#72c6d2}
+.bw2-host .koji-unit-strip{display:block;margin:5px 0;padding:6px 9px;border:1px solid #78909c66;background:#202e3b;color:#d8e3e8;font-size:10px}
+.bw2-host .koji-unit-strip summary{cursor:pointer;list-style:none}
+.bw2-host .koji-unit-strip summary::-webkit-details-marker{display:none}
+.bw2-host .koji-unit-body{margin-top:5px;color:#b9c9d2;line-height:1.7}
+.bw2-host .koji-companion-group,.bw2-host .koji-rivals-group{margin:5px 0}
+.bw2-host .koji-companion-fav{margin-left:4px;color:#e1c768}
+.bw2-host .koji-battle-speed{display:flex;align-items:center;gap:4px;margin:0 0 7px;padding:0 2px}
+.bw2-host .koji-battle-speed>span{flex:0 0 auto;font-size:9px;color:#b9c9d2}
+.bw2-host .koji-battle-speed button{flex:1;min-width:0;padding:4px 2px;border:1px solid #718694;border-radius:2px;background:#263746;color:#d8e3e8;font:inherit;font-size:9px}
+.bw2-host .koji-battle-speed button.active{border-color:#72c6d2;background:#244451}
+.bw2-host .koji-battle-vigor,.bw2-host .koji-battle-aura{display:flex;align-items:center;gap:4px;margin:3px 0;font-size:10px}
+.bw2-host .koji-vigor-heart{font-style:normal;color:#526879}
+.bw2-host .koji-vigor-heart.on{color:#e1c768}
+.bw2-host .koji-battle-vigor small{color:#aebec8}
+.bw2-host .koji-partner-summary,.bw2-host .koji-evolution-row{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;margin:6px 0;font-size:10px}
+.bw2-host .koji-partner-stats{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.bw2-host .koji-stat-chip{padding:1px 5px;border:1px solid #718694;border-radius:8px;background:#263746;font-size:9px}
+.bw2-host .koji-milestone{padding:6px 0;border-bottom:1px dashed #71869466}
+.bw2-host .koji-milestone-type{font-size:9px;color:#aebec8}
+.bw2-host .koji-milestone p{margin:3px 0 0;font-size:11px;line-height:1.6}
+.bw2-host .bw2-milestone-icon{font-size:27px;line-height:1}

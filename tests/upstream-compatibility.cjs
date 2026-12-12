@@ -4,6 +4,11 @@ const {chromium,launchOptions}=require('../src/swsh/browser-runtime.cjs');
 const root=path.join(__dirname,'..'),raw=process.env.UPSTREAM_CANDIDATE?fs.readFileSync(path.resolve(process.env.UPSTREAM_CANDIDATE),'utf8'):require('../src/shared/upstream-core.cjs')();
 const version=raw.match(/var PK_VER='([^']+)'/)[1];
 function functions(code){const map={};walk(acorn.parse(code,{ecmaVersion:'latest'}),n=>{if(n.type==='FunctionDeclaration')map[n.id.name]=code.slice(n.start,n.end);});return map;}
+function variables(code){const found=new Set();walk(acorn.parse(code,{ecmaVersion:'latest'}),n=>{if(n.type==='VariableDeclarator'&&n.id.type==='Identifier')found.add(n.id.name);});return found;}
+const upstreamFeatures=require('../src/shared/upstream-feature-contract.json');
+const upstreamFunctions=functions(raw),upstreamVariables=variables(raw);
+for(const name of upstreamFeatures.functions)assert(upstreamFunctions[name],'upstream feature contract missing function '+name);
+for(const name of upstreamFeatures.variables)assert(upstreamVariables.has(name),'upstream feature contract missing variable '+name);
 function walk(n,f){if(!n||!n.type)return;f(n);for(const v of Object.values(n))if(Array.isArray(v))v.forEach(x=>walk(x,f));else if(v&&v.type)walk(v,f);}
 const business=['ensureSpriteMap','spriteMapBase','slugCandidates','resolvePkmIconRepo','resolvePkmBgRepo','candsFor','pkmSrcSlugs','bindPkmSlider','pkmScheduleRender','updatePkmStats','updatePkmStatsNow','diagInfo'];
 (async()=>{const browser=await chromium.launch({headless:true,...launchOptions}),results=[];
