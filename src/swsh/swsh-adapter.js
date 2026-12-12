@@ -135,7 +135,7 @@ function swshBindAdapter(app){
     });if(relevant)swshDecorateCommands(app);
   }));observer.observe(app,{childList:true,subtree:true,characterData:true});
 }
-render=function(){swshGuardPanels(swshCurrentApp());var result=swshBaseViews.render.apply(this,arguments),app=swshCurrentApp();swshGuardPanels(app);swshApplyTheme(app);swshBindAdapter(app);return result;};
+render=function(){swshGuardPanels(swshCurrentApp());var result=swshBaseViews.render.apply(this,arguments),app=swshCurrentApp();swshGuardPanels(app);swshApplyTheme(app);swshBindAdapter(app);kojiBindTypeChipInk(app);return result;};
 pkSetUpdateMsg=function(){var result=swshBaseViews.pkSetUpdateMsg.apply(this,arguments);swshRefreshUpdateLog();return result;};
 pkCheckUpdate=function(){pkBeautyPreparedContent=null;pkBeautyPreparedVer=null;document.querySelectorAll('[data-pk-show-content]').forEach(function(button){button.style.display='none';});return swshBaseViews.pkCheckUpdate.apply(this,arguments);};
 showNoticeModal=function(ver,notice){

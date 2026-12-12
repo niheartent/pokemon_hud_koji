@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "file": "hud.js",
+      "sha256": "9b4772de7b06ad27dfd0f19ab8bc793ab85d1672ff143ba34dbbd8008713a721"
+    },
+    {
+      "file": "hud.json",
+      "sha256": "5e442df41bc4d23e8305b90e42b483e61982187c7d7e3ab7bebdf3c6e2e09f45"
+    },
+    {
+      "file": "Acorn-LICENSE.txt",
+      "sha256": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7"
+    },
+    {
+      "file": "README.md",
+      "sha256": "93e46af00f90f432e207af84081b3073742e024b0c4ad82875ae06cef0cd7d72"
+    }
+  ]
+}

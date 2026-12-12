@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "channel": "swsh",
-  "ui": "1.7.9",
+  "ui": "1.7.11",
   "core": "6.1.11",
   "testedCore": [
     "3.3.19",
     "6.1.11"
   ],
-  "script": "https://raw.githubusercontent.com/niheartent/pokemon_hud_koji/swsh-v1.7.9/versions/swsh/1.7.9/hud.js",
-  "sha256": "a341fe2f28a4da2f53f86e7801a26c8c0577cab365e160e55b99598c905d7de2",
-  "import": "https://raw.githubusercontent.com/niheartent/pokemon_hud_koji/swsh-v1.7.9/versions/swsh/1.7.9/hud.json",
-  "release": "https://github.com/niheartent/pokemon_hud_koji/releases/tag/swsh-v1.7.9",
-  "notes": "# 剑盾 v1.7.9（弦九 v6.1.11 适配）\r\n\r\n- 固定弦九核心 v6.1.11，提交 `4d74c898d13300e45739e009fe8d4352506821f0`，数据修订 `r20261211a`。\r\n- 接入出身/服装、行程进度、单元剧、同行/好感度、履历、战斗推进、战场活力与气场。\r\n- 详情按新版规则显示培育方向、AI 写入的加点和进化询问/拒绝状态。\r\n- 进化链使用最新版形态解析及可点击目标，同时保留本通道原有页面结构、布局与配色。\r\n- 更新器兼容性测试校验 v6.1.11 所需功能接口，缺失接口会阻止合成。\r\n\r\n当前为 `swsh` 独立适配分支。稳定发布仍为 v1.7.6，本分支尚未合并到 `main`，未创建 Release。\r\n"
+  "script": "https://raw.githubusercontent.com/niheartent/pokemon_hud_koji/swsh-v1.7.11/versions/swsh/1.7.11/hud.js",
+  "sha256": "9b4772de7b06ad27dfd0f19ab8bc793ab85d1672ff143ba34dbbd8008713a721",
+  "import": "https://raw.githubusercontent.com/niheartent/pokemon_hud_koji/swsh-v1.7.11/versions/swsh/1.7.11/hud.json",
+  "release": "https://github.com/niheartent/pokemon_hud_koji/releases/tag/swsh-v1.7.11",
+  "notes": "# 剑盾 v1.7.11（属性标签对比度修复）\n\n- 保留各属性原有底色，按实际亮度自动切换深色或白色标签文字，修复电、冰、地面、草等亮色属性白字难以辨认的问题。\n- 为附近宝可梦、图鉴、招式及动态详情标签增加对比度回归检查。\n\n验证：`npm test`、`npm run package -- swsh`、`npm run verify -- swsh`。\n\n# 剑盾 v1.7.9（弦九 v6.1.11 适配）\n\n- 固定弦九核心 v6.1.11，提交 `4d74c898d13300e45739e009fe8d4352506821f0`，数据修订 `r20261211a`。\n- 接入出身/服装、行程进度、单元剧、同行/好感度、履历、战斗推进、战场活力与气场。\n- 详情按新版规则显示培育方向、AI 写入的加点和进化询问/拒绝状态。\n- 进化链使用最新版形态解析及可点击目标，同时保留本通道原有页面结构、布局与配色。\n- 更新器兼容性测试校验 v6.1.11 所需功能接口，缺失接口会阻止合成。\n\n当前为 `swsh` 独立适配分支。稳定发布仍为 v1.7.6，本分支尚未合并到 `main`，未创建 Release。\n"
 }

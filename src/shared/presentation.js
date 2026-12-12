@@ -671,6 +671,32 @@ function typeChartHTML(){
 }
 function kojiTypeChartURL(){var base=typeof PKM_DATA_BASE==='string'?PKM_DATA_BASE:'https://raw.githubusercontent.com/xianjiu0926/Pokemon/main/';var url=base+'UI/ui/属性相克表.webp';return typeof pkmRepoFirst==='function'?pkmRepoFirst(url):url;}
 
+function kojiTypeInkMode(background){
+  var match=String(background||'').match(/^rgba?\(([^)]+)\)$/i);if(!match)return '';
+  var parts=match[1].split(/\s*,\s*|\s+\/\s+/).map(Number);if(parts.length<3||parts.some(function(value){return !isFinite(value);}))return '';
+  var alpha=parts.length>3?parts[3]:1;if(alpha<.98)return '';
+  function luminance(rgb){var v=rgb.map(function(channel){channel=channel/255;return channel<=.04045?channel/12.92:Math.pow((channel+.055)/1.055,2.4);});return .2126*v[0]+.7152*v[1]+.0722*v[2];}
+  var bg=luminance(parts),dark=luminance([17,24,39]),white=1;
+  var darkContrast=(bg+.05)/(dark+.05),whiteContrast=(white+.05)/(bg+.05);
+  return darkContrast>=whiteContrast?'dark':'light';
+}
+function kojiApplyTypeChipInk(node){
+  if(!node||node.nodeType!==1)return;
+  var selector='.type-chip,.move-type,.nb-type-chip,.koji-detail-type-chip';
+  var apply=function(chip){var mode=kojiTypeInkMode(WIN.getComputedStyle(chip).backgroundColor);if(!mode||chip.getAttribute('data-koji-type-ink')===mode)return;chip.style.setProperty('color',mode==='dark'?'#111827':'#fff','important');chip.style.setProperty('text-shadow',mode==='dark'?'none':'0 1px 1px rgba(0,0,0,.35)','important');chip.setAttribute('data-koji-type-ink',mode);};
+  if(node.matches&&node.matches(selector))apply(node);
+  if(node.querySelectorAll)node.querySelectorAll(selector).forEach(apply);
+}
+function kojiBindTypeChipInk(root){
+  if(!root||!root.querySelectorAll)return;
+  kojiApplyTypeChipInk(root);
+  if(root._kojiTypeChipInkObserver)return;
+  var Observer=WIN.MutationObserver||window.MutationObserver;if(!Observer)return;
+  var observer=hudScope.observe(new Observer(function(records){records.forEach(function(record){if(record.type==='childList'){Array.prototype.forEach.call(record.addedNodes,kojiApplyTypeChipInk);return;}var target=record.target;if(target.matches&&target.matches('.type-chip,.move-type,.nb-type-chip,.koji-detail-type-chip'))kojiApplyTypeChipInk(target);else if(record.attributeName==='data-mvtype')kojiApplyTypeChipInk(target);});}));
+  observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['style','data-mvtype']});
+  try{Object.defineProperty(root,'_kojiTypeChipInkObserver',{value:observer,configurable:true});}catch(e){root._kojiTypeChipInkObserver=observer;}
+}
+
 function kojiTypeIconHTML(t){return typeof typeIconImg==='function'?typeIconImg(t):'';}
 
 function typeChipHTML(t){return '<span class="type-chip" style="background:'+typeColor(t)+'">'+kojiTypeIconHTML(t)+esc(typeLabel(t))+'</span>';}

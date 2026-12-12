@@ -10,6 +10,7 @@ visit(acorn.parse(local,{ecmaVersion:'latest'}));
 const scope={PK_BEAUTY_PACKAGE:pkg};vm.createContext(scope);vm.runInContext(pkg.runtime,scope);
 const updated=scope.pkBeautyBuildRemote(fs.readFileSync(path.join(__dirname,'../bw2/upstream-update-fixture.js'),'utf8'));
 const fixture={人际关系:{小霞:65,小刚:42},战场:{规则:'野生霸主狂暴战｜胜负:击倒或收服',场景:'第1回合｜暴雨:水×1.5 火×0.5',场上:{'伯劳·钢铠鸦(我方)':'Lv.72 251/251｜攻181 防190 特攻82 特防143 速130｜特性:镜甲｜招式:勇鸟猛攻/急速折返｜阶级:攻+1 防-1','红色暴鲤龙(敌方)':'Lv.74 496/496｜特性:威吓｜招式:攀瀑/龙之舞｜阶级:防+1｜状态:霸主狂暴'},各方:{红色暴鲤龙:'战术:狂暴攻击｜后备0'}}};
+const typePalette={一般:'#A8A878',格斗:'#C03028',飞行:'#A890F0',毒:'#A040A0',地面:'#E0C068',岩石:'#B8A038',虫:'#A8B820',幽灵:'#705898',钢:'#B8B8D0',火:'#F08030',水:'#6890F0',草:'#78C850',电:'#F8D030',超能力:'#F85888',冰:'#98D8D8',龙:'#7038F8',恶:'#705848',妖精:'#EE99AC'};
 const bridge='window.__COLOR_TEST={theme:function(value){swshDarkTheme=value;swshApplyTheme(document.getElementById("pkm-hud-inline"));},open:openPage,refresh:pkRefreshData,dex:function(){showPokemonInfo("君主蛇",497);}};loadDexList=function(region,callback){callback(Array.from({length:30},function(_,i){return {id:String(i+1),ndex:String(i+1),name:i===0?"君主蛇":"测试精灵"+i};}));};';
 function htmlFor(code){code=code.replace('try{pkReadUpdateCache();}catch(e){}',bridge+'\ntry{pkReadUpdateCache();}catch(e){}');const start=template.lastIndexOf('<script>'),end=template.lastIndexOf('</script>');return template.slice(0,start+8)+'Object.assign(previewState,'+JSON.stringify(fixture)+');'+code.replaceAll('</script','<\\/script')+template.slice(end);}
 function rgb(s){const nums=s.match(/[\d.]+/g).map(Number);return nums.slice(0,3).map(v=>v/255);}
@@ -21,7 +22,7 @@ for(const [core,code] of [['bundled',local],['3.3.19',updated]])for(const width 
  const context=await browser.newContext({viewport:{width,height:1100}}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{localStorage.setItem('pk_theme_hue','#ffee00');localStorage.setItem('pk_theme_light','100');});
  await page.route('**/*',r=>r.request().url().startsWith('http://colors.test')?r.fulfill({contentType:'text/html',body:htmlFor(code)}):r.request().resourceType()==='image'?r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><circle cx="30" cy="30" r="20" fill="#60abd0"/></svg>'}):r.fulfill({contentType:'application/json',body:'{"data":[]}'}));
- await page.goto('http://colors.test');await page.locator('.swsh-trainer').waitFor();
+ await page.goto('http://colors.test');await page.locator('.swsh-trainer').waitFor();await page.evaluate(palette=>{const host=document.getElementById('pkm-hud-inline'),fixture=document.createElement('div');fixture.className='koji-type-contrast-fixture';fixture.innerHTML=Object.entries(palette).map(([type,color])=>'<span class="type-chip" style="background:'+color+'">'+type+'</span>').join('');host.appendChild(fixture);},typePalette);
  assert.equal(await page.locator('#pkm-hud-inline').evaluate(el=>el.style.getPropertyValue('--pk-bg')),'','old saved color engine must not inject inline colors');
  assert(await page.locator('#pkm-hud-inline').evaluate(el=>el.classList.contains('swsh-dark')),'new install defaults to dark');
  await page.locator('.swsh-trainer-details summary').click();
@@ -45,6 +46,7 @@ for(const [core,code] of [['bundled',local],['3.3.19',updated]])for(const width 
   checks.push(...await scan(['.bt-pk','.bt-lv','.bt-tr','.bt-hpn','.bt-line','.bt-k','.bt-line .abi-link','.st-up','.st-dn','.bt-side-h','.bt-side-b'],'--swsh-surface'));
   checks.push(...await scan(['.bt-scene'],'--swsh-scene'),...await scan(['.bt-rule','.bt-tactic'],'--swsh-warning'));
   for(const check of checks){check.ratio=contrast(check.fg,check.bg);assert(check.ratio>=4.5,`${core} ${width} ${dark?'dark':'light'} ${check.selector}: ${check.ratio.toFixed(2)} (${check.fg}/${check.bg})`);}
+  const typeChecks=await page.locator('.koji-type-contrast-fixture .type-chip').evaluateAll(els=>els.map(el=>({type:el.textContent.trim(),fg:getComputedStyle(el).color,bg:getComputedStyle(el).backgroundColor,ink:el.getAttribute('data-koji-type-ink')})));assert.equal(typeChecks.length,Object.keys(typePalette).length);for(const check of typeChecks){const ratio=contrast(check.fg,check.bg);assert(ratio>=4.5,`${core} ${width} ${dark?'dark':'light'} type ${check.type}: ${ratio.toFixed(2)} (${check.fg}/${check.bg})`);assert.ok(check.ink,'type chip ink adaptation missing: '+check.type);}
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');
   const theme=dark?'dark':'light';await page.locator('.hud').screenshot({path:path.join(out,`颜色-${core}-${width}-${theme}-战场.png`)});
   await page.locator('[data-tab="1"]').click();await page.locator('#tab-1').evaluate(el=>el.scrollTop=0);await page.locator('.hud').screenshot({path:path.join(out,`颜色-${core}-${width}-${theme}-主页.png`)});
