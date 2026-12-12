@@ -16,6 +16,25 @@ try{
  await page.evaluate(async()=>{previewState.队伍['1'].名字='搭档君主蛇';await __SWSH_TEST.refresh();});
  assert.equal(await partnerRow.locator('.swsh-party-mark[data-party-mark="partner"]').count(),1);
  assert.equal(await partnerRow.locator('.koji-partner-ribbon').count(),0);
+ // New v6.1 MVU fields must reach our owned pages, including refresh signatures.
+ await page.evaluate(()=>__SWSH_TEST.setState({训练家:Object.assign({},previewState.训练家,{出身:'丰缘',服装:'旅行装',里程碑:'合众:赢得大会'}),同行:'小霞·华蓝·目标：道馆挑战·眼下：寻找水系宝可梦',人际关系:{'小霞':'好感度：80'},环境:Object.assign({},previewState.环境,{行程:'剩 2 天 / 共 5 天',单元剧:'幕：承（第 3 回合）｜总历：12｜焦点：小霞',战斗推进:'2回合'}),战场:{场景:'道馆挑战',各方:{'主角':'活力：2/3｜气场：勇气‖战术：稳住｜队列1. 小火龙 Lv.10'}}}));
+ await page.evaluate(()=>__SWSH_TEST.refresh());
+ await page.locator('.tab-btn[data-tab="2"]').click();
+ assert((await page.locator('#tab-2').innerText()).includes('剩 2 天 / 共 5 天'),await page.locator('#tab-2').innerText());
+ assert((await page.locator('#tab-2').innerText()).includes('单元剧'));
+ assert((await page.locator('#tab-2').innerText()).includes('同行'));
+ await page.locator('.tab-btn[data-tab="3"]').click();
+ assert.equal(await page.locator('#tab-3 [data-bt-speed="2回合"].active').count(),1);
+ assert((await page.locator('#tab-3').innerText()).includes('活力'));
+ assert((await page.locator('#tab-3').innerText()).includes('气场'));
+ await page.locator('.tab-btn[data-tab="4"]').click();
+ await page.locator('[data-page="milestone"]').click();await page.locator('.page-overlay.open').waitFor();
+ assert((await page.locator('.page-overlay.open').innerText()).includes('赢得大会'));
+ await page.locator('.page-overlay.open [data-page-close]').click();await page.locator('.tab-btn[data-tab="1"]').click();
+ await page.locator('.swsh-trainer-details summary').click();
+ assert((await page.locator('.swsh-trainer-details-body').innerText()).includes('丰缘'));
+ assert((await page.locator('.swsh-trainer-details-body').innerText()).includes('旅行装'));
+ const evoMarkup=await page.evaluate(()=>__SWSH_TEST.evo([{from:1,to:2,fromEn:'bulbasaur',toEn:'ivysaur',cond:'等级16'}],1));assert(evoMarkup.includes('data-evo-no="2"'),'evolution targets stay clickable');
  await page.locator('.swsh-party-list .card-frame[data-slot="2"]').hover();assert.equal(await page.locator('.swsh-selected').getAttribute('data-slot'),'2');
  await page.locator('[data-party-step="1"]').click();assert.equal(await page.locator('.swsh-selected').getAttribute('data-slot'),'3');
  await page.locator('[data-party-step="-1"]').click();assert.equal(await page.locator('.swsh-selected').getAttribute('data-slot'),'2');

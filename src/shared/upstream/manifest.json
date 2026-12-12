@@ -1,6 +1,6 @@
 {
-  "version": "5.9.2",
-  "commit": "f831dcc736b71071e8f32411d2c5ceae90026533",
-  "sha256": "8af33609d2605e29428d1ca44f6061fbbdd21370eb278068e170929dafcda622",
+  "version": "6.1.11",
+  "commit": "4d74c898d13300e45739e009fe8d4352506821f0",
+  "sha256": "5f8da58df2e28bccb853e45fda018048c9dd074b9156c853a4b8b090fc50f383",
   "repository": "xianjiu0926/pkm-hud"
 }

@@ -345,3 +345,28 @@
 .item-entry.item-no-click{cursor:default}.item-entry.item-no-click:hover{background:transparent}
 
 .swsh-party-list .swsh-party-mark[data-party-mark="partner"] img{object-fit:contain;filter:drop-shadow(0 0 1px rgba(20,40,60,.35));}.swsh-dark .swsh-party-list .swsh-party-mark[data-party-mark="partner"] img{filter:brightness(1.08) drop-shadow(0 0 1px rgba(210,225,255,.35));}
+
+/* Xianjiu 6.1 journey, unit drama, companion, and battle controls use local SWSH surfaces. */
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-trip-strip{margin:4px 0 6px;padding:5px 10px;border-radius:7px;background:var(--swsh-surface-soft);color:var(--swsh-on-surface);font-size:.76rem}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-trip-progress{height:4px;margin-top:5px;overflow:hidden;border-radius:3px;background:var(--swsh-border)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-trip-progress i{display:block;height:100%;background:var(--swsh-link)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-unit-strip{margin:5px 0;padding:7px 10px;border:1px solid var(--swsh-border);border-radius:8px;background:var(--swsh-surface-soft);color:var(--swsh-on-surface);font-size:.76rem}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-unit-strip summary{cursor:pointer;list-style:none}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-unit-strip summary::-webkit-details-marker{display:none}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-unit-body{margin-top:6px;line-height:1.7;color:var(--swsh-muted)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-companion-group,.koji-rivals-group{margin:6px 0}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-companion-fav{margin-left:5px;color:var(--swsh-link)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-battle-speed{display:flex;align-items:center;gap:5px;margin:0 0 8px;padding:0 2px}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-battle-speed>span{flex:0 0 auto;font-size:.72rem;color:var(--swsh-muted)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-battle-speed button{flex:1;min-width:0;padding:5px 2px;border:1px solid var(--swsh-border);border-radius:6px;background:var(--swsh-surface-soft);color:var(--swsh-on-surface);font:inherit;font-size:.72rem;cursor:pointer}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-battle-speed button.active{border-color:var(--swsh-link);background:var(--swsh-accent-soft)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-battle-vigor,.koji-battle-aura{display:flex;align-items:center;gap:5px;margin:3px 0;font-size:.74rem}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-vigor-heart{font-style:normal;color:var(--swsh-border)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-vigor-heart.on{color:var(--swsh-link)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-battle-vigor small{color:var(--swsh-muted)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-partner-summary,.koji-evolution-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:7px 0;font-size:.8rem}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-partner-stats{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-stat-chip{padding:1px 6px;border:1px solid var(--swsh-border);border-radius:10px;background:var(--swsh-surface-soft);font-size:.72rem}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-milestone{padding:7px 0;border-bottom:1px dashed var(--swsh-border)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-milestone-type{font-size:.72rem;color:var(--swsh-muted)}
+:is(#pkm-hud-win,#pkm-hud-inline,.swsh-page-host) .koji-milestone p{margin:3px 0 0;font-size:.86rem;line-height:1.6}
