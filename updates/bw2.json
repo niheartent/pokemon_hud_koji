@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "channel": "bw2",
-  "ui": "0.4.33",
+  "ui": "0.4.35",
   "core": "6.1.11",
   "testedCore": [
     "3.3.19",
     "6.1.11"
   ],
-  "script": "https://raw.githubusercontent.com/niheartent/pokemon_hud_koji/bw2-v0.4.33/versions/bw2/0.4.33/hud.js",
-  "sha256": "84a885f091d429b7e5f0e827d338222ddb808e451d0b9569782091f1c313a9f7",
-  "import": "https://raw.githubusercontent.com/niheartent/pokemon_hud_koji/bw2-v0.4.33/versions/bw2/0.4.33/hud.json",
-  "release": "https://github.com/niheartent/pokemon_hud_koji/releases/tag/bw2-v0.4.33",
-  "notes": "# 黑白2 v0.4.33（弦九 v6.1.11 适配）\r\n\r\n- 固定弦九核心 v6.1.11，提交 `4d74c898d13300e45739e009fe8d4352506821f0`，数据修订 `r20261211a`。\r\n- 接入出身/服装、行程进度、单元剧、同行/好感度、履历、战斗推进、战场活力与气场。\r\n- 详情按新版规则显示培育方向、AI 写入的加点和进化询问/拒绝状态。\r\n- 进化链使用最新版形态解析及可点击目标，同时保留本通道原有页面结构、布局与配色。\r\n- 更新器兼容性测试校验 v6.1.11 所需功能接口，缺失接口会阻止合成。\r\n\r\n当前为 `bw2` 独立适配分支。稳定发布仍为 v0.4.32，本分支尚未合并到 `main`，未创建 Release。\r\n"
+  "script": "https://raw.githubusercontent.com/niheartent/pokemon_hud_koji/bw2-v0.4.35/versions/bw2/0.4.35/hud.js",
+  "sha256": "5f45b2e73cc408be9ca91198993b9b7d4a97676829ad742f5256fe1d6b407252",
+  "import": "https://raw.githubusercontent.com/niheartent/pokemon_hud_koji/bw2-v0.4.35/versions/bw2/0.4.35/hud.json",
+  "release": "https://github.com/niheartent/pokemon_hud_koji/releases/tag/bw2-v0.4.35",
+  "notes": "# 黑白2 v0.4.35（属性标签对比度修复）\n\n- 保留各属性原有底色，按实际亮度切换深色或白色标签文字，修复电、冰、地面、草等亮色属性白字难辨的问题。\n- 为双版本招式属性标签增加全属性对比度回归检查。\n\n验证：`npm test`、`npm run package -- bw2`、`npm run verify -- bw2`。\n\n# 黑白2 v0.4.33（弦九 v6.1.11 适配）\n\n- 固定弦九核心 v6.1.11，提交 `4d74c898d13300e45739e009fe8d4352506821f0`，数据修订 `r20261211a`。\n- 接入出身/服装、行程进度、单元剧、同行/好感度、履历、战斗推进、战场活力与气场。\n- 详情按新版规则显示培育方向、AI 写入的加点和进化询问/拒绝状态。\n- 进化链使用最新版形态解析及可点击目标，同时保留本通道原有页面结构、布局与配色。\n- 更新器兼容性测试校验 v6.1.11 所需功能接口，缺失接口会阻止合成。\n\n当前为 `bw2` 独立适配分支。稳定发布仍为 v0.4.32，本分支尚未合并到 `main`，未创建 Release。\n"
 }

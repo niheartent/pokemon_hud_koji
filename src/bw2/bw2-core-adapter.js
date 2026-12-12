@@ -62,7 +62,7 @@ render=fragment(render,'  pkThemeApplyScheme();','');
 const layoutStart=render.indexOf('  app.innerHTML='),layoutEnd=render.indexOf('\nhudBindRefreshProgrammaticGuard(app);',layoutStart);
 if(layoutStart<0||layoutEnd<0)throw new Error('Missing root layout assignment');
 render=fragment(render,render.slice(layoutStart,layoutEnd),'  app.innerHTML=bw2ConsoleHTML();');
-render=fragment(render,'  app._pkmOptimizedReady=true;','  app._pkmOptimizedReady=true;bw2RememberHome(app.querySelector("#tab-1"));app.querySelector("#tab-4")._bw2Signature=bw2PanelSignature("controls-1");bw2SyncConsoleLabels(app);');
+render=fragment(render,'  app._pkmOptimizedReady=true;','  app._pkmOptimizedReady=true;bw2RememberHome(app.querySelector("#tab-1"));app.querySelector("#tab-4")._bw2Signature=bw2PanelSignature("controls-1");bw2SyncConsoleLabels(app);kojiBindTypeChipInk(app);');
 render=render.replace("document.querySelector('.trainer-frame')","document.querySelector('.bw2-profile')");
 replaceFunction('render',render);
 replaceFunction('badgeClick',functions.badgeClick.replace("document.querySelector('.trainer-frame')","document.querySelector('.bw2-profile')").replace('tf.outerHTML=trainerHTML();hudResolvePkidbImages(document);','var panel=tf.parentElement;tf.outerHTML=trainerHTML();bw2Hydrate(panel);bw2RememberHome(panel);bw2RequestLayout();'));
